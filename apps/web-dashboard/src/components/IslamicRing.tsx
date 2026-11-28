@@ -6,6 +6,7 @@ import {
   NIGHT_SECTORS_GROUP,
   type ComputedIslamicDay,
   type IslamicPhaseId,
+  type Location,
   type RingSegment,
 } from '@islamic-day-dial/core';
 import { describeArc, polarToXY } from '../lib/geometry';
@@ -24,6 +25,8 @@ type Props = {
   /** Для джума-подсветки (пятница) и границ времени */
   now?: Date;
   size?: number;
+  /** Observer for the moon's tilt. Missing coordinates use a conventional phase diagram. */
+  location?: Location | null;
 };
 
 /** Primary: Fajr, Dhuhr, Asr, Maghrib, Isha — short ticks */
@@ -92,7 +95,7 @@ function getDisplaySegments(
   });
 }
 
-export function IslamicRing({ snapshot, now = new Date(), size = 420 }: Props) {
+export function IslamicRing({ snapshot, now = new Date(), size = 420, location = null }: Props) {
   const cx = size / 2;
   const cy = size / 2;
   const ringStroke = size * 0.081;
@@ -435,10 +438,7 @@ export function IslamicRing({ snapshot, now = new Date(), size = 420 }: Props) {
       {/* Current position — minimal disk, moon phase at night */}
       {(() => {
         const pos = polarToXY(cx, cy, ringR, explodedProgressAngle);
-        const markerState = getCurrentMarkerVisualState(
-          currentPhase,
-          snapshot.hijriDate,
-        );
+        const markerState = getCurrentMarkerVisualState(currentPhase, now, location);
         const sunriseBoundary = sunriseMarker
           ? polarToXY(cx, cy, ringR, explodedSunriseAngle)
           : null;

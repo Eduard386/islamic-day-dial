@@ -70,7 +70,12 @@ struct ContentView: View {
                 GeometryReader { geo in
                     let metrics = WatchDialMetrics(containerSize: geo.size)
                     ZStack {
-                        RingView(snapshot: snap, now: effectiveNow, renderVariant: .phone)
+                        RingView(
+                            snapshot: snap,
+                            now: effectiveNow,
+                            renderVariant: .phone,
+                            observerLocation: mirrorStore.envelope?.location
+                        )
                             .frame(width: metrics.dialSize, height: metrics.dialSize)
                             .id(ringRenderIdentity(snapshot: snap, now: effectiveNow, dialSize: metrics.dialSize))
                         ZStack(alignment: .top) {

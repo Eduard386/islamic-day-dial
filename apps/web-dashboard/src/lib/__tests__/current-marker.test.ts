@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
 import { isNightPeriod, getCurrentMarkerVisualState } from '../current-marker.js';
-import type { IslamicPhaseId, HijriDate } from '@islamic-day-dial/core';
 
 describe('isNightPeriod', () => {
   it('returns true for maghrib_to_isha', () => {
@@ -33,38 +32,30 @@ describe('isNightPeriod', () => {
 });
 
 describe('getCurrentMarkerVisualState', () => {
-  const mockHijriDate: HijriDate = {
-    day: 15,
-    monthNumber: 9,
-    monthNameEn: 'Ramadan',
-    year: 1446,
-  };
+  const now = new Date('2025-01-06T15:40:00Z');
+  const istanbul = { latitude: 41.0082, longitude: 28.9784 };
 
   it('returns isNight true for night phases', () => {
-    const state = getCurrentMarkerVisualState('isha_to_last_third', mockHijriDate);
+    const state = getCurrentMarkerVisualState('isha_to_last_third', now, istanbul);
     expect(state.isNight).toBe(true);
   });
 
   it('returns isNight false for day phases', () => {
-    const state = getCurrentMarkerVisualState('dhuhr_to_asr', mockHijriDate);
+    const state = getCurrentMarkerVisualState('dhuhr_to_asr', now, istanbul);
     expect(state.isNight).toBe(false);
   });
 
-  it('returns moonPhase only at night', () => {
-    const nightState = getCurrentMarkerVisualState('isha_to_last_third', mockHijriDate);
-    const dayState = getCurrentMarkerVisualState('dhuhr_to_asr', mockHijriDate);
-    expect(nightState.moonPhase).not.toBeNull();
-    expect(dayState.moonPhase).toBeNull();
+  it('returns a geographic moon only at night', () => {
+    const nightState = getCurrentMarkerVisualState('isha_to_last_third', now, istanbul);
+    const dayState = getCurrentMarkerVisualState('dhuhr_to_asr', now, istanbul);
+    expect(nightState.moon?.geographicOrientation).toBe(true);
+    expect(nightState.moon?.moonIllumination).toBeGreaterThan(0.4);
+    expect(dayState.moon).toBeNull();
   });
 
-  it('uses hijriDate.day by default', () => {
-    const state = getCurrentMarkerVisualState('isha_to_last_third', mockHijriDate);
-    expect(state.hijriDayUsed).toBe(15);
-  });
-
-  it('uses debugHijriDay when provided', () => {
-    const state = getCurrentMarkerVisualState('isha_to_last_third', mockHijriDate, 7);
-    expect(state.hijriDayUsed).toBe(7);
-    expect(state.moonPhase?.id).toBe('waxing_crescent');
+  it('keeps the phase when coordinates are missing, without claiming a local tilt', () => {
+    const state = getCurrentMarkerVisualState('isha_to_last_third', now, null);
+    expect(state.moon?.geographicOrientation).toBe(false);
+    expect(state.moon?.moonIllumination).toBeGreaterThan(0.4);
   });
 });

@@ -1,4 +1,4 @@
-import type { IslamicPhaseId } from '@islamic-day-dial/core';
+import { moonDiskShadowOffset, type IslamicPhaseId } from '@islamic-day-dial/core';
 import type { CurrentMarkerState } from '../lib/current-marker';
 
 type Props = {
@@ -162,11 +162,16 @@ function getBlackDiskReveal(
 const idSuffix = (id?: string) => (id ? `-${id}` : '');
 
 export function CurrentMarker({ x, y, r, size, state, currentPhase, progressAngle, sunriseAngleDeg, maghribAngleDeg, centerX, centerY, sunriseBoundary, maghribBoundary, isInSunriseSubPeriod, isInMiddaySubPeriod, instanceId }: Props) {
-  const { isNight, moonPhase, hijriDayUsed } = state;
+  const { isNight, moon } = state;
   const suffix = idSuffix(instanceId);
   const innerR = r * MOON_INNER_R;
   const isMoonOnlySector = MOON_ONLY_PHASES.has(currentPhase);
-  const crescentMaskId = `crescent-mask-${hijriDayUsed}${suffix}`;
+  const crescentMaskId = `crescent-mask${suffix}`;
+  const moonFullyLit = (moon?.moonIllumination ?? 0) >= 0.997;
+  // Screen-up is the local zenith. The bright limb turns toward the sun from
+  // that vertical. The marker's place on the ring does not rotate the disk.
+  const moonDrawAngle = moon ? moon.moonRotationAngle - 90 : 0;
+  const moonShadow = moon ? moonDiskShadowOffset(moon.moonIllumination) : 0;
   const { reveal, boundaryAngle, isRollIn, isInRedZone } = getBlackDiskReveal(progressAngle, sunriseAngleDeg, maghribAngleDeg, isMoonOnlySector);
 
   const isBrightSun = reveal > 0 && SUN_PHASES.has(currentPhase);
@@ -224,7 +229,7 @@ export function CurrentMarker({ x, y, r, size, state, currentPhase, progressAngl
             const tanX = Math.cos(degToRad(tangentDeg));
             const tanY = Math.sin(degToRad(tangentDeg));
             const k = r * 2;
-            const maskId = `black-disk-mask-${hijriDayUsed}-${reveal.toFixed(2)}${suffix}`;
+            const maskId = `black-disk-mask-${reveal.toFixed(2)}${suffix}`;
             const gradStops = isRollIn
               ? /* ASR: не менять — откус по риске, скрывается часть за Maghrib */
                 [
@@ -306,31 +311,28 @@ export function CurrentMarker({ x, y, r, size, state, currentPhase, progressAngl
             );
           })()}
         {/* Night: луна всегда, даже если торчит за риску Sunrise */}
-        {isNight && moonPhase && (
-          <g>
+        {isNight && moon && (
+          <g transform={`rotate(${moonDrawAngle})`}>
             {isMoonOnlySector ? (
-              /* Night: lunar silver-blue, ring background shows through where shadow was */
-              moonPhase.shadowOffset === 0 ? (
+              moonFullyLit ? (
                 <>
                   <circle r={innerR} fill={MOON_LUNAR_FILL} filter={`url(#moon-lunar-glow${suffix})`} opacity={0.95} />
                   <circle r={innerR} fill={MOON_LUNAR_FILL} />
                 </>
               ) : (
                 <>
-                  {/* Glow + crescent: both masked so shadow area shows ring, not moon */}
                   <circle r={innerR} fill={MOON_LUNAR_FILL} filter={`url(#moon-lunar-glow${suffix})`} opacity={0.95} mask={`url(#${crescentMaskId})`} />
                   <circle r={innerR} fill={MOON_LUNAR_FILL} mask={`url(#${crescentMaskId})`} />
                 </>
               )
             ) : (
-              /* Fallback: lit + shadow (black disk behind) */
               <>
                 <circle r={innerR} fill={MOON_FILL} filter={`url(#moon-glow${suffix})`} opacity={1} />
                 <circle r={innerR} fill={MOON_FILL} />
-                {moonPhase.shadowOffset !== 0 && (
+                {!moonFullyLit && (
                   <circle
                     r={innerR}
-                    cx={moonPhase.shadowOffset * innerR}
+                    cx={moonShadow * innerR}
                     cy={0}
                     fill={DISK_FILL}
                   />
@@ -344,11 +346,11 @@ export function CurrentMarker({ x, y, r, size, state, currentPhase, progressAngl
 
   return (
     <g transform={`translate(${x}, ${y})`}>
-      {isMoonOnlySector && moonPhase && moonPhase.shadowOffset !== 0 && (
+      {isMoonOnlySector && moon && !moonFullyLit && (
         <defs>
           <mask id={crescentMaskId}>
             <circle r={innerR} fill="white" />
-            <circle r={innerR} cx={moonPhase.shadowOffset * innerR} cy={0} fill="black" />
+            <circle r={innerR} cx={moonShadow * innerR} cy={0} fill="black" />
           </mask>
         </defs>
       )}

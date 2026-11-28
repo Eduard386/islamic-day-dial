@@ -20,34 +20,6 @@ private let PHONE_DUHA_CLUSTER_GAP_FACTOR: CGFloat = 0.14
 /// Shortens each phone arc so gaps appear between sectors (fixed dial size; expansion still scales via `radiusScale`).
 private let PHONE_RING_EXPLODED_ARC_SCALE: CGFloat = 0.925
 
-private struct MoonPhaseParams {
-    let shadowOffset: Double
-}
-
-private func getMoonPhaseByHijriDay(_ day: Int) -> MoonPhaseParams {
-    let d = max(1, min(30, day))
-    switch d {
-    case 1...3:
-        return MoonPhaseParams(shadowOffset: -0.18)
-    case 4...7:
-        return MoonPhaseParams(shadowOffset: -0.5)
-    case 8...10:
-        return MoonPhaseParams(shadowOffset: -1.0)
-    case 11...13:
-        return MoonPhaseParams(shadowOffset: -1.35)
-    case 14...16:
-        return MoonPhaseParams(shadowOffset: 0)
-    case 17...20:
-        return MoonPhaseParams(shadowOffset: 1.35)
-    case 21...23:
-        return MoonPhaseParams(shadowOffset: 1.0)
-    case 24...27:
-        return MoonPhaseParams(shadowOffset: 0.5)
-    default:
-        return MoonPhaseParams(shadowOffset: 0.18)
-    }
-}
-
 private func normAngle(_ a: Double) -> Double {
     var x = a.truncatingRemainder(dividingBy: 360)
     if x < 0 { x += 360 }
@@ -545,6 +517,8 @@ struct RingView: View {
     var renderVariant: RingRenderVariant = .watch
     var phoneInfoProgress: Double = 0
     var showsCurrentMarker: Bool = true
+    /// Nil uses the conventional phase diagram, not a claimed local sky.
+    var observerLocation: Location? = nil
     
     private var currentPhase: IslamicPhaseId {
         getCurrentPhase(now: now, timeline: snapshot.timeline)
@@ -722,6 +696,7 @@ struct RingView: View {
                     CurrentMarkerOverlay(
                         snapshot: snapshot,
                         now: now,
+                        observerLocation: observerLocation,
                         currentPhase: currentPhase,
                         progressAngle: progressAngle,
                         markerAngle: markerAngle,
@@ -914,6 +889,7 @@ private struct PhoneNightGlowOverlay: View {
 private struct CurrentMarkerOverlay: View {
     let snapshot: ComputedIslamicDay
     let now: Date
+    var observerLocation: Location? = nil
     let currentPhase: IslamicPhaseId
     let progressAngle: Double
     let markerAngle: Double
@@ -990,8 +966,11 @@ private struct CurrentMarkerOverlay: View {
 
     @ViewBuilder
     private var moonView: some View {
-        let moonPhase = getMoonPhaseByHijriDay(snapshot.hijriDate.day)
+        let moon = getMoonAppearance(date: now, location: observerLocation)
         let innerMoonR = markerR * MOON_INNER_R
+        let fullyLit = moon.moonIllumination >= 0.997
+        // Screen-up is the local zenith. The ring position does not rotate the disk.
+        let shadow = moonDiskShadowOffset(moon.moonIllumination)
 
         let moonColor = renderVariant == .phone
             ? Color(red: 0.89, green: 0.85, blue: 0.78)
@@ -1002,23 +981,24 @@ private struct CurrentMarkerOverlay: View {
             .frame(width: innerMoonR * 2, height: innerMoonR * 2)
             .shadow(color: moonColor.opacity(renderVariant == .phone ? 0.65 : 0.25), radius: renderVariant == .phone ? innerMoonR * 0.45 : 0)
 
-        if moonPhase.shadowOffset == 0 {
-            moonContent
-        } else {
-            // Crescent mask (port of web): white = visible, shadow area = transparent → ring shows through.
-            // destinationOut cuts shadow circle from white → crescent-shaped mask.
-            moonContent.mask(
-                ZStack {
-                    Circle().fill(.white)
-                    Circle()
-                        .fill(.white)
-                        .frame(width: innerMoonR * 2, height: innerMoonR * 2)
-                        .offset(x: innerMoonR * moonPhase.shadowOffset)
-                        .blendMode(.destinationOut)
-                }
-                .frame(width: innerMoonR * 2, height: innerMoonR * 2)
-            )
+        let shaped = Group {
+            if fullyLit {
+                moonContent
+            } else {
+                moonContent.mask(
+                    ZStack {
+                        Circle().fill(.white)
+                        Circle()
+                            .fill(.white)
+                            .frame(width: innerMoonR * 2, height: innerMoonR * 2)
+                            .offset(x: innerMoonR * shadow)
+                            .blendMode(.destinationOut)
+                    }
+                    .frame(width: innerMoonR * 2, height: innerMoonR * 2)
+                )
+            }
         }
+        shaped.rotationEffect(.degrees(moon.moonRotationAngle - 90))
     }
 }
 

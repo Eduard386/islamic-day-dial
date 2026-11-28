@@ -462,6 +462,7 @@ struct ContentView: View {
                     PhonePreStillsDialView(
                         snapshot: snapshot,
                         now: effectiveNow,
+                        observerLocation: automaticLocation,
                         presentation: homePresentation,
                         interactionsEnabled: !isInteractionLocked,
                         onDateTap: beginInsightPresentation,
@@ -905,6 +906,7 @@ private struct HijriDateLabels: View {
 private struct PhoneRingView: View {
     let snapshot: ComputedIslamicDay
     let now: Date
+    var observerLocation: Location? = nil
     var thicknessScale: CGFloat = 1
     var phoneInfoProgress: Double = 0
 
@@ -914,7 +916,8 @@ private struct PhoneRingView: View {
             now: now,
             thicknessScale: thicknessScale,
             renderVariant: .phone,
-            phoneInfoProgress: phoneInfoProgress
+            phoneInfoProgress: phoneInfoProgress,
+            observerLocation: observerLocation
         )
     }
 }
@@ -923,6 +926,7 @@ private struct PhoneRingView: View {
 private struct PhonePreStillsDialView: View {
     let snapshot: ComputedIslamicDay
     let now: Date
+    var observerLocation: Location? = nil
     let presentation: PhoneHomePresentation
     let interactionsEnabled: Bool
     let onDateTap: () -> Void
@@ -966,7 +970,7 @@ private struct PhonePreStillsDialView: View {
             let dateY = holeTop + holeHeight * (100.0 / 212.0)
 
             ZStack {
-                PhoneRingView(snapshot: snapshot, now: now, phoneInfoProgress: 0)
+                PhoneRingView(snapshot: snapshot, now: now, observerLocation: observerLocation, phoneInfoProgress: 0)
                     .frame(width: dialSize, height: dialSize)
 
                 ZStack(alignment: .top) {

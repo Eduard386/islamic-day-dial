@@ -81,7 +81,7 @@ export default function App() {
     return () => ro.disconnect();
   }, [isDesktop]);
 
-  const { snapshot, timezone, timeMode, selectedPreset, effectiveNow } = state;
+  const { snapshot, location, timezone, timeMode, selectedPreset, effectiveNow } = state;
 
   const currentPeriodLabel = useMemo(
     () =>
@@ -148,7 +148,7 @@ export default function App() {
               : undefined
           }
         >
-          <IslamicRing snapshot={snapshot} now={effectiveNow} size={dialSize} />
+          <IslamicRing snapshot={snapshot} now={effectiveNow} size={dialSize} location={location} />
           <div className={`center-overlay${currentReadableKey ? ' center-overlay--interactive' : ''}`}>
             <CenterInfo
               snapshot={snapshot}

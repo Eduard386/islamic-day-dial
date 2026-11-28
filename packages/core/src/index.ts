@@ -48,3 +48,9 @@ export {
   type GlowTimelineSlice,
 } from './glow-window.js';
 export { computeIslamicDaySnapshot } from './snapshot.js';
+export {
+  getMoonAppearance,
+  illuminatedFractionForSeparation,
+  moonDiskShadowOffset,
+  type MoonAppearance,
+} from './moon.js';

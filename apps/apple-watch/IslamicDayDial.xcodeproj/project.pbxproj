@@ -63,6 +63,11 @@
 		4C202E9C0F1D1DBE6EF8B5FA /* SegmentGradients.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79AE0006DD081FDDF9E25299 /* SegmentGradients.swift */; };
 		4E1BDFAFD38A7D90BC42CD4B /* ui-fr.json in Resources */ = {isa = PBXBuildFile; fileRef = DCCDD9C2D77BF88EAA41EF5F /* ui-fr.json */; };
 		4F6313AB0881CE566C7CFACD /* GlowWindowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE978CCE5827A9F804A61F80 /* GlowWindowTests.swift */; };
+		8F2C41B0A6E95D37C1B84A02 /* MoonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E1A0C93D4B75F28A9C30E41 /* MoonTests.swift */; };
+		E3A91C04B7D25F68A0C14E77 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */; };
+		F08B62D19C4A73E5B2D80F16 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */; };
+		91D4A7E0C5B38F12A6E49C03 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */; };
+		2B7F50C8A1D94E63B0A75C18 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */; };
 		4F8D0AF2BB1B7A5E991DFBEB /* ui-ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 653A19E86BBE799721B56AF6 /* ui-ru.json */; };
 		52583055C945D8BCF0954266 /* PrayerTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC72BFCA4E1CCF8FA27ED55 /* PrayerTimes.swift */; };
 		5330C0800B99204A2FC86AAB /* WidgetPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104FF42BB05556065331C6FD /* WidgetPresentation.swift */; };
@@ -267,6 +272,8 @@
 		A6AFD71C2DB37C124D06B287 /* GeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeometryTests.swift; sourceTree = "<group>"; };
 		AC4615F7AF4806DE0A77CEFF /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = InfoPlist.strings; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		AE978CCE5827A9F804A61F80 /* GlowWindowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlowWindowTests.swift; sourceTree = "<group>"; };
+		6E1A0C93D4B75F28A9C30E41 /* MoonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonTests.swift; sourceTree = "<group>"; };
+		7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Moon.swift; sourceTree = "<group>"; };
 		AF1084879D9FBFF551BBC065 /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = InfoPlist.strings; path = id.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		B2826FD156CB2A8156678049 /* GeoResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeoResolver.swift; sourceTree = "<group>"; };
 		B4CB3EBE34CFD5D8C0C10190 /* PrayerNotificationScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerNotificationScheduler.swift; sourceTree = "<group>"; };
@@ -342,6 +349,7 @@
 				B2826FD156CB2A8156678049 /* GeoResolver.swift */,
 				33EA8F92F7D8C05232ABA035 /* GlowWindow.swift */,
 				51C6817D41E8725809AC8530 /* HijriCalendar.swift */,
+				7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */,
 				2291BF8B68D8440214262E1A /* NightMarkers.swift */,
 				D2F2AE2F12AA9DD0FA1E0DB7 /* Phases.swift */,
 				CCC72BFCA4E1CCF8FA27ED55 /* PrayerTimes.swift */,
@@ -455,6 +463,7 @@
 				A6AFD71C2DB37C124D06B287 /* GeometryTests.swift */,
 				31CDE66D7D65BB546EBCE261 /* GeoResolverTests.swift */,
 				AE978CCE5827A9F804A61F80 /* GlowWindowTests.swift */,
+				6E1A0C93D4B75F28A9C30E41 /* MoonTests.swift */,
 				20E5CDD64C5094219F566110 /* PhoneHomePresentationTests.swift */,
 				6B8ED73ED962032E2BDD3BEA /* PrayerNotificationTests.swift */,
 				687447C6CC7C0318D1414504 /* WatchRenderSnapshotTests.swift */,
@@ -731,6 +740,7 @@
 				73D98D070FDC710E6B033CC4 /* Phases.swift in Sources */,
 				52583055C945D8BCF0954266 /* PrayerTimes.swift in Sources */,
 				F919E5DAC09726EA9CBF0E71 /* Ring.swift in Sources */,
+				E3A91C04B7D25F68A0C14E77 /* Moon.swift in Sources */,
 				B39AE1D4A91642D227A99269 /* RingView.swift in Sources */,
 				8135666B52D87D1484B90EF6 /* SegmentGradients.swift in Sources */,
 				684816BAF9CBAEB825EC45B7 /* Snapshot.swift in Sources */,
@@ -753,6 +763,7 @@
 				06DC7E1A2A9D50A91EF37DBE /* L10n.swift in Sources */,
 				6B536F5E933443701D295F81 /* Phases.swift in Sources */,
 				B105FE38E17233E59795D27C /* Ring.swift in Sources */,
+				F08B62D19C4A73E5B2D80F16 /* Moon.swift in Sources */,
 				5516FFD481E29D7933065ECF /* RingView.swift in Sources */,
 				29FE9E3A8301BC9F5DEF6447 /* SegmentGradients.swift in Sources */,
 				226BD32919DCFF48367F3577 /* Types.swift in Sources */,
@@ -783,6 +794,7 @@
 				E5ADE40412470A33665E675C /* PrayerNotificationScheduler.swift in Sources */,
 				93A994E39818F4BC737855CD /* PrayerTimes.swift in Sources */,
 				B798DD353B31493CD7828CDB /* Ring.swift in Sources */,
+				91D4A7E0C5B38F12A6E49C03 /* Moon.swift in Sources */,
 				FECE7BB77A83000ED472BA60 /* RingView.swift in Sources */,
 				4C202E9C0F1D1DBE6EF8B5FA /* SegmentGradients.swift in Sources */,
 				DBD43CBF7F5AEAE671F74DFE /* Snapshot.swift in Sources */,
@@ -808,6 +820,7 @@
 				73280AD028CD2729217828F8 /* GeometryTests.swift in Sources */,
 				86187DCEDCE9534CF4F4138B /* GlowWindow.swift in Sources */,
 				4F6313AB0881CE566C7CFACD /* GlowWindowTests.swift in Sources */,
+				8F2C41B0A6E95D37C1B84A02 /* MoonTests.swift in Sources */,
 				D70EDAC9BD6C4F9233D0C83E /* HijriCalendar.swift in Sources */,
 				F13ECF9E6A4B0019439A9EB9 /* L10n.swift in Sources */,
 				D85601DF6E22B3E742AF32A0 /* NightMarkers.swift in Sources */,
@@ -818,6 +831,7 @@
 				BC840421C08A087AA4880A1B /* PrayerNotificationTests.swift in Sources */,
 				0A5C68E957869DEBCFD6FFEA /* PrayerTimes.swift in Sources */,
 				FFE4EB7ADDCEECC9061DC718 /* Ring.swift in Sources */,
+				2B7F50C8A1D94E63B0A75C18 /* Moon.swift in Sources */,
 				DA6FE64C68BA52EE49966302 /* RingView.swift in Sources */,
 				659980E3F6BA250982325455 /* SegmentGradients.swift in Sources */,
 				2EC71E7FAAB19DDE42BEE65A /* Snapshot.swift in Sources */,
