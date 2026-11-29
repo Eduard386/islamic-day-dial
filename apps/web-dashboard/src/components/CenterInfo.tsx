@@ -1,6 +1,7 @@
 import {
   formatHijriDateParts,
   getSectorDisplayName,
+  isAyyamAlBid,
   type ComputedIslamicDay,
 } from '@islamic-day-dial/core';
 import { sectorRing } from '../lib/locale';
@@ -11,6 +12,8 @@ type Props = {
   timezone: string;
   onPeriodSelect?: () => void;
   isPeriodSelected?: boolean;
+  onWhiteDaysSelect?: () => void;
+  isWhiteDaysSelected?: boolean;
 };
 
 function eidHeadingFromHijri(hijri: { day: number; monthNumber: number }): string | null {
@@ -22,7 +25,15 @@ function eidHeadingFromHijri(hijri: { day: number; monthNumber: number }): strin
 /** On Eid, the sector title is hidden during Duha and Dhuhr. Istiwa stays visible above the holiday name. */
 const EID_SUPPRESSED_SECTOR_LABELS = new Set(['Duha', 'Dhuhr', "Jumu'ah"]);
 
-export function CenterInfo({ snapshot, now, timezone, onPeriodSelect, isPeriodSelected = false }: Props) {
+export function CenterInfo({
+  snapshot,
+  now,
+  timezone,
+  onPeriodSelect,
+  isPeriodSelected = false,
+  onWhiteDaysSelect,
+  isWhiteDaysSelected = false,
+}: Props) {
   const periodLabel = getSectorDisplayName(
     now,
     snapshot.currentPhase,
@@ -100,7 +111,21 @@ export function CenterInfo({ snapshot, now, timezone, onPeriodSelect, isPeriodSe
           {dateInner}
         </button>
       ) : (
-        <div className={dateBlockClass}>{dateInner}</div>
+        <div className={dateBlockClass}>
+          {dateInner}
+          {isAyyamAlBid(snapshot.hijriDate) && onWhiteDaysSelect && (
+            <button
+              type="button"
+              className={`current-period ayyam-al-bid current-period-clickable${isWhiteDaysSelected ? ' is-selected' : ''}`}
+              onClick={(event) => {
+                event.stopPropagation();
+                onWhiteDaysSelect();
+              }}
+            >
+              <span className="current-period-subsectors">{sectorRing('Ayyam al-Bid')}</span>
+            </button>
+          )}
+        </div>
       )}
     </div>
   );

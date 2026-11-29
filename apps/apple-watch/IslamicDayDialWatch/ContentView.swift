@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 private let WATCH_RING_OUTER_DIAMETER_RATIO: CGFloat = 0.6645
 private let WATCH_CURRENT_PERIOD_FONT_RATIO: CGFloat = 20 / 420
@@ -14,7 +15,6 @@ private struct WatchDialMetrics {
     let dialSize: CGFloat
     let sectorTop: CGFloat
     let dateTop: CGFloat
-    let yearTop: CGFloat
     let centerOffsetY: CGFloat
     let dialVerticalOffset: CGFloat
     let maxTextWidth: CGFloat
@@ -31,7 +31,6 @@ private struct WatchDialMetrics {
         let holeHeight = dialSize * 0.5025
         sectorTop = holeTop + 55 * (holeHeight / 212)
         dateTop = holeTop + 100 * (holeHeight / 212)
-        yearTop = dateTop + (dateTop - sectorTop)
         centerOffsetY = dialSize * Self.lerp(-10 / 420, -8 / 420, compactness)
         dialVerticalOffset = dialSize * Self.lerp(8 / 420, 10 / 420, compactness)
         maxTextWidth = holeHeight * Self.lerp(0.72, 0.77, compactness)
@@ -99,7 +98,17 @@ struct ContentView: View {
                                 maxTextWidth: metrics.maxTextWidth
                             )
                                 .frame(maxWidth: .infinity)
-                                .offset(y: metrics.yearTop)
+                                .offset(y: watchYearTop(snapshot: snap, now: effectiveNow, metrics: metrics))
+                            if isAyyamAlBid(snap.hijriDate) {
+                                Text(L10n.sectorRing("Ayyam al-Bid"))
+                                    .font(.system(size: metrics.dialSize * WATCH_CURRENT_PERIOD_FONT_RATIO * 0.85, weight: .thin))
+                                    .foregroundColor(Colors.neutralHeadingWhite)
+                                    .lineLimit(1)
+                                    .minimumScaleFactor(0.6)
+                                    .frame(maxWidth: metrics.maxTextWidth)
+                                    .frame(maxWidth: .infinity)
+                                    .offset(y: watchAyyamTop(snapshot: snap, now: effectiveNow, metrics: metrics))
+                            }
                         }
                         .frame(width: metrics.dialSize, height: metrics.dialSize)
                         .offset(y: metrics.centerOffsetY)
@@ -212,6 +221,34 @@ private func watchEidHeadingTitle(hijriDate: HijriDate) -> String {
         return "EID AL-ADHA"
     }
     return ""
+}
+
+private func watchMonthFontRatio(_ parts: WatchHijriLabelParts) -> CGFloat {
+    if parts.extraEmphasizedCompactMonth { return WATCH_HIJRI_COMPACT_EXTRA_EMPHASIZED_FONT_RATIO }
+    if parts.emphasizedCompactMonth { return WATCH_HIJRI_COMPACT_EMPHASIZED_FONT_RATIO }
+    if parts.useCompactDayMonth { return WATCH_HIJRI_COMPACT_FONT_RATIO }
+    return WATCH_HIJRI_REGULAR_FONT_RATIO
+}
+
+/// Year follows the month line after it has shrunk to fit the hole. Long names such as Jumada al-Thani scale down, so the year must use that fitted height rather than the full font box.
+private func watchYearTop(snapshot: ComputedIslamicDay, now: Date, metrics: WatchDialMetrics) -> CGFloat {
+    let parts = getWatchHijriLabelParts(hijriDate: snapshot.hijriDate, snapshot: snapshot, now: now)
+    let dateSize = metrics.dialSize * watchMonthFontRatio(parts)
+    let sample = parts.showsEidHeading ? parts.dayText : "\(parts.dayText) \(parts.monthText.uppercased())"
+    let font = UIFont.systemFont(ofSize: dateSize, weight: .semibold)
+    let naturalWidth = (sample as NSString).size(withAttributes: [.font: font]).width
+    let fitted = min(1, max(0.58, metrics.maxTextWidth / max(naturalWidth, 1)))
+    let visualHeight = dateSize * fitted * 1.05
+    return metrics.dateTop + visualHeight + metrics.dialSize * (3.0 / 420.0)
+}
+
+/// Stays where it was before the year moved up: one step under the old year position.
+private func watchAyyamTop(snapshot: ComputedIslamicDay, now: Date, metrics: WatchDialMetrics) -> CGFloat {
+    let parts = getWatchHijriLabelParts(hijriDate: snapshot.hijriDate, snapshot: snapshot, now: now)
+    let dateLine = metrics.dialSize * watchMonthFontRatio(parts)
+    let yearLine = metrics.dialSize * WATCH_HIJRI_YEAR_FONT_RATIO
+    let previousYearTop = metrics.dateTop + dateLine * 1.18 + metrics.dialSize * (2.0 / 420.0)
+    return previousYearTop + yearLine * 1.05 + metrics.dialSize * (6.0 / 420.0)
 }
 
 private func getWatchHijriLabelParts(

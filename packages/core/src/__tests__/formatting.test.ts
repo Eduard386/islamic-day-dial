@@ -6,6 +6,7 @@ import {
   formatPhase,
   getSunriseToDhuhrSubPeriod,
   getSectorDisplayName,
+  isAyyamAlBid,
 } from '../formatting.js';
 
 describe('formatHijriDate', () => {
@@ -136,5 +137,28 @@ describe('getSectorDisplayName', () => {
 
   it('returns Last 3rd in last_third_to_fajr (distinct from Isha sector)', () => {
     expect(getSectorDisplayName(new Date(), 'last_third_to_fajr', timeline)).toBe('Last 3rd');
+  });
+});
+
+describe('isAyyamAlBid', () => {
+  const date = (day: number, monthNumber: number) => ({
+    day,
+    monthNumber,
+    monthNameEn: 'Jumada al-Thani',
+    year: 1448,
+  });
+
+  it('is the 13th, 14th and 15th of a month', () => {
+    expect(isAyyamAlBid(date(12, 6))).toBe(false);
+    expect(isAyyamAlBid(date(13, 6))).toBe(true);
+    expect(isAyyamAlBid(date(14, 6))).toBe(true);
+    expect(isAyyamAlBid(date(15, 6))).toBe(true);
+    expect(isAyyamAlBid(date(16, 6))).toBe(false);
+  });
+
+  it('leaves out the 13th of Dhul Hijjah and keeps the 14th and 15th', () => {
+    expect(isAyyamAlBid(date(13, 12))).toBe(false);
+    expect(isAyyamAlBid(date(14, 12))).toBe(true);
+    expect(isAyyamAlBid(date(15, 12))).toBe(true);
   });
 });

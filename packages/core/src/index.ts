@@ -30,6 +30,7 @@ export {
 export {
   formatHijriDate,
   formatHijriDateParts,
+  isAyyamAlBid,
   formatCountdown,
   formatPhase,
   formatCurrentPeriod,

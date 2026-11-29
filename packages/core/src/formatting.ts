@@ -18,6 +18,13 @@ export function formatHijriDateParts(date: HijriDate): HijriDateParts {
   return { dayMonth, year: String(date.year), isEid };
 }
 
+/** The white days are the 13th, 14th and 15th. The 13th of Dhul Hijjah is a day of Tashreeq, so it is left out. */
+export function isAyyamAlBid(date: Pick<HijriDate, 'day' | 'monthNumber'>): boolean {
+  if (date.day < 13 || date.day > 15) return false;
+  if (date.monthNumber === 12 && date.day === 13) return false;
+  return true;
+}
+
 export function formatCountdown(ms: number): string {
   if (ms <= 0) return '-00:00';
   const totalSeconds = Math.floor(ms / 1000);

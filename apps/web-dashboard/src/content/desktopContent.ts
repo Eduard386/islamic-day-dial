@@ -6,7 +6,7 @@ import {
 } from '@islamic-day-dial/core';
 import { t, textWithPublished } from '../lib/locale';
 
-export type ReadingKey = 'prayerTimings' | 'sunDay' | 'lastThird' | 'jumuah';
+export type ReadingKey = 'prayerTimings' | 'sunDay' | 'lastThird' | 'jumuah' | 'ayyamAlBid';
 
 export type ReadingBlock =
   | { kind: 'arabic'; text: string }
@@ -190,6 +190,19 @@ function technicalSection(id: string): TechnicalSection {
   };
 }
 
+const AYYAM_HADITH_ONE_AR =
+  'حَدَّثَنَا مُحَمَّدُ بْنُ كَثِيرٍ، حَدَّثَنَا هَمَّامٌ، عَنْ أَنَسٍ، أَخِي مُحَمَّدٍ عَنِ ابْنِ مِلْحَانَ الْقَيْسِيِّ، عَنْ أَبِيهِ، قَالَ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يَأْمُرُنَا أَنْ نَصُومَ الْبِيضَ ثَلاَثَ عَشْرَةَ وَأَرْبَعَ عَشْرَةَ وَخَمْسَ عَشْرَةَ. قَالَ وَقَالَ: هُنَّ كَهَيْئَةِ الدَّهْرِ.';
+const AYYAM_HADITH_ONE_EN =
+  'Narrated Qatadah Ibn Malhan al-Qaysi: The Messenger of Allah (ﷺ) used to command us to fast the days of the white (nights): thirteenth, fourteenth and fifteenth of the month. He said: This is like keeping perpetual fast.';
+const AYYAM_HADITH_TWO_AR =
+  'حَدَّثَنَا مَحْمُودُ بْنُ غَيْلاَنَ، حَدَّثَنَا أَبُو دَاوُدَ، قَالَ أَنْبَأَنَا شُعْبَةُ، عَنِ الأَعْمَشِ، قَالَ سَمِعْتُ يَحْيَى بْنَ سَامٍ، يُحَدِّثُ عَنْ مُوسَى بْنِ طَلْحَةَ، قَالَ سَمِعْتُ أَبَا ذَرٍّ، يَقُولُ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم: يَا أَبَا ذَرٍّ إِذَا صُمْتَ مِنَ الشَّهْرِ ثَلاَثَةَ أَيَّامٍ فَصُمْ ثَلاَثَ عَشْرَةَ وَأَرْبَعَ عَشْرَةَ وَخَمْسَ عَشْرَةَ.';
+const AYYAM_HADITH_TWO_EN =
+  'Abu Dharr narrated that the Messenger of Allah said: "O Abu Dharr! When you fast three days out of a month, then fast the thirteenth, fourteenth, and fifteenth."';
+const AYYAM_HADITH_THREE_AR =
+  'أَخْبَرَنَا الْقَاسِمُ بْنُ زَكَرِيَّا، قَالَ حَدَّثَنَا عُبَيْدُ اللَّهِ، قَالَ حَدَّثَنَا يَعْقُوبُ، عَنْ جَعْفَرٍ، عَنْ سَعِيدٍ، عَنِ ابْنِ عَبَّاسٍ، قَالَ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم لاَ يُفْطِرُ أَيَّامَ الْبِيضِ فِي حَضَرٍ وَلاَ سَفَرٍ.';
+const AYYAM_HADITH_THREE_EN =
+  'It was narrated that Ibn \'Abbas said: "The Messenger of Allah would not break fast on the days of Al-Bid whether he was a resident or traveling."';
+
 function readingContent(): Record<ReadingKey, ReadingPanelContent> {
   return {
     prayerTimings: {
@@ -242,6 +255,20 @@ function readingContent(): Record<ReadingKey, ReadingPanelContent> {
         { kind: 'arabic', text: PHONE_JUMUAH_HADITH_THREE_AR },
         { kind: 'english', text: textWithPublished(PHONE_JUMUAH_HADITH_THREE_EN, 'hadith.bukhari.937') },
         { kind: 'source', text: 'Sahih al-Bukhari 937' },
+      ],
+    },
+    ayyamAlBid: {
+      title: 'Ayyam al-Bid',
+      blocks: [
+        { kind: 'arabic', text: AYYAM_HADITH_ONE_AR },
+        { kind: 'english', text: textWithPublished(AYYAM_HADITH_ONE_EN, 'hadith.abudawud.2449') },
+        { kind: 'source', text: 'Sunan Abi Dawud 2449 · Sahih (Al-Albani)' },
+        { kind: 'arabic', text: AYYAM_HADITH_TWO_AR },
+        { kind: 'english', text: textWithPublished(AYYAM_HADITH_TWO_EN, 'hadith.tirmidhi.761') },
+        { kind: 'source', text: 'Jami` at-Tirmidhi 761 · Hasan' },
+        { kind: 'arabic', text: AYYAM_HADITH_THREE_AR },
+        { kind: 'english', text: textWithPublished(AYYAM_HADITH_THREE_EN, 'hadith.nasai.2345') },
+        { kind: 'source', text: "Sunan an-Nasa'i 2345" },
       ],
     },
   };

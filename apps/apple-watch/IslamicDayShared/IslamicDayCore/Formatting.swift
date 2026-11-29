@@ -10,6 +10,13 @@ func formatHijriDateParts(_ date: HijriDate) -> (dayMonth: String, year: String,
     return (dayMonth, String(date.year), isEid)
 }
 
+/// The white days are the 13th, 14th and 15th. The 13th of Dhul Hijjah is a day of Tashreeq, so it is left out.
+func isAyyamAlBid(_ date: HijriDate) -> Bool {
+    guard date.day >= 13 && date.day <= 15 else { return false }
+    if date.monthNumber == 12 && date.day == 13 { return false }
+    return true
+}
+
 let PERIOD_NAMES: [IslamicPhaseId: String] = [
     .maghrib_to_isha: "Maghrib",
     .isha_to_last_third: "Isha",

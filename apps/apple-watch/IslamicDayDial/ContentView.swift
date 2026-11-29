@@ -59,6 +59,12 @@ private let PHONE_DUHA_HADITH_THREE_AR = "قَالَ رَسُولُ اللَّه
 private let PHONE_DUHA_HADITH_THREE_EN = "Messenger of Allah (ﷺ) said: “Observe the dawn prayer, then stop praying when the sun is rising till it is fully up, for when it rises it comes up between the horns of Satan, and the unbelievers prostrate themselves to it at that time. Then pray, for the prayer is witnessed and attended (by angels) till the shadow becomes about the length of a lance; then cease prayer, for at that time Hell is heated up.”"
 private let PHONE_LAST_THIRD_HADITH_AR = "أَنَّ رَسُولَ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ ‏ \"يَنْزِلُ رَبُّنَا تَبَارَكَ وَتَعَالَى كُلَّ لَيْلَةٍ إِلَى السَّمَاءِ الدُّنْيَا حِينَ يَبْقَى ثُلُثُ اللَّيْلِ الْآخِرِ فَيَقُولُ مَنْ يَدْعُونِي فَأَسْتَجِيبَ لَهُ وَمَنْ يَسْأَلُنِي فَأُعْطِيَهُ وَمَنْ يَسْتَغْفِرُنِي فَأَغْفِرَ لَهُ ‏\"‏.‏"
 private let PHONE_LAST_THIRD_HADITH_EN = "Allah's Messenger (ﷺ) said, \"Our Lord, the Blessed and the Exalted, descends every night to the lowest heaven when one-third of the latter part of the night is left, and says: Who supplicates Me so that I may answer him? Who asks Me so that I may give to him? Who asks Me forgiveness so that I may forgive him?\""
+private let PHONE_AYYAM_HADITH_ONE_AR = "حَدَّثَنَا مُحَمَّدُ بْنُ كَثِيرٍ، حَدَّثَنَا هَمَّامٌ، عَنْ أَنَسٍ، أَخِي مُحَمَّدٍ عَنِ ابْنِ مِلْحَانَ الْقَيْسِيِّ، عَنْ أَبِيهِ، قَالَ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يَأْمُرُنَا أَنْ نَصُومَ الْبِيضَ ثَلاَثَ عَشْرَةَ وَأَرْبَعَ عَشْرَةَ وَخَمْسَ عَشْرَةَ. قَالَ وَقَالَ: هُنَّ كَهَيْئَةِ الدَّهْرِ."
+private let PHONE_AYYAM_HADITH_ONE_EN = "Narrated Qatadah Ibn Malhan al-Qaysi: The Messenger of Allah (ﷺ) used to command us to fast the days of the white (nights): thirteenth, fourteenth and fifteenth of the month. He said: This is like keeping perpetual fast."
+private let PHONE_AYYAM_HADITH_TWO_AR = "حَدَّثَنَا مَحْمُودُ بْنُ غَيْلاَنَ، حَدَّثَنَا أَبُو دَاوُدَ، قَالَ أَنْبَأَنَا شُعْبَةُ، عَنِ الأَعْمَشِ، قَالَ سَمِعْتُ يَحْيَى بْنَ سَامٍ، يُحَدِّثُ عَنْ مُوسَى بْنِ طَلْحَةَ، قَالَ سَمِعْتُ أَبَا ذَرٍّ، يَقُولُ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم: يَا أَبَا ذَرٍّ إِذَا صُمْتَ مِنَ الشَّهْرِ ثَلاَثَةَ أَيَّامٍ فَصُمْ ثَلاَثَ عَشْرَةَ وَأَرْبَعَ عَشْرَةَ وَخَمْسَ عَشْرَةَ."
+private let PHONE_AYYAM_HADITH_TWO_EN = "Abu Dharr narrated that the Messenger of Allah said: \"O Abu Dharr! When you fast three days out of a month, then fast the thirteenth, fourteenth, and fifteenth.\""
+private let PHONE_AYYAM_HADITH_THREE_AR = "أَخْبَرَنَا الْقَاسِمُ بْنُ زَكَرِيَّا، قَالَ حَدَّثَنَا عُبَيْدُ اللَّهِ، قَالَ حَدَّثَنَا يَعْقُوبُ، عَنْ جَعْفَرٍ، عَنْ سَعِيدٍ، عَنِ ابْنِ عَبَّاسٍ، قَالَ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم لاَ يُفْطِرُ أَيَّامَ الْبِيضِ فِي حَضَرٍ وَلاَ سَفَرٍ."
+private let PHONE_AYYAM_HADITH_THREE_EN = "It was narrated that Ibn 'Abbas said: \"The Messenger of Allah would not break fast on the days of Al-Bid whether he was a resident or traveling.\""
 private let PHONE_JUMUAH_AYAH_AR = "قَالَ اللَّهُ تَعَالَى: يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا نُودِىَ لِلصَّلَوٰةِ مِن يَوْمِ ٱلْجُمُعَةِ فَٱسْعَوْا۟ إِلَىٰ ذِكْرِ ٱللَّهِ وَذَرُوا۟ ٱلْبَيْعَ ۚ ذَٰلِكُمْ خَيْرٌۭ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ"
 private let PHONE_JUMUAH_AYAH_EN = "Allah, the Exalted, said: \"O believers! When the call to prayer is made on Friday, then proceed (diligently) to the remembrance of Allah and leave off (your) business. That is best for you, if only you knew\" [62:9]"
 private let PHONE_JUMUAH_HADITH_ONE_AR = "عَنِ النَّبِيِّ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ قَالَ ‏ \"الْجُمُعَةُ حَقٌّ وَاجِبٌ عَلَى كُلِّ مُسْلِمٍ فِي جَمَاعَةٍ إِلاَّ أَرْبَعَةً عَبْدٌ مَمْلُوكٌ أَوِ امْرَأَةٌ أَوْ صَبِيٌّ أَوْ مَرِيضٌ‏\""
@@ -466,7 +472,8 @@ struct ContentView: View {
                         presentation: homePresentation,
                         interactionsEnabled: !isInteractionLocked,
                         onDateTap: beginInsightPresentation,
-                        onCurrentSectorTap: beginCurrentSectorReading
+                        onCurrentSectorTap: beginCurrentSectorReading,
+                        onWhiteDaysTap: beginAyyamReading
                     )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
 
@@ -527,6 +534,11 @@ struct ContentView: View {
     private func dismissInsightPresentation(triggerHaptic: Bool) {
         guard case .hijri? = secondaryScreen else { return }
         dismissSecondaryScreen(triggerHaptic: triggerHaptic)
+    }
+
+    private func beginAyyamReading() {
+        guard !isInteractionLocked, secondaryScreen == nil else { return }
+        presentDalilScreen("Ayyam al-Bid")
     }
 
     private func beginCurrentSectorReading() {
@@ -931,6 +943,7 @@ private struct PhonePreStillsDialView: View {
     let interactionsEnabled: Bool
     let onDateTap: () -> Void
     let onCurrentSectorTap: () -> Void
+    let onWhiteDaysTap: () -> Void
 
     /// Sector line in the hole. On Eid, hide it during Duha and Dhuhr; Istiwa stays so the voluntary prayer is not read then.
     private var centerHoleSectorUpper: String? {
@@ -1012,6 +1025,30 @@ private struct PhonePreStillsDialView: View {
                     .frame(maxWidth: innerLabelWidth)
                     .frame(maxWidth: .infinity)
                     .offset(y: dateY)
+
+                    if isAyyamAlBid(snapshot.hijriDate) {
+                        let compactMonth = COMPACT_MONTH_NAMES.contains(snapshot.hijriDate.monthNameEn.lowercased())
+                        let dateStackHeight: CGFloat = (compactMonth ? 15 : 18) + 2 + 14
+                        let sectorTextBottom = sectorY + 6 + titleFontSize
+                        let gap = dateY - sectorTextBottom
+                        let ayyamY = dateY + dateStackHeight + gap - 14
+                        Button {
+                            onWhiteDaysTap()
+                        } label: {
+                            Text(L10n.sectorRing("Ayyam al-Bid"))
+                                .font(.system(size: 16, weight: .thin))
+                                .tracking(16 * 0.12)
+                                .foregroundColor(Colors.coolLabel)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.65)
+                                .frame(maxWidth: innerLabelWidth)
+                                .padding(.vertical, 6)
+                        }
+                        .buttonStyle(.plain)
+                        .allowsHitTesting(interactionsEnabled)
+                        .frame(maxWidth: .infinity)
+                        .offset(y: ayyamY)
+                    }
                 }
                 .frame(width: dialSize, height: dialSize)
                 .offset(y: labelStackOffsetY)
@@ -1649,6 +1686,29 @@ private struct PhoneSectorTitleSpotlightView: View {
                     arabic: PHONE_LAST_THIRD_HADITH_AR,
                     english: Scripture.display(id: "hadith.muslim.758", fallback: PHONE_LAST_THIRD_HADITH_EN),
                     source: "Sahih Muslim 758"
+                )
+            ]
+        }
+
+        if title == "Ayyam al-Bid" {
+            return [
+                ReadingPassage(
+                    id: "ayyam_one",
+                    arabic: PHONE_AYYAM_HADITH_ONE_AR,
+                    english: Scripture.display(id: "hadith.abudawud.2449", fallback: PHONE_AYYAM_HADITH_ONE_EN),
+                    source: "Sunan Abi Dawud 2449 · Sahih (Al-Albani)"
+                ),
+                ReadingPassage(
+                    id: "ayyam_two",
+                    arabic: PHONE_AYYAM_HADITH_TWO_AR,
+                    english: Scripture.display(id: "hadith.tirmidhi.761", fallback: PHONE_AYYAM_HADITH_TWO_EN),
+                    source: "Jami` at-Tirmidhi 761 · Hasan"
+                ),
+                ReadingPassage(
+                    id: "ayyam_three",
+                    arabic: PHONE_AYYAM_HADITH_THREE_AR,
+                    english: Scripture.display(id: "hadith.nasai.2345", fallback: PHONE_AYYAM_HADITH_THREE_EN),
+                    source: "Sunan an-Nasa'i 2345"
                 )
             ]
         }

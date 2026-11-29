@@ -931,6 +931,31 @@ button.center-date.center-date-clickable {
   top: var(--sector-top);
 }
 
+/* A step lighter and smaller than the sector title, and a little closer to the year. */
+.center-info-abs .ayyam-al-bid {
+  position: static;
+  transform: none;
+  margin-top: 10px;
+  min-height: 0;
+  padding: 0;
+  font-family: inherit;
+  font-size: calc(1.4rem * 0.72);
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  pointer-events: auto;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.center-info-abs .ayyam-al-bid .current-period-subsectors {
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 200;
+  line-height: 1;
+  letter-spacing: inherit;
+}
+
 .date-block {
   top: var(--date-top);
 }

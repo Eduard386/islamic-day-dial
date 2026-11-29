@@ -156,6 +156,8 @@ export default function App() {
               timezone={timezone}
               onPeriodSelect={currentReadableKey ? openCurrentReading : undefined}
               isPeriodSelected={selectedReading?.emphasisId === 'center'}
+              onWhiteDaysSelect={() => setSelectedReading({ key: 'ayyamAlBid', emphasisId: 'ayyam' })}
+              isWhiteDaysSelected={selectedReading?.key === 'ayyamAlBid'}
             />
           </div>
         </div>
