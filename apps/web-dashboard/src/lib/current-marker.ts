@@ -1,4 +1,4 @@
-import type { IslamicPhaseId, Location } from '@islamic-day-dial/core';
+import type { IslamicPhaseId, Location, SunriseToDhuhrSubPeriod } from '@islamic-day-dial/core';
 import { getMoonAppearance, type MoonAppearance } from '@islamic-day-dial/core';
 
 /**
@@ -16,9 +16,45 @@ export function isNightPeriod(currentPhase: IslamicPhaseId): boolean {
   return NIGHT_PHASES.has(currentPhase);
 }
 
+/**
+ * The moon shares the sun in the morning (Shuruq and Duha) and in the evening
+ * (Asr). Midday and Dhuhr stay sun only. The caller still requires the moon
+ * to be above the horizon.
+ */
+export function showsMoonBesideSun(
+  currentPhase: IslamicPhaseId,
+  sunriseSubPeriod: SunriseToDhuhrSubPeriod | null,
+): boolean {
+  if (currentPhase === 'asr_to_maghrib') return true;
+  if (currentPhase === 'sunrise_to_dhuhr') return sunriseSubPeriod !== 'midday';
+  return false;
+}
+
+/**
+ * 1 while the moon trails the sun. 0 on the time marker, at both ends of the
+ * day: it leaves the marker across the first `zoneDeg` after Shuruq, and
+ * rejoins it across the last `zoneDeg` before Maghrib.
+ */
+export function moonTrailBesideSun(
+  progressAngle: number,
+  sunriseAngleDeg: number,
+  maghribAngleDeg: number,
+  zoneDeg = 10,
+): number {
+  const norm = (angle: number) => ((angle % 360) + 360) % 360;
+  const progress = norm(progressAngle);
+  const sinceSunrise = norm(progress - norm(sunriseAngleDeg));
+  const untilMaghrib = norm(norm(maghribAngleDeg) - progress);
+  const ease = (distance: number) => {
+    const t = Math.min(1, Math.max(0, distance / zoneDeg));
+    return t * t * (3 - 2 * t);
+  };
+  return Math.min(ease(sinceSunrise), ease(untilMaghrib));
+}
+
 export type CurrentMarkerState = {
   isNight: boolean;
-  /** Only meaningful when isNight. Shape is astronomical; tilt needs a location. */
+  /** Shape is astronomical. Tilt and horizon need a location. */
   moon: MoonAppearance | null;
 };
 
@@ -27,9 +63,8 @@ export function getCurrentMarkerVisualState(
   now: Date,
   location: Location | null,
 ): CurrentMarkerState {
-  const isNight = isNightPeriod(currentPhase);
   return {
-    isNight,
-    moon: isNight ? getMoonAppearance(now, location) : null,
+    isNight: isNightPeriod(currentPhase),
+    moon: getMoonAppearance(now, location),
   };
 }

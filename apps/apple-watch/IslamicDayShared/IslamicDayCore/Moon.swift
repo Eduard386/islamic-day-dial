@@ -16,6 +16,10 @@ struct MoonAppearance {
     let moonRotationAngle: Double
     /// False when the rotation is the conventional diagram rather than the local sky.
     let geographicOrientation: Bool
+    /// Degrees of the moon's center above the geometric horizon. Nil without a usable location.
+    let moonAltitude: Double?
+    /// True when the center is above the horizon. True without a location, so the night glyph stays.
+    let aboveHorizon: Bool
 }
 
 private let moonDegrees = Double.pi / 180
@@ -62,6 +66,16 @@ private func moonEcliptic(_ days: Double) -> (lon: Double, lat: Double, distKm: 
         5.128 * moonDegrees * sin(latitudeArg),
         385001 - 20905 * cos(anomaly)
     )
+}
+
+private func moonGeometricAltitudeRadians(_ hourAngle: Double, _ latitude: Double, _ declination: Double) -> Double {
+    let sine = moonClamp(
+        sin(latitude) * sin(declination) +
+            cos(latitude) * cos(declination) * cos(hourAngle),
+        -1,
+        1
+    )
+    return asin(sine)
 }
 
 private func moonEquatorial(_ lon: Double, _ lat: Double) -> (ra: Double, dec: Double) {
@@ -159,7 +173,9 @@ func getMoonAppearance(date: Date, location: Location?) -> MoonAppearance {
             brightLimbAngle: brightLimbAngle,
             parallacticAngle: nil,
             moonRotationAngle: isWaxing ? 90 : 270,
-            geographicOrientation: false
+            geographicOrientation: false,
+            moonAltitude: nil,
+            aboveHorizon: true
         )
     }
 
@@ -171,6 +187,7 @@ func getMoonAppearance(date: Date, location: Location?) -> MoonAppearance {
         sin(hourAngle),
         tan(latitude) * cos(moonEq.dec) - sin(moonEq.dec) * cos(hourAngle)
     )
+    let moonAltitude = moonGeometricAltitudeRadians(hourAngle, latitude, moonEq.dec) / moonDegrees
 
     return MoonAppearance(
         moonPhase: moonPhase,
@@ -179,6 +196,8 @@ func getMoonAppearance(date: Date, location: Location?) -> MoonAppearance {
         brightLimbAngle: brightLimbAngle,
         parallacticAngle: moonWrap180(parallactic / moonDegrees),
         moonRotationAngle: moonWrap360((parallactic - brightLimb) / moonDegrees),
-        geographicOrientation: true
+        geographicOrientation: true,
+        moonAltitude: moonAltitude,
+        aboveHorizon: moonAltitude > 0
     )
 }

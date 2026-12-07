@@ -10,6 +10,10 @@
  * illuminated fraction. Topocentric parallax and refraction are omitted.
  * Within about one degree of the zenith the parallactic angle is poorly
  * defined and can swing quickly; that is a property of the local vertical.
+ *
+ * Altitude is the geometric height of the moon's center (Meeus chapter 13).
+ * Above the horizon means that height is positive. Without a usable location
+ * the altitude is unknown and the night glyph stays visible.
  */
 
 import type { Location } from './types.js';
@@ -36,6 +40,16 @@ export type MoonAppearance = {
   moonRotationAngle: number;
   /** False when the rotation is the conventional diagram rather than the local sky. */
   geographicOrientation: boolean;
+  /**
+   * Degrees of the moon's center above the geometric horizon.
+   * Null when no usable location was supplied.
+   */
+  moonAltitude: number | null;
+  /**
+   * True when the center is above the horizon.
+   * True without a location, so the night glyph stays visible.
+   */
+  aboveHorizon: boolean;
 };
 
 function clamp(value: number, min: number, max: number): number {
@@ -78,6 +92,16 @@ function moonEcliptic(days: number): { lon: number; lat: number; distKm: number 
     lat: 5.128 * DEG * Math.sin(latitudeArg),
     distKm: 385001 - 20905 * Math.cos(anomaly),
   };
+}
+
+function geometricAltitudeRadians(hourAngle: number, latitude: number, declination: number): number {
+  const sine = clamp(
+    Math.sin(latitude) * Math.sin(declination) +
+      Math.cos(latitude) * Math.cos(declination) * Math.cos(hourAngle),
+    -1,
+    1,
+  );
+  return Math.asin(sine);
 }
 
 function equatorial(lon: number, lat: number): { ra: number; dec: number } {
@@ -184,6 +208,8 @@ export function getMoonAppearance(date: Date, location: Location | null): MoonAp
       parallacticAngle: null,
       moonRotationAngle: isWaxing ? 90 : 270,
       geographicOrientation: false,
+      moonAltitude: null,
+      aboveHorizon: true,
     };
   }
 
@@ -195,6 +221,7 @@ export function getMoonAppearance(date: Date, location: Location | null): MoonAp
     Math.sin(hourAngle),
     Math.tan(latitude) * Math.cos(moonEq.dec) - Math.sin(moonEq.dec) * Math.cos(hourAngle),
   );
+  const moonAltitude = geometricAltitudeRadians(hourAngle, latitude, moonEq.dec) / DEG;
 
   return {
     moonPhase,
@@ -207,5 +234,7 @@ export function getMoonAppearance(date: Date, location: Location | null): MoonAp
     // (west, lowered by the ecliptic). The southern hemisphere lands near 270°.
     moonRotationAngle: wrap360((parallactic - brightLimb) / DEG),
     geographicOrientation: true,
+    moonAltitude,
+    aboveHorizon: moonAltitude > 0,
   };
 }

@@ -932,12 +932,51 @@ private struct CurrentMarkerOverlay: View {
         .frame(width: size, height: size)
     }
 
+    /// Morning (Shuruq and Duha) and evening (Asr). Midday and Dhuhr stay sun only.
+    private var moonSharesTheSun: Bool {
+        if currentPhase == .asr_to_maghrib { return true }
+        guard currentPhase == .sunrise_to_dhuhr else { return false }
+        let sub = getSunriseToDhuhrSubPeriod(
+            now: now,
+            duhaStart: snapshot.timeline.duhaStart,
+            dhuhr: snapshot.timeline.dhuhr
+        )
+        return sub != .midday
+    }
+
+    /// 1 while the moon trails the sun. 0 on the marker at Shuruq and at Maghrib.
+    /// Mirrors `moonTrailBesideSun` across both sun roll zones.
+    private var dayMoonTrail: CGFloat {
+        func ease(_ distance: Double) -> CGFloat {
+            let t = min(1, max(0, distance / ROLL_ZONE_DEG))
+            return t * t * (3 - 2 * t)
+        }
+        let sinceSunrise = normAngle(progressAngle - sunriseAngle)
+        let untilMaghrib = normAngle(maghribAngle - progressAngle)
+        return min(ease(sinceSunrise), ease(untilMaghrib))
+    }
+
+    /// Trails the sun along the ring, then glides onto the time marker.
+    private var dayMoonOffset: CGSize {
+        let outwardX = markerCenter.x - ccx
+        let outwardY = markerCenter.y - ccy
+        let radial = max(hypot(outwardX, outwardY), 0.001)
+        let distance = markerR * 2.05 * dayMoonTrail
+        return CGSize(width: outwardY / radial * distance, height: -outwardX / radial * distance)
+    }
+
     @ViewBuilder
     private var markerContent: some View {
         if isNight {
-            moonView
+            moonView(shift: .zero, quiet: false)
         } else if let state = sunMarkerState {
-            sunView(state: state)
+            let moon = getMoonAppearance(date: now, location: observerLocation)
+            ZStack {
+                sunView(state: state)
+                if moon.geographicOrientation && moon.aboveHorizon && moonSharesTheSun {
+                    moonView(shift: dayMoonOffset, quiet: true, diskOpacity: 0.5 * dayMoonTrail)
+                }
+            }
         }
     }
 
@@ -965,7 +1004,7 @@ private struct CurrentMarkerOverlay: View {
     }
 
     @ViewBuilder
-    private var moonView: some View {
+    private func moonView(shift: CGSize, quiet: Bool, diskOpacity: CGFloat = 0.5) -> some View {
         let moon = getMoonAppearance(date: now, location: observerLocation)
         let innerMoonR = markerR * MOON_INNER_R
         let fullyLit = moon.moonIllumination >= 0.997
@@ -975,30 +1014,46 @@ private struct CurrentMarkerOverlay: View {
         let moonColor = renderVariant == .phone
             ? Color(red: 0.89, green: 0.85, blue: 0.78)
             : MOON_LUNAR
+        let glowOpacity = quiet ? 0.22 : (renderVariant == .phone ? 0.65 : 0.25)
+        let glowRadius = quiet ? innerMoonR * 0.18 : (renderVariant == .phone ? innerMoonR * 0.45 : 0)
 
         let moonContent = Circle()
             .fill(moonColor)
             .frame(width: innerMoonR * 2, height: innerMoonR * 2)
-            .shadow(color: moonColor.opacity(renderVariant == .phone ? 0.65 : 0.25), radius: renderVariant == .phone ? innerMoonR * 0.45 : 0)
+            .shadow(color: moonColor.opacity(glowOpacity), radius: glowRadius)
 
+        let crescent = moonContent.mask(
+            ZStack {
+                Circle().fill(.white)
+                Circle()
+                    .fill(.white)
+                    .frame(width: innerMoonR * 2, height: innerMoonR * 2)
+                    .offset(x: innerMoonR * shadow)
+                    .blendMode(.destinationOut)
+            }
+            .frame(width: innerMoonR * 2, height: innerMoonR * 2)
+        )
         let shaped = Group {
             if fullyLit {
                 moonContent
+            } else if quiet {
+                ZStack {
+                    Circle()
+                        .fill(moonColor.opacity(diskOpacity))
+                        .frame(width: innerMoonR * 2, height: innerMoonR * 2)
+                    crescent
+                }
             } else {
-                moonContent.mask(
-                    ZStack {
-                        Circle().fill(.white)
-                        Circle()
-                            .fill(.white)
-                            .frame(width: innerMoonR * 2, height: innerMoonR * 2)
-                            .offset(x: innerMoonR * shadow)
-                            .blendMode(.destinationOut)
-                    }
-                    .frame(width: innerMoonR * 2, height: innerMoonR * 2)
-                )
+                crescent
             }
         }
-        shaped.rotationEffect(.degrees(moon.moonRotationAngle - 90))
+        // The glyph stays on the time marker and disappears while the center
+        // is below the horizon. Without coordinates it stays up all night.
+        // By day it sits just beside the sun, and the sun stays the brighter disk.
+        shaped
+            .rotationEffect(.degrees(moon.moonRotationAngle - 90))
+            .offset(shift)
+            .opacity(moon.aboveHorizon ? 1 : 0)
     }
 }
 

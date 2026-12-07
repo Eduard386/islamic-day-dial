@@ -118,6 +118,49 @@ describe('moon orientation', () => {
 
     const broken = getMoonAppearance(instant, { latitude: 120, longitude: 10 });
     expect(broken.geographicOrientation).toBe(false);
+    expect(broken.aboveHorizon).toBe(true);
+    expect(broken.moonAltitude).toBeNull();
+  });
+});
+
+describe('moon horizon', () => {
+  it('is up after dusk and down before midnight on a young crescent', () => {
+    const evening = getMoonAppearance(new Date('2025-01-02T16:00:00Z'), ISTANBUL);
+    const late = getMoonAppearance(new Date('2025-01-02T20:00:00Z'), ISTANBUL);
+    expect(evening.aboveHorizon).toBe(true);
+    expect(evening.moonAltitude).toBeCloseTo(12.1, 1);
+    expect(late.aboveHorizon).toBe(false);
+    expect(late.moonAltitude).toBeCloseTo(-27.7, 1);
+  });
+
+  it('stays up through the night around full moon', () => {
+    const middle = getMoonAppearance(new Date('2025-01-13T22:00:00Z'), ISTANBUL);
+    const beforeDawn = getMoonAppearance(new Date('2025-01-14T02:00:00Z'), ISTANBUL);
+    expect(middle.aboveHorizon).toBe(true);
+    expect(middle.moonAltitude).toBeCloseTo(74.3, 1);
+    expect(beforeDawn.aboveHorizon).toBe(true);
+    expect(beforeDawn.moonAltitude).toBeGreaterThan(40);
+  });
+
+  it('is down in the evening and up before sunrise on an old crescent', () => {
+    const evening = getMoonAppearance(new Date('2025-01-25T16:00:00Z'), ISTANBUL);
+    const beforeSunrise = getMoonAppearance(new Date('2025-01-26T04:00:00Z'), ISTANBUL);
+    expect(evening.aboveHorizon).toBe(false);
+    expect(evening.moonAltitude).toBeCloseTo(-53.1, 1);
+    expect(beforeSunrise.aboveHorizon).toBe(true);
+    expect(beforeSunrise.moonAltitude).toBeCloseTo(7.1, 1);
+  });
+
+  it('follows the observer, and stays visible when coordinates are missing', () => {
+    const instant = new Date('2025-01-07T18:00:00Z');
+    const istanbul = getMoonAppearance(instant, ISTANBUL);
+    const sydney = getMoonAppearance(instant, SYDNEY);
+    expect(istanbul.aboveHorizon).toBe(true);
+    expect(sydney.aboveHorizon).toBe(false);
+
+    const missing = getMoonAppearance(new Date('2025-01-02T20:00:00Z'), null);
+    expect(missing.aboveHorizon).toBe(true);
+    expect(missing.moonAltitude).toBeNull();
   });
 });
 

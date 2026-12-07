@@ -1,5 +1,5 @@
-import { moonDiskShadowOffset, type IslamicPhaseId } from '@islamic-day-dial/core';
-import type { CurrentMarkerState } from '../lib/current-marker';
+import { moonDiskShadowOffset, type IslamicPhaseId, type SunriseToDhuhrSubPeriod } from '@islamic-day-dial/core';
+import { moonTrailBesideSun, showsMoonBesideSun, type CurrentMarkerState } from '../lib/current-marker';
 
 type Props = {
   x: number;
@@ -175,6 +175,32 @@ export function CurrentMarker({ x, y, r, size, state, currentPhase, progressAngl
   const { reveal, boundaryAngle, isRollIn, isInRedZone } = getBlackDiskReveal(progressAngle, sunriseAngleDeg, maghribAngleDeg, isMoonOnlySector);
 
   const isBrightSun = reveal > 0 && SUN_PHASES.has(currentPhase);
+  // Night: on the time marker while the center is above the horizon.
+  // Without coordinates it stays up all night. By day it joins the sun only
+  // in the morning and the evening, and only with a known horizon.
+  const showNightMoon = Boolean(isNight && moon?.aboveHorizon);
+  const sunriseSubPeriod: SunriseToDhuhrSubPeriod | null =
+    currentPhase !== 'sunrise_to_dhuhr'
+      ? null
+      : isInMiddaySubPeriod
+        ? 'midday'
+        : isInSunriseSubPeriod
+          ? 'sunrise'
+          : 'duha';
+  const showDayMoon = Boolean(
+    isBrightSun &&
+      showsMoonBesideSun(currentPhase, sunriseSubPeriod) &&
+      moon?.geographicOrientation &&
+      moon.aboveHorizon,
+  );
+  // Trail the sun along the ring, then glide onto the time marker as Maghrib begins.
+  const outwardX = x - centerX;
+  const outwardY = y - centerY;
+  const radial = Math.hypot(outwardX, outwardY) || 1;
+  const dayTrail = moonTrailBesideSun(progressAngle, sunriseAngleDeg, maghribAngleDeg, ROLL_ZONE_DEG);
+  const dayShift = r * 2.05 * dayTrail;
+  const dayMoonX = (outwardY / radial) * dayShift;
+  const dayMoonY = (-outwardX / radial) * dayShift;
   const useOrange = isBrightSun && !isRollIn && !!isInSunriseSubPeriod;
   const useRed = isBrightSun && isInRedZone;
   const useMidday = isBrightSun && currentPhase === 'sunrise_to_dhuhr' && !isRollIn && !useOrange && !!isInMiddaySubPeriod;
@@ -310,8 +336,7 @@ export function CurrentMarker({ x, y, r, size, state, currentPhase, progressAngl
               </>
             );
           })()}
-        {/* Night: луна всегда, даже если торчит за риску Sunrise */}
-        {isNight && moon && (
+        {showNightMoon && moon && (
           <g transform={`rotate(${moonDrawAngle})`}>
             {isMoonOnlySector ? (
               moonFullyLit ? (
@@ -346,7 +371,7 @@ export function CurrentMarker({ x, y, r, size, state, currentPhase, progressAngl
 
   return (
     <g transform={`translate(${x}, ${y})`}>
-      {isMoonOnlySector && moon && !moonFullyLit && (
+      {showNightMoon && isMoonOnlySector && moon && !moonFullyLit && (
         <defs>
           <mask id={crescentMaskId}>
             <circle r={innerR} fill="white" />
@@ -397,6 +422,26 @@ export function CurrentMarker({ x, y, r, size, state, currentPhase, progressAngl
         </>
       ) : (
         <g clipPath={`url(#marker-disk-clip${suffix})`}>{diskClipContents}</g>
+      )}
+      {showDayMoon && moon && (
+        <g transform={`translate(${dayMoonX}, ${dayMoonY})`}>
+          <defs>
+            <mask id={`${crescentMaskId}-day`}>
+              <circle r={innerR} fill="white" />
+              {!moonFullyLit && (
+                <circle
+                  r={innerR}
+                  cx={moonShadow * innerR}
+                  cy={0}
+                  fill="black"
+                  transform={`rotate(${moonDrawAngle})`}
+                />
+              )}
+            </mask>
+          </defs>
+          <circle r={innerR} fill={MOON_LUNAR_FILL} opacity={0.5 * dayTrail} />
+          <circle r={innerR} fill={MOON_LUNAR_FILL} mask={`url(#${crescentMaskId}-day)`} />
+        </g>
       )}
     </g>
   );
