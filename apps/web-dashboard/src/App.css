@@ -366,6 +366,21 @@ body {
   color: rgba(212, 175, 115, 0.95);
 }
 
+.desktop-month-name[lang='ar'],
+.desktop-month-name[lang='ur'],
+.desktop-month-name[lang='fa'],
+.desktop-dalil-source[lang='ar'],
+.desktop-dalil-source[lang='ur'],
+.desktop-dalil-source[lang='fa'] {
+  font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  letter-spacing: 0;
+}
+
+.desktop-month-name[lang='bn'],
+.desktop-dalil-source[lang='bn'] {
+  letter-spacing: 0;
+}
+
 .desktop-stage {
   min-width: 0;
   display: flex;
@@ -1568,6 +1583,21 @@ button.center-date.center-date-clickable {
 .desktop-dalil-english--prose {
   text-align: left;
   max-width: 24rem;
+}
+
+.desktop-dalil-english[lang='fa'],
+.desktop-dalil-english[lang='ur'],
+.dial-below-ring-ayah__english[lang='fa'],
+.dial-below-ring-ayah__english[lang='ur'],
+.desktop-months-translation[lang='fa'],
+.desktop-months-translation[lang='ur'] {
+  font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  letter-spacing: 0;
+}
+
+.desktop-dalil-english--prose[lang='fa'],
+.desktop-dalil-english--prose[lang='ur'] {
+  text-align: right;
 }
 
 .desktop-dalil-source {

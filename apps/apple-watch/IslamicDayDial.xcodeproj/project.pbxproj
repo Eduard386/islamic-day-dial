@@ -7,6 +7,33 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A401AA000000000000000001 /* scripture-ar.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B001AA00000000000001 /* scripture-ar.json */; };
+		A401AA000000000000000002 /* scripture-ar.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B001AA00000000000001 /* scripture-ar.json */; };
+		A401AA000000000000000003 /* scripture-ar.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B001AA00000000000001 /* scripture-ar.json */; };
+		A401AA000000000000000004 /* scripture-ar.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B001AA00000000000001 /* scripture-ar.json */; };
+		A402AA000000000000000001 /* ui-ar.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B002AA00000000000002 /* ui-ar.json */; };
+		A402AA000000000000000002 /* ui-ar.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B002AA00000000000002 /* ui-ar.json */; };
+		A402AA000000000000000003 /* ui-ar.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B002AA00000000000002 /* ui-ar.json */; };
+		A402AA000000000000000004 /* ui-ar.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B002AA00000000000002 /* ui-ar.json */; };
+		A403AA000000000000000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B003AA00000000000003 /* InfoPlist.strings */; };
+		B4C100000000000000000001 /* scripture-ms.json in Resources */ = {isa = PBXBuildFile; fileRef = D4C100000000000000000001 /* scripture-ms.json */; };
+		B4C100000000000000000002 /* scripture-ms.json in Resources */ = {isa = PBXBuildFile; fileRef = D4C100000000000000000001 /* scripture-ms.json */; };
+		B4C100000000000000000003 /* scripture-ms.json in Resources */ = {isa = PBXBuildFile; fileRef = D4C100000000000000000001 /* scripture-ms.json */; };
+		B4C100000000000000000004 /* scripture-ms.json in Resources */ = {isa = PBXBuildFile; fileRef = D4C100000000000000000001 /* scripture-ms.json */; };
+		B4C200000000000000000001 /* ui-ms.json in Resources */ = {isa = PBXBuildFile; fileRef = D4C200000000000000000002 /* ui-ms.json */; };
+		B4C200000000000000000002 /* ui-ms.json in Resources */ = {isa = PBXBuildFile; fileRef = D4C200000000000000000002 /* ui-ms.json */; };
+		B4C200000000000000000003 /* ui-ms.json in Resources */ = {isa = PBXBuildFile; fileRef = D4C200000000000000000002 /* ui-ms.json */; };
+		B4C200000000000000000004 /* ui-ms.json in Resources */ = {isa = PBXBuildFile; fileRef = D4C200000000000000000002 /* ui-ms.json */; };
+		B4C300000000000000000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D4C300000000000000000003 /* InfoPlist.strings */; };
+		F5E100000000000000000001 /* scripture-fa.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F100000000000000000001 /* scripture-fa.json */; };
+		F5E100000000000000000002 /* scripture-fa.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F100000000000000000001 /* scripture-fa.json */; };
+		F5E100000000000000000003 /* scripture-fa.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F100000000000000000001 /* scripture-fa.json */; };
+		F5E100000000000000000004 /* scripture-fa.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F100000000000000000001 /* scripture-fa.json */; };
+		F5E200000000000000000001 /* ui-fa.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F200000000000000000002 /* ui-fa.json */; };
+		F5E200000000000000000002 /* ui-fa.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F200000000000000000002 /* ui-fa.json */; };
+		F5E200000000000000000003 /* ui-fa.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F200000000000000000002 /* ui-fa.json */; };
+		F5E200000000000000000004 /* ui-fa.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F200000000000000000002 /* ui-fa.json */; };
+		F5E300000000000000000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = E5F300000000000000000003 /* InfoPlist.strings */; };
 		02FB79CBA34CEABF545A2125 /* scripture-id.json in Resources */ = {isa = PBXBuildFile; fileRef = 9C775DEC85AD7546401468DD /* scripture-id.json */; };
 		04C3AF609FF91BE919D40D7C /* GlowWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33EA8F92F7D8C05232ABA035 /* GlowWindow.swift */; };
 		0515463CD896F287EDC9C269 /* PhoneHomePresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20E5CDD64C5094219F566110 /* PhoneHomePresentationTests.swift */; };
@@ -29,6 +56,7 @@
 		267CAAF0C864924071E4CE3C /* Amiri-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 1348CF6DFE70C74AA706B92E /* Amiri-OFL.txt */; };
 		29FE9E3A8301BC9F5DEF6447 /* SegmentGradients.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79AE0006DD081FDDF9E25299 /* SegmentGradients.swift */; };
 		2A278CB3259D8350579FFD4C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DD29CDA7D639629AC0DDFBBD /* Assets.xcassets */; };
+		2B7F50C8A1D94E63B0A75C18 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */; };
 		2BF82D345F5DCD3A8C0B30DB /* WidgetPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104FF42BB05556065331C6FD /* WidgetPresentation.swift */; };
 		2C2023D6DDDF4EE10A7BDA1F /* ui-tr.json in Resources */ = {isa = PBXBuildFile; fileRef = 829D7B5C684A626F77A89477 /* ui-tr.json */; };
 		2C3711A0994237BAA6C29522 /* Adhan in Frameworks */ = {isa = PBXBuildFile; productRef = 97B7F54DCBC457A3C0362B68 /* Adhan */; };
@@ -63,11 +91,6 @@
 		4C202E9C0F1D1DBE6EF8B5FA /* SegmentGradients.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79AE0006DD081FDDF9E25299 /* SegmentGradients.swift */; };
 		4E1BDFAFD38A7D90BC42CD4B /* ui-fr.json in Resources */ = {isa = PBXBuildFile; fileRef = DCCDD9C2D77BF88EAA41EF5F /* ui-fr.json */; };
 		4F6313AB0881CE566C7CFACD /* GlowWindowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE978CCE5827A9F804A61F80 /* GlowWindowTests.swift */; };
-		8F2C41B0A6E95D37C1B84A02 /* MoonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E1A0C93D4B75F28A9C30E41 /* MoonTests.swift */; };
-		E3A91C04B7D25F68A0C14E77 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */; };
-		F08B62D19C4A73E5B2D80F16 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */; };
-		91D4A7E0C5B38F12A6E49C03 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */; };
-		2B7F50C8A1D94E63B0A75C18 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */; };
 		4F8D0AF2BB1B7A5E991DFBEB /* ui-ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 653A19E86BBE799721B56AF6 /* ui-ru.json */; };
 		52583055C945D8BCF0954266 /* PrayerTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC72BFCA4E1CCF8FA27ED55 /* PrayerTimes.swift */; };
 		5330C0800B99204A2FC86AAB /* WidgetPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104FF42BB05556065331C6FD /* WidgetPresentation.swift */; };
@@ -102,7 +125,9 @@
 		8B04AA883A15EFDEDA87DDA8 /* GlowWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33EA8F92F7D8C05232ABA035 /* GlowWindow.swift */; };
 		8C18B00F1E1F4E7AC4B1EA39 /* Geometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20A616ADCAF43A68D76AB049 /* Geometry.swift */; };
 		8D276F8E3D9E528A6F304EB9 /* scripture-bn.json in Resources */ = {isa = PBXBuildFile; fileRef = CDD771F88F4D4E57D20E704D /* scripture-bn.json */; };
+		8F2C41B0A6E95D37C1B84A02 /* MoonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E1A0C93D4B75F28A9C30E41 /* MoonTests.swift */; };
 		914D6BDE5E5473FCDF25A408 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0004DD5BF9C829870656C4B7 /* PrivacyInfo.xcprivacy */; };
+		91D4A7E0C5B38F12A6E49C03 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */; };
 		93A994E39818F4BC737855CD /* PrayerTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC72BFCA4E1CCF8FA27ED55 /* PrayerTimes.swift */; };
 		9E655BD1E73E685E1BBA27F4 /* IslamicDayDialWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EEC3B1FDAE79A2CA8FD05F4 /* IslamicDayDialWidget.swift */; };
 		9ECE1DB1B53DDBFC55C2BFE3 /* Geometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20A616ADCAF43A68D76AB049 /* Geometry.swift */; };
@@ -149,6 +174,7 @@
 		DE31D6BD59102804EA4857B4 /* scripture-fr.json in Resources */ = {isa = PBXBuildFile; fileRef = 0460AD070A62A77DE07BE587 /* scripture-fr.json */; };
 		DF31FC1736DDC392551E2318 /* ui-id.json in Resources */ = {isa = PBXBuildFile; fileRef = F5CEAC0788F3ACFF7601E6FF /* ui-id.json */; };
 		E2210734540F9D95197BC6BE /* scripture-ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 1CC6F515796134B8B2B52317 /* scripture-ru.json */; };
+		E3A91C04B7D25F68A0C14E77 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */; };
 		E504CF296FC317F8572EE640 /* scripture-id.json in Resources */ = {isa = PBXBuildFile; fileRef = 9C775DEC85AD7546401468DD /* scripture-id.json */; };
 		E5ADE40412470A33665E675C /* PrayerNotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4CB3EBE34CFD5D8C0C10190 /* PrayerNotificationScheduler.swift */; };
 		E7BD1B3D2E3EAEC04E66A7D7 /* ui-ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 653A19E86BBE799721B56AF6 /* ui-ru.json */; };
@@ -158,6 +184,7 @@
 		EFC33EE2561C028235AE289D /* GlowWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33EA8F92F7D8C05232ABA035 /* GlowWindow.swift */; };
 		F00C10D6FEBE5E5875265BBF /* ui-fr.json in Resources */ = {isa = PBXBuildFile; fileRef = DCCDD9C2D77BF88EAA41EF5F /* ui-fr.json */; };
 		F02BFDB87A3392322D6DA21C /* ui-fr.json in Resources */ = {isa = PBXBuildFile; fileRef = DCCDD9C2D77BF88EAA41EF5F /* ui-fr.json */; };
+		F08B62D19C4A73E5B2D80F16 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */; };
 		F13ECF9E6A4B0019439A9EB9 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4B820D7DEBA6D3FA28E6B2 /* L10n.swift */; };
 		F1D1AF9BBAE0DDD5503299CD /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = AC4615F7AF4806DE0A77CEFF /* InfoPlist.strings */; };
 		F4427C5FB5540157C5F7B224 /* WatchRenderSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 683150B920EA725579156BCD /* WatchRenderSnapshot.swift */; };
@@ -223,16 +250,16 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
-		0004DD5BF9C829870656C4B7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		0004DD5BF9C829870656C4B7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		0460AD070A62A77DE07BE587 /* scripture-fr.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "scripture-fr.json"; sourceTree = "<group>"; };
 		06322A748CFC2A9CF44046DB /* IslamicDayDialWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IslamicDayDialWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		063F224900F9D839207C2427 /* Snapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Snapshot.swift; sourceTree = "<group>"; };
 		104FF42BB05556065331C6FD /* WidgetPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetPresentation.swift; sourceTree = "<group>"; };
 		1348CF6DFE70C74AA706B92E /* Amiri-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Amiri-OFL.txt"; sourceTree = "<group>"; };
 		184862CF96B343153975B1E0 /* ui-bn.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "ui-bn.json"; sourceTree = "<group>"; };
-		198C5249B9FCCCFE7493AC60 /* IslamicDayDialWidget.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = IslamicDayDialWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		198C5249B9FCCCFE7493AC60 /* IslamicDayDialWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = IslamicDayDialWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1CC6F515796134B8B2B52317 /* scripture-ru.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "scripture-ru.json"; sourceTree = "<group>"; };
-		1DFA2CFBE90EE8A137EEC6E9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		1DFA2CFBE90EE8A137EEC6E9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		20A616ADCAF43A68D76AB049 /* Geometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Geometry.swift; sourceTree = "<group>"; };
 		20E5CDD64C5094219F566110 /* PhoneHomePresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneHomePresentationTests.swift; sourceTree = "<group>"; };
 		2291BF8B68D8440214262E1A /* NightMarkers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightMarkers.swift; sourceTree = "<group>"; };
@@ -242,6 +269,15 @@
 		338B2525DABD91818C833DF3 /* CountdownTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownTests.swift; sourceTree = "<group>"; };
 		33EA8F92F7D8C05232ABA035 /* GlowWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlowWindow.swift; sourceTree = "<group>"; };
 		3867C357994E0F00765E2F95 /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = InfoPlist.strings; path = tr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		C4A1B001AA00000000000001 /* scripture-ar.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "scripture-ar.json"; sourceTree = "<group>"; };
+		C4A1B002AA00000000000002 /* ui-ar.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "ui-ar.json"; sourceTree = "<group>"; };
+		C4A1B003AA00000000000003 /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = InfoPlist.strings; path = ar.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		D4C100000000000000000001 /* scripture-ms.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "scripture-ms.json"; sourceTree = "<group>"; };
+		D4C200000000000000000002 /* ui-ms.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "ui-ms.json"; sourceTree = "<group>"; };
+		D4C300000000000000000003 /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = InfoPlist.strings; path = ms.lproj/InfoPlist.strings; sourceTree = "<group>"; };
+		E5F100000000000000000001 /* scripture-fa.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "scripture-fa.json"; sourceTree = "<group>"; };
+		E5F200000000000000000002 /* ui-fa.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "ui-fa.json"; sourceTree = "<group>"; };
+		E5F300000000000000000003 /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = InfoPlist.strings; path = fa.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		388E2C9F52BF2B1B0CF87B22 /* IslamicDayDialTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = IslamicDayDialTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		3AE8FFC8BD4ED0CB041267D3 /* WidgetPresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetPresentationTests.swift; sourceTree = "<group>"; };
 		4067560A35492BC7F967A38F /* WatchMirrorSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchMirrorSyncService.swift; sourceTree = "<group>"; };
@@ -259,11 +295,13 @@
 		684C8B93B4B6CAD8AC39EEC1 /* RingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RingView.swift; sourceTree = "<group>"; };
 		687447C6CC7C0318D1414504 /* WatchRenderSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRenderSnapshotTests.swift; sourceTree = "<group>"; };
 		6B8ED73ED962032E2BDD3BEA /* PrayerNotificationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerNotificationTests.swift; sourceTree = "<group>"; };
-		6BADD107DFD9B46327A36775 /* Config.xcconfig.example */ = {isa = PBXFileReference; path = Config.xcconfig.example; sourceTree = "<group>"; };
+		6BADD107DFD9B46327A36775 /* Config.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text; path = Config.xcconfig.example; sourceTree = "<group>"; };
+		6E1A0C93D4B75F28A9C30E41 /* MoonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonTests.swift; sourceTree = "<group>"; };
 		6F9F87D4AAABC1D2E69582B6 /* scripture-ur.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "scripture-ur.json"; sourceTree = "<group>"; };
 		71F2B1CD213BCAEFC16835A5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		7825BDC1F56A038CD4AC2728 /* ui-en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "ui-en.json"; sourceTree = "<group>"; };
 		79AE0006DD081FDDF9E25299 /* SegmentGradients.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentGradients.swift; sourceTree = "<group>"; };
+		7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Moon.swift; sourceTree = "<group>"; };
 		7EEC3B1FDAE79A2CA8FD05F4 /* IslamicDayDialWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslamicDayDialWidget.swift; sourceTree = "<group>"; };
 		829D7B5C684A626F77A89477 /* ui-tr.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "ui-tr.json"; sourceTree = "<group>"; };
 		980A19E58FF771E3ADFC7D4D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -272,8 +310,6 @@
 		A6AFD71C2DB37C124D06B287 /* GeometryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeometryTests.swift; sourceTree = "<group>"; };
 		AC4615F7AF4806DE0A77CEFF /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = InfoPlist.strings; path = fr.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		AE978CCE5827A9F804A61F80 /* GlowWindowTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GlowWindowTests.swift; sourceTree = "<group>"; };
-		6E1A0C93D4B75F28A9C30E41 /* MoonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonTests.swift; sourceTree = "<group>"; };
-		7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Moon.swift; sourceTree = "<group>"; };
 		AF1084879D9FBFF551BBC065 /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = InfoPlist.strings; path = id.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		B2826FD156CB2A8156678049 /* GeoResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeoResolver.swift; sourceTree = "<group>"; };
 		B4CB3EBE34CFD5D8C0C10190 /* PrayerNotificationScheduler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrayerNotificationScheduler.swift; sourceTree = "<group>"; };
@@ -289,7 +325,7 @@
 		D3715B31AE84BE3336BA0F3D /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		DCCDD9C2D77BF88EAA41EF5F /* ui-fr.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "ui-fr.json"; sourceTree = "<group>"; };
 		DD29CDA7D639629AC0DDFBBD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
-		E227165691AC83CDEE71442D /* IslamicDayDial.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = IslamicDayDial.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E227165691AC83CDEE71442D /* IslamicDayDial.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IslamicDayDial.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E5E1358BCAB9F46EF20E0204 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E62613E106128F27FFA2118A /* Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatting.swift; sourceTree = "<group>"; };
 		E6F56BD35CE45B29FB51C84C /* Amiri-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Amiri-Regular.ttf"; sourceTree = "<group>"; };
@@ -393,6 +429,9 @@
 				B8D4E76B6C1A49D289148AA3 /* Config.xcconfig */,
 				6BADD107DFD9B46327A36775 /* Config.xcconfig.example */,
 				D3715B31AE84BE3336BA0F3D /* ContentView.swift */,
+				E5F300000000000000000003 /* InfoPlist.strings */,
+				D4C300000000000000000003 /* InfoPlist.strings */,
+				C4A1B003AA00000000000003 /* InfoPlist.strings */,
 				98FEA981AF2696F4620E05E6 /* InfoPlist.strings */,
 				AC4615F7AF4806DE0A77CEFF /* InfoPlist.strings */,
 				AF1084879D9FBFF551BBC065 /* InfoPlist.strings */,
@@ -414,12 +453,18 @@
 		70B74856AC3F58C0BC34D51C /* resources */ = {
 			isa = PBXGroup;
 			children = (
+				E5F100000000000000000001 /* scripture-fa.json */,
+				D4C100000000000000000001 /* scripture-ms.json */,
+				C4A1B001AA00000000000001 /* scripture-ar.json */,
 				CDD771F88F4D4E57D20E704D /* scripture-bn.json */,
 				0460AD070A62A77DE07BE587 /* scripture-fr.json */,
 				9C775DEC85AD7546401468DD /* scripture-id.json */,
 				1CC6F515796134B8B2B52317 /* scripture-ru.json */,
 				4D5C87E24E3BF7E2271B6C9A /* scripture-tr.json */,
 				6F9F87D4AAABC1D2E69582B6 /* scripture-ur.json */,
+				E5F200000000000000000002 /* ui-fa.json */,
+				D4C200000000000000000002 /* ui-ms.json */,
+				C4A1B002AA00000000000002 /* ui-ar.json */,
 				184862CF96B343153975B1E0 /* ui-bn.json */,
 				7825BDC1F56A038CD4AC2728 /* ui-en.json */,
 				DCCDD9C2D77BF88EAA41EF5F /* ui-fr.json */,
@@ -598,10 +643,13 @@
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
+				ar,
 				bn,
 				en,
 				fr,
+				fa,
 				id,
+				ms,
 				ru,
 				tr,
 				ur,
@@ -638,15 +686,24 @@
 				2F7FEB67CF4E6CE7E409EC43 /* InfoPlist.strings in Resources */,
 				F1D1AF9BBAE0DDD5503299CD /* InfoPlist.strings in Resources */,
 				41790561337BC4EA9C26CD1C /* InfoPlist.strings in Resources */,
+				F5E300000000000000000001 /* InfoPlist.strings in Resources */,
+				B4C300000000000000000001 /* InfoPlist.strings in Resources */,
+				A403AA000000000000000001 /* InfoPlist.strings in Resources */,
 				33525ECF8765958FC68A6129 /* InfoPlist.strings in Resources */,
 				914D6BDE5E5473FCDF25A408 /* PrivacyInfo.xcprivacy in Resources */,
 				143599ABDAF1A55374EF78F6 /* ScheherazadeNew-Regular.ttf in Resources */,
+				F5E100000000000000000001 /* scripture-fa.json in Resources */,
+				B4C100000000000000000001 /* scripture-ms.json in Resources */,
+				A401AA000000000000000001 /* scripture-ar.json in Resources */,
 				893481D16AB992F311B61905 /* scripture-bn.json in Resources */,
 				FD09CA4039015028ACFB7AA8 /* scripture-fr.json in Resources */,
 				4A12D10A10723A7EAA4B1E04 /* scripture-id.json in Resources */,
 				EBB9CD76870F10A858278604 /* scripture-ru.json in Resources */,
 				C36D381D94646D7268D94CBF /* scripture-tr.json in Resources */,
 				170F00386AAF73955A11E499 /* scripture-ur.json in Resources */,
+				F5E200000000000000000001 /* ui-fa.json in Resources */,
+				B4C200000000000000000001 /* ui-ms.json in Resources */,
+				A402AA000000000000000001 /* ui-ar.json in Resources */,
 				57E6CB85F200E9AD5122F956 /* ui-bn.json in Resources */,
 				B85AF19402A378E729A7A1A4 /* ui-en.json in Resources */,
 				4E1BDFAFD38A7D90BC42CD4B /* ui-fr.json in Resources */,
@@ -663,12 +720,18 @@
 			files = (
 				2A278CB3259D8350579FFD4C /* Assets.xcassets in Resources */,
 				B2E1B6A27308E1B7BA764913 /* PrivacyInfo.xcprivacy in Resources */,
+				F5E100000000000000000002 /* scripture-fa.json in Resources */,
+				B4C100000000000000000002 /* scripture-ms.json in Resources */,
+				A401AA000000000000000002 /* scripture-ar.json in Resources */,
 				B6516CDB0CF56AEA368BC325 /* scripture-bn.json in Resources */,
 				DE31D6BD59102804EA4857B4 /* scripture-fr.json in Resources */,
 				02FB79CBA34CEABF545A2125 /* scripture-id.json in Resources */,
 				21E0888341E128E2630E2DC8 /* scripture-ru.json in Resources */,
 				9FDBBC2D3E037447D9C45FF9 /* scripture-tr.json in Resources */,
 				FE283B752870A1BF1542DB7E /* scripture-ur.json in Resources */,
+				F5E200000000000000000002 /* ui-fa.json in Resources */,
+				B4C200000000000000000002 /* ui-ms.json in Resources */,
+				A402AA000000000000000002 /* ui-ar.json in Resources */,
 				36D771651A0453ABFFCD8A3C /* ui-bn.json in Resources */,
 				AE0A7DC2EFC6AC8DCECA3782 /* ui-en.json in Resources */,
 				F00C10D6FEBE5E5875265BBF /* ui-fr.json in Resources */,
@@ -684,12 +747,18 @@
 			buildActionMask = 2147483647;
 			files = (
 				C7B0391577F7F0E3F599D66C /* Assets.xcassets in Resources */,
+				F5E100000000000000000003 /* scripture-fa.json in Resources */,
+				B4C100000000000000000003 /* scripture-ms.json in Resources */,
+				A401AA000000000000000003 /* scripture-ar.json in Resources */,
 				8D276F8E3D9E528A6F304EB9 /* scripture-bn.json in Resources */,
 				2E4530459FEAA621796950FD /* scripture-fr.json in Resources */,
 				E504CF296FC317F8572EE640 /* scripture-id.json in Resources */,
 				23E58C3EA4013A2C71AB8A2B /* scripture-ru.json in Resources */,
 				3B146FB59650F1287FF3EC18 /* scripture-tr.json in Resources */,
 				3F37EBE63CEC9BEB28C5331A /* scripture-ur.json in Resources */,
+				F5E200000000000000000003 /* ui-fa.json in Resources */,
+				B4C200000000000000000003 /* ui-ms.json in Resources */,
+				A402AA000000000000000003 /* ui-ar.json in Resources */,
 				3B4FDE7FEA0DF4C84C0A2E66 /* ui-bn.json in Resources */,
 				CC25B8ECF2FD70443B02EFD1 /* ui-en.json in Resources */,
 				F02BFDB87A3392322D6DA21C /* ui-fr.json in Resources */,
@@ -704,12 +773,18 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				F5E100000000000000000004 /* scripture-fa.json in Resources */,
+				B4C100000000000000000004 /* scripture-ms.json in Resources */,
+				A401AA000000000000000004 /* scripture-ar.json in Resources */,
 				C200E4DB81430AAF8BD02F73 /* scripture-bn.json in Resources */,
 				AF86694544B270210598ABB5 /* scripture-fr.json in Resources */,
 				35B8F5F10D060E6A2770C2AD /* scripture-id.json in Resources */,
 				E2210734540F9D95197BC6BE /* scripture-ru.json in Resources */,
 				5A0B0CBD8FD2CC5448C66414 /* scripture-tr.json in Resources */,
 				A233AEC4474E5CD9CA642AEF /* scripture-ur.json in Resources */,
+				F5E200000000000000000004 /* ui-fa.json in Resources */,
+				B4C200000000000000000004 /* ui-ms.json in Resources */,
+				A402AA000000000000000004 /* ui-ar.json in Resources */,
 				2E3B3936683CAE74FC30F699 /* ui-bn.json in Resources */,
 				3F7BF04279BD3EEC4184A1E5 /* ui-en.json in Resources */,
 				FA04AC72D6C80EFC1AD01B8E /* ui-fr.json in Resources */,

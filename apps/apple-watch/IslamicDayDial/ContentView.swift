@@ -34,11 +34,6 @@ private let PHONE_DUST_TINT = Color(red: 0.23, green: 0.18, blue: 0.13)
 private let PHONE_DRY_SHADE = Color(red: 0.06, green: 0.05, blue: 0.04)
 private let PHONE_INSIGHT_AYAH_AR = "قَالَ اللَّهُ تَعَالَى: إِنَّ عِدَّةَ الشُّهُورِ عِنْدَ اللَّهِ اثْنَا عَشَرَ شَهْرًا"
 private let PHONE_INSIGHT_AYAH_EN = "Allah, the Exalted, said:\"Indeed, the number of months ordained by Allah is twelve\" [9:36]"
-private let PHONE_HIJRI_MONTH_NAMES = [
-    "Muharram", "Safar", "Rabi al-Awwal", "Rabi al-Thani",
-    "Jumada al-Ula", "Jumada al-Thani", "Rajab", "Shaban",
-    "Ramadan", "Shawwal", "Dhul Qadah", "Dhul Hijjah"
-]
 private let PHONE_JIBRIL_GROUP_ONE: Set<String> = ["Dhuhr", "Asr", "Maghrib", "Isha", "Fajr"]
 private let PHONE_JIBRIL_GROUP_TWO: Set<String> = ["Shuruq", "Duha", "Istiwa"]
 private let PHONE_JIBRIL_HADITH_AR = "قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ‏ \"‏ أَمَّنِي جِبْرِيلُ عَلَيْهِ السَّلاَمُ عِنْدَ الْبَيْتِ مَرَّتَيْنِ فَصَلَّى بِيَ الظُّهْرَ حِينَ زَالَتِ الشَّمْسُ وَكَانَتْ قَدْرَ الشِّرَاكِ وَصَلَّى بِيَ الْعَصْرَ حِينَ كَانَ ظِلُّهُ مِثْلَهُ وَصَلَّى بِيَ - يَعْنِي الْمَغْرِبَ - حِينَ أَفْطَرَ الصَّائِمُ وَصَلَّى بِيَ الْعِشَاءَ حِينَ غَابَ الشَّفَقُ وَصَلَّى بِيَ الْفَجْرَ حِينَ حَرُمَ الطَّعَامُ وَالشَّرَابُ عَلَى الصَّائِمِ فَلَمَّا كَانَ الْغَدُ صَلَّى بِيَ الظُّهْرَ حِينَ كَانَ ظِلُّهُ مِثْلَهُ وَصَلَّى بِيَ الْعَصْرَ حِينَ كَانَ ظِلُّهُ مِثْلَيْهِ وَصَلَّى بِيَ الْمَغْرِبَ حِينَ أَفْطَرَ الصَّائِمُ وَصَلَّى بِيَ الْعِشَاءَ إِلَى ثُلُثِ اللَّيْلِ وَصَلَّى بِيَ الْفَجْرَ فَأَسْفَرَ ثُمَّ الْتَفَتَ إِلَىَّ فَقَالَ يَا مُحَمَّدُ هَذَا وَقْتُ الأَنْبِيَاءِ مِنْ قَبْلِكَ وَالْوَقْتُ مَا بَيْنَ هَذَيْنِ الْوَقْتَيْنِ ‏\"‏ ‏."
@@ -1088,12 +1083,14 @@ private struct PhoneDialBelowRingAyah: View {
                 .environment(\.layoutDirection, .rightToLeft)
                 .frame(maxWidth: contentWidth)
 
-            Text(Scripture.display(id: "quran.4.103", fallback: PHONE_DIAL_FOOTER_AYAH_4_103_EN))
-                .font(.system(size: englishSize, weight: .regular, design: .serif))
-                .foregroundStyle(Colors.softQuoteWhite)
-                .multilineTextAlignment(.center)
-                .lineSpacing(3)
-                .frame(maxWidth: contentWidth)
+            if let translation = Scripture.translation(id: "quran.4.103", fallback: PHONE_DIAL_FOOTER_AYAH_4_103_EN) {
+                Text(translation)
+                    .font(.system(size: englishSize, weight: .regular, design: .serif))
+                    .foregroundStyle(Colors.softQuoteWhite)
+                    .multilineTextAlignment(.center)
+                    .lineSpacing(3)
+                    .frame(maxWidth: contentWidth)
+            }
         }
         .padding(.bottom, 10)
         .accessibilityElement(children: .combine)
@@ -1287,14 +1284,16 @@ private struct PhoneHijriMonthsSheetView: View {
                             .padding(.top, safeTop + 18)
                             .padding(.bottom, 34)
 
-                        Text(Scripture.display(id: "quran.9.36", fallback: PHONE_INSIGHT_AYAH_EN))
-                            .font(.system(size: englishSize, weight: .regular, design: .serif))
-                            .foregroundColor(PHONE_HIJRI_MONTHS_IVORY_DIM)
-                            .multilineTextAlignment(.center)
-                            .lineSpacing(6)
-                            .fixedSize(horizontal: false, vertical: true)
-                            .frame(maxWidth: min(w - 52, 348))
-                            .padding(.bottom, 42)
+                        if let translation = Scripture.translation(id: "quran.9.36", fallback: PHONE_INSIGHT_AYAH_EN) {
+                            Text(translation)
+                                .font(.system(size: englishSize, weight: .regular, design: .serif))
+                                .foregroundColor(PHONE_HIJRI_MONTHS_IVORY_DIM)
+                                .multilineTextAlignment(.center)
+                                .lineSpacing(6)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .frame(maxWidth: min(w - 52, 348))
+                                .padding(.bottom, 42)
+                        }
 
                         HijriManuscriptRule(maxWidth: ruleWidth)
                             .padding(.horizontal, 28)
@@ -1341,7 +1340,8 @@ private struct PhoneHijriMonthsSheetView: View {
 
     @ViewBuilder
     private func monthRow(index: Int, w: CGFloat, monthNameSize: CGFloat, monthNumSize: CGFloat) -> some View {
-        let monthName = PHONE_HIJRI_MONTH_NAMES[index]
+        let storedMonth = L10n.hijriMonthName(index: index)
+        let monthName = AppLanguage.code == "en" ? phoneSentenceCaseMonth(storedMonth) : storedMonth
         let isCurrentMonth = snapshot.hijriDate.monthNumber == index + 1
         let num = String(format: "%02d", index + 1)
 
@@ -1356,8 +1356,12 @@ private struct PhoneHijriMonthsSheetView: View {
                 .monospacedDigit()
                 .frame(width: max(26, w * 0.07), alignment: .trailing)
 
-            Text(phoneSentenceCaseMonth(monthName))
-                .font(.system(size: monthNameSize, weight: .regular, design: .serif))
+            Text(monthName)
+                .font(
+                    AppLanguage.isRightToLeft
+                        ? phoneArabicFont(size: monthNameSize, weight: .regular)
+                        : .system(size: monthNameSize, weight: .regular, design: .serif)
+                )
                 .foregroundColor(isCurrentMonth ? PHONE_ANTIQUE_GOLD : PHONE_HIJRI_MONTHS_IVORY)
                 .lineLimit(2)
                 .minimumScaleFactor(0.78)
@@ -1780,7 +1784,7 @@ private struct PhoneSectorTitleSpotlightView: View {
     }
 
     private func dalilSourceDisplay(_ raw: String) -> String {
-        let t = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        let t = L10n.localizeSourceLine(raw.trimmingCharacters(in: .whitespacesAndNewlines))
         if t.hasPrefix("—") || t.hasPrefix("–") || t.hasPrefix("-") { return t }
         return "— \(t)"
     }
@@ -1836,22 +1840,28 @@ private struct PhoneSectorTitleSpotlightView: View {
                 .frame(maxWidth: min(layoutWidth - 40, 400))
                 .padding(.bottom, 28)
 
-            Text(passage.english)
-                .font(.system(size: englishSize, weight: .regular, design: .serif))
-                .foregroundStyle(PhoneDalilChrome.englishMist)
-                .multilineTextAlignment(isLongEnglish ? .leading : .center)
-                .lineSpacing(min(layoutWidth * 0.022, 9))
-                .fixedSize(horizontal: false, vertical: true)
-                .frame(
-                    maxWidth: min(layoutWidth - 52, isLongEnglish ? 340 : 380),
-                    alignment: isLongEnglish ? .leading : .center
-                )
-                .frame(maxWidth: .infinity)
-                .padding(.bottom, 20)
+            if !passage.english.isEmpty {
+                Text(passage.english)
+                    .font(.system(size: englishSize, weight: .regular, design: .serif))
+                    .foregroundStyle(PhoneDalilChrome.englishMist)
+                    .multilineTextAlignment(isLongEnglish ? .leading : .center)
+                    .lineSpacing(min(layoutWidth * 0.022, 9))
+                    .fixedSize(horizontal: false, vertical: true)
+                    .frame(
+                        maxWidth: min(layoutWidth - 52, isLongEnglish ? 340 : 380),
+                        alignment: isLongEnglish ? .leading : .center
+                    )
+                    .frame(maxWidth: .infinity)
+                    .padding(.bottom, 20)
+            }
 
             if let source = passage.source {
                 Text(dalilSourceDisplay(source))
-                    .font(.system(size: sourceSize, weight: .medium, design: .serif))
+                    .font(
+                        AppLanguage.isRightToLeft
+                            ? phoneArabicFont(size: sourceSize, weight: .medium)
+                            : .system(size: sourceSize, weight: .medium, design: .serif)
+                    )
                     .foregroundStyle(PhoneDalilChrome.accentGold.opacity(0.9))
                     .multilineTextAlignment(.center)
                     .fixedSize(horizontal: false, vertical: true)

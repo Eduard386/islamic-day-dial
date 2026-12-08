@@ -1,7 +1,7 @@
 import Foundation
 
 enum AppLanguage {
-    static let supported = ["tr", "id", "ur", "bn", "fr", "ru"]
+    static let supported = ["ar", "tr", "id", "ms", "fa", "ur", "bn", "fr", "ru"]
 
     static var code: String {
         for tag in Locale.preferredLanguages {
@@ -12,7 +12,7 @@ enum AppLanguage {
         return "en"
     }
 
-    static var isRightToLeft: Bool { code == "ur" }
+    static var isRightToLeft: Bool { code == "ar" || code == "ur" || code == "fa" }
 }
 
 enum L10n {
@@ -24,6 +24,28 @@ enum L10n {
     static func sectorProse(_ name: String) -> String {
         guard AppLanguage.code == "tr", let mapped = turkishSectors[name] else { return name }
         return mapped
+    }
+
+    /// Month list on the Hijri page. Index 0 is Muharram.
+    static func hijriMonthName(index: Int) -> String {
+        t("month.\(index + 1)")
+    }
+
+    /// Longer phrases first, so a grade is not partly rewritten as a collection name.
+    static func localizeSourceLine(_ source: String) -> String {
+        let phrases = [
+            ("Sahih (Al-Albani)", "source.sahihAlbani"),
+            ("Sunan Abi Dawud", "source.abudawud"),
+            ("Sahih al-Bukhari", "source.bukhari"),
+            ("Jami` at-Tirmidhi", "source.tirmidhi"),
+            ("Sunan an-Nasa'i", "source.nasai"),
+            ("Sahih Muslim", "source.muslim"),
+            ("Hadith", "source.hadith"),
+            ("Hasan", "source.hasan"),
+        ]
+        return phrases.reduce(source) { text, item in
+            text.replacingOccurrences(of: item.0, with: t(item.1))
+        }
     }
 
     /// Capital form for the ring. Turkish dotted İ is uppercased with a Turkish locale.
@@ -75,7 +97,14 @@ enum Scripture {
         let credit: String
     }
 
+    static func translation(id: String, fallback: String) -> String? {
+        let text = display(id: id, fallback: fallback)
+        return text.isEmpty ? nil : text
+    }
+
     static func display(id: String, fallback: String) -> String {
+        // The Arabic matn is already on screen. A second line would only repeat it.
+        if AppLanguage.code == "ar" { return "" }
         guard AppLanguage.code != "en", let passage = passage(id) else { return fallback }
         return [passage.text, passage.notes]
             .filter { !$0.isEmpty }

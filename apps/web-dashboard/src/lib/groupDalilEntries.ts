@@ -1,4 +1,5 @@
 import type { ReadingBlock } from '../content/desktopContent';
+import { localizeSourceLine } from './locale';
 
 export type DalilReadingEntry = {
   arabic: string;
@@ -23,7 +24,7 @@ export function dalilSectionLabelAr(index: number): string {
 }
 
 export function formatDalilSourceLine(source: string): string {
-  const t = source.trim();
+  const t = localizeSourceLine(source.trim());
   if (t.startsWith('—') || t.startsWith('–') || t.startsWith('-')) return t;
   return `— ${t}`;
 }

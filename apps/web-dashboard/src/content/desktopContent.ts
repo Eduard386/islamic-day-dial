@@ -117,21 +117,6 @@ export function getWebObservationalCueForSector(sectorTitle: string): string {
   return webObservationalCueForSectorTitle(sectorTitle);
 }
 
-export const WEB_HIJRI_MONTH_NAMES = [
-  'Muharram',
-  'Safar',
-  'Rabi al-Awwal',
-  'Rabi al-Thani',
-  'Jumada al-Ula',
-  'Jumada al-Thani',
-  'Rajab',
-  'Shaban',
-  'Ramadan',
-  'Shawwal',
-  'Dhul Qadah',
-  'Dhul Hijjah',
-] as const;
-
 const JIBRIL_GROUP = new Set(['Dhuhr', 'Asr', 'Maghrib', 'Isha', 'Fajr']);
 const SUN_DAY_GROUP = new Set(['Shuruq', 'Duha', 'Istiwa']);
 

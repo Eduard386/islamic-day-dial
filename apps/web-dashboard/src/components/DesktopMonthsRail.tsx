@@ -1,11 +1,7 @@
 import type { ComputedIslamicDay } from '@islamic-day-dial/core';
 import { forwardRef } from 'react';
-import {
-  WEB_HIJRI_MONTH_NAMES,
-  WEB_INSIGHT_AYAH_AR,
-  WEB_INSIGHT_AYAH_EN,
-} from '../content/desktopContent';
-import { currentLanguage, t, textWithPublished } from '../lib/locale';
+import { WEB_INSIGHT_AYAH_AR, WEB_INSIGHT_AYAH_EN } from '../content/desktopContent';
+import { currentLanguage, hijriMonthName, t, textWithPublished } from '../lib/locale';
 
 type Props = {
   snapshot: ComputedIslamicDay;
@@ -35,6 +31,7 @@ export const DesktopMonthsRail = forwardRef<HTMLElement, Props>(function Desktop
   ref,
 ) {
   const currentMonthIndex = Math.max(0, snapshot.hijriDate.monthNumber - 1);
+  const monthAyahTranslation = textWithPublished(WEB_INSIGHT_AYAH_EN, 'quran.9.36');
 
   return (
     <aside ref={ref} className="desktop-months-rail">
@@ -42,19 +39,23 @@ export const DesktopMonthsRail = forwardRef<HTMLElement, Props>(function Desktop
         <p className="desktop-months-ayah" dir="rtl" lang="ar">
           {WEB_INSIGHT_AYAH_AR}
         </p>
-        <p className="desktop-months-translation" dir="auto" lang={currentLanguage()}>
-          {textWithPublished(WEB_INSIGHT_AYAH_EN, 'quran.9.36')}
-        </p>
+        {monthAyahTranslation ? (
+          <p className="desktop-months-translation" dir="auto" lang={currentLanguage()}>
+            {monthAyahTranslation}
+          </p>
+        ) : null}
         <DesktopMonthsOrnament />
         <p className="desktop-months-section-label">{t('hijriMonths')}</p>
         <ol className="desktop-months-list">
-          {WEB_HIJRI_MONTH_NAMES.map((month, index) => (
+          {Array.from({ length: 12 }, (_, index) => (
             <li
-              key={month}
+              key={index}
               className={`desktop-month-item${index === currentMonthIndex ? ' is-active' : ''}`}
             >
               <span className="desktop-month-index">{String(index + 1).padStart(2, '0')}</span>
-              <span className="desktop-month-name">{month}</span>
+              <span className="desktop-month-name" lang={currentLanguage()} dir="auto">
+                {hijriMonthName(index)}
+              </span>
             </li>
           ))}
         </ol>

@@ -137,15 +137,17 @@ function DesktopReadingContent({
                   <p className="desktop-dalil-arabic" dir="rtl" lang="ar">
                     {entry.arabic}
                   </p>
-                  <p
-                    className={`desktop-dalil-english${entry.english.length >= 220 ? ' desktop-dalil-english--prose' : ''}`}
-                    dir="auto"
-                    lang={currentLanguage()}
-                  >
-                    {entry.english}
-                  </p>
+                  {entry.english ? (
+                    <p
+                      className={`desktop-dalil-english${entry.english.length >= 220 ? ' desktop-dalil-english--prose' : ''}`}
+                      dir="auto"
+                      lang={currentLanguage()}
+                    >
+                      {entry.english}
+                    </p>
+                  ) : null}
                   {entry.source ? (
-                    <p className="desktop-dalil-source" lang="en">
+                    <p className="desktop-dalil-source" lang={currentLanguage()} dir="auto">
                       {formatDalilSourceLine(entry.source)}
                     </p>
                   ) : null}

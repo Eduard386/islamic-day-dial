@@ -1,26 +1,35 @@
+import uiAr from '../../../../packages/i18n/resources/ui-ar.json';
 import uiBn from '../../../../packages/i18n/resources/ui-bn.json';
 import uiEn from '../../../../packages/i18n/resources/ui-en.json';
 import uiFr from '../../../../packages/i18n/resources/ui-fr.json';
 import uiId from '../../../../packages/i18n/resources/ui-id.json';
+import uiFa from '../../../../packages/i18n/resources/ui-fa.json';
+import uiMs from '../../../../packages/i18n/resources/ui-ms.json';
 import uiRu from '../../../../packages/i18n/resources/ui-ru.json';
 import uiTr from '../../../../packages/i18n/resources/ui-tr.json';
 import uiUr from '../../../../packages/i18n/resources/ui-ur.json';
+import scriptureAr from '../../../../packages/i18n/resources/scripture-ar.json';
 import scriptureBn from '../../../../packages/i18n/resources/scripture-bn.json';
 import scriptureFr from '../../../../packages/i18n/resources/scripture-fr.json';
 import scriptureId from '../../../../packages/i18n/resources/scripture-id.json';
+import scriptureFa from '../../../../packages/i18n/resources/scripture-fa.json';
+import scriptureMs from '../../../../packages/i18n/resources/scripture-ms.json';
 import scriptureRu from '../../../../packages/i18n/resources/scripture-ru.json';
 import scriptureTr from '../../../../packages/i18n/resources/scripture-tr.json';
 import scriptureUr from '../../../../packages/i18n/resources/scripture-ur.json';
 
-export const SUPPORTED_LANGUAGES = ['tr', 'id', 'ur', 'bn', 'fr', 'ru'] as const;
+export const SUPPORTED_LANGUAGES = ['ar', 'tr', 'id', 'ms', 'fa', 'ur', 'bn', 'fr', 'ru'] as const;
 
 type Catalog = Record<string, string>;
 type Passage = { text: string; notes: string; credit: string };
 
 const UI: Record<string, Catalog> = {
   en: uiEn,
+  ar: uiAr,
   tr: uiTr,
   id: uiId,
+  ms: uiMs,
+  fa: uiFa,
   ur: uiUr,
   bn: uiBn,
   fr: uiFr,
@@ -28,8 +37,11 @@ const UI: Record<string, Catalog> = {
 };
 
 const SCRIPTURE: Record<string, Record<string, Passage>> = {
+  ar: scriptureAr,
   tr: scriptureTr,
   id: scriptureId,
+  ms: scriptureMs,
+  fa: scriptureFa,
   ur: scriptureUr,
   bn: scriptureBn,
   fr: scriptureFr,
@@ -83,9 +95,36 @@ export function sectorRing(name: string, language = currentLanguage()): string {
   return prose.toLocaleUpperCase(language === 'tr' ? 'tr' : 'en');
 }
 
+/** Hijri month list. Index 0 is Muharram. English keeps the existing Latin names. */
+export function hijriMonthName(index: number, language = currentLanguage()): string {
+  return translate(language, `month.${index + 1}`);
+}
+
+/** Longer phrases first, so a grade is not partly rewritten as a collection name. */
+const SOURCE_PHRASES: ReadonlyArray<readonly [string, string]> = [
+  ['Sahih (Al-Albani)', 'source.sahihAlbani'],
+  ['Sunan Abi Dawud', 'source.abudawud'],
+  ['Sahih al-Bukhari', 'source.bukhari'],
+  ['Jami` at-Tirmidhi', 'source.tirmidhi'],
+  ["Sunan an-Nasa'i", 'source.nasai'],
+  ['Sahih Muslim', 'source.muslim'],
+  ['Hadith', 'source.hadith'],
+  ['Hasan', 'source.hasan'],
+];
+
+/** Transcription of the collection name in a dalil source line. The number stays. */
+export function localizeSourceLine(source: string, language = currentLanguage()): string {
+  return SOURCE_PHRASES.reduce(
+    (text, [phrase, key]) => text.split(phrase).join(translate(language, key)),
+    source,
+  );
+}
+
 export function textWithPublished(fallback: string, id: string): string {
   const language = currentLanguage();
   if (language === 'en') return fallback;
+  // The Arabic matn is already on screen. A second line would only repeat it.
+  if (language === 'ar') return '';
   const passage = SCRIPTURE[language]?.[id];
   if (!passage?.text) return fallback;
   return [passage.text, passage.notes].filter((part) => part.length > 0).join('\n\n');
