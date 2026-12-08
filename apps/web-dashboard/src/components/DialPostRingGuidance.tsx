@@ -1,3 +1,4 @@
+import { currentLanguage, t } from '../lib/locale';
 import { PhaseGuidanceHeader } from './PhaseGuidanceHeader';
 import { PhaseGuidanceOrnamentDivider } from './PhaseGuidanceOrnamentDivider';
 
@@ -17,6 +18,9 @@ export function DialPostRingGuidance({ modeLabel, guidanceText, variant }: Props
         guidanceText={guidanceText}
         className={variant === 'desktop' ? 'phase-guidance-header--desktop' : 'phase-guidance-header--mobile'}
       />
+      <p className="phase-guidance-note" dir="auto" lang={currentLanguage()}>
+        {t('observeNote')}
+      </p>
     </div>
   );
 }

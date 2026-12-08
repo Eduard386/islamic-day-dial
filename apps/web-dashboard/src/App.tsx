@@ -48,8 +48,21 @@ export default function App() {
   const [monthsRailHeightPx, setMonthsRailHeightPx] = useState<number | null>(null);
   const [selectedReading, setSelectedReading] = useState<{ key: ReadingKey; emphasisId?: string } | null>(null);
 
+  const summarySlotRef = useRef<HTMLDivElement | null>(null);
+  const summaryMatchesPage = (() => {
+    if (typeof document === 'undefined') return false;
+    return document.getElementById('site-summary')?.lang === currentLanguage();
+  })();
+
   useEffect(() => {
     document.documentElement.lang = currentLanguage();
+    const summary = document.getElementById('site-summary');
+    const slot = summarySlotRef.current;
+    if (summary && summary.lang === currentLanguage() && slot) {
+      slot.appendChild(summary);
+    } else {
+      summary?.remove();
+    }
     trackVisit();
   }, []);
 
@@ -248,7 +261,11 @@ export default function App() {
           />
           <section className="site-meta-card" id="app" aria-labelledby="app-title">
             <h2 id="app-title">{t('theApp')}</h2>
-            <p className="site-meta-card__body" dir="auto" lang={currentLanguage()}>{t('appBody')}</p>
+            <div ref={summarySlotRef}>
+              {summaryMatchesPage ? null : (
+                <p className="site-meta-card__body" dir="auto" lang={currentLanguage()}>{t('appBody')}</p>
+              )}
+            </div>
             <p>
               <a href="https://apps.apple.com/app/islamic-day-dial/id6836356917">{t('download')}</a>
             </p>

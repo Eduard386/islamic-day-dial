@@ -11,6 +11,7 @@ import uiTr from '../../../../../packages/i18n/resources/ui-tr.json';
 import uiUr from '../../../../../packages/i18n/resources/ui-ur.json';
 import {
   hijriMonthName,
+  languageFromPath,
   localizeSourceLine,
   resolveLanguage,
   sectorProse,
@@ -43,6 +44,10 @@ describe('locale catalogs', () => {
     expect(resolveLanguage(['fa-IR', 'en'])).toBe('fa');
     expect(resolveLanguage(['ur-PK'])).toBe('ur');
     expect(resolveLanguage(['de-DE'])).toBe('en');
+    expect(languageFromPath('/ru/')).toBe('ru');
+    expect(languageFromPath('/fa')).toBe('fa');
+    expect(languageFromPath('/')).toBeNull();
+    expect(languageFromPath('/download')).toBeNull();
   });
 
   it('uses Turkish vakit names and keeps the other languages transliterated', () => {

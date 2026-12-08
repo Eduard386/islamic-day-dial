@@ -515,6 +515,24 @@ body {
   margin-top: 0;
 }
 
+.phase-guidance-note {
+  margin: 0.85rem auto 0;
+  max-width: min(28rem, 92vw);
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(0.84rem, 1.6vw, 1.02rem);
+  font-weight: 400;
+  line-height: 1.48;
+  letter-spacing: 0.02em;
+  color: var(--verse-translation-tone);
+}
+
+.phase-guidance-note[lang='ar'],
+.phase-guidance-note[lang='fa'],
+.phase-guidance-note[lang='ur'] {
+  font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  letter-spacing: 0;
+}
+
 .phase-guidance-divider {
   display: flex;
   align-items: center;
@@ -1155,6 +1173,32 @@ button.center-date.center-date-clickable {
 
 .site-meta-card__body {
   white-space: pre-line;
+}
+
+.site-summary {
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 0 20px 32px;
+}
+
+.site-meta-card .site-summary {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.site-summary p {
+  color: var(--soft-quote-white);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.site-summary[lang='ar'] p,
+.site-summary[lang='fa'] p,
+.site-summary[lang='ur'] p {
+  font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0;
 }
 
 .site-meta-card a {

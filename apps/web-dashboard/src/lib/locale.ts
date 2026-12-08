@@ -58,8 +58,16 @@ export function resolveLanguage(languages?: readonly string[]): string {
   return 'en';
 }
 
+/** A language prefix such as /ru/ wins over the device language, so each public URL stays in one language. */
+export function languageFromPath(pathname?: string): string | null {
+  const path = pathname ?? (typeof location === 'undefined' ? '' : location.pathname);
+  const segment = path.split('/').filter(Boolean)[0]?.toLowerCase() ?? '';
+  if ((SUPPORTED_LANGUAGES as readonly string[]).includes(segment)) return segment;
+  return null;
+}
+
 export function currentLanguage(): string {
-  return resolveLanguage();
+  return languageFromPath() ?? resolveLanguage();
 }
 
 export function translate(language: string, key: string): string {
