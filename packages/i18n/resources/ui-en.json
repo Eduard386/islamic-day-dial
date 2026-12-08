@@ -92,5 +92,18 @@
   "source.nasai": "Sunan an-Nasa'i",
   "source.hadith": "Hadith",
   "source.sahihAlbani": "Sahih (Al-Albani)",
-  "source.hasan": "Hasan"
+  "source.hasan": "Hasan",
+  "sector.fajr": "Fajr",
+  "sector.shuruq": "Shuruq",
+  "sector.duha": "Duha",
+  "sector.istiwa": "Istiwa",
+  "sector.dhuhr": "Dhuhr",
+  "sector.asr": "Asr",
+  "sector.maghrib": "Maghrib",
+  "sector.isha": "Isha",
+  "sector.lastThird": "Last 3rd",
+  "sector.jumuah": "Jumu'ah",
+  "sector.eidFitr": "Eid al-Fitr",
+  "sector.eidAdha": "Eid al-Adha",
+  "sector.ayyamAlBid": "Ayyam al-Bid"
 }

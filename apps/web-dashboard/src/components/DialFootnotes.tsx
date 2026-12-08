@@ -1,5 +1,5 @@
 import { formatHijriDateParts, type ComputedIslamicDay } from '@islamic-day-dial/core';
-import { sectorRing } from '../lib/locale';
+import { currentLanguage, sectorRing } from '../lib/locale';
 import { polarToXY } from '../lib/geometry';
 import { getDialFootnoteAnchorAngleDeg, getExplodedRingArcSpecs, type ExplodedArcId } from '../lib/explodedRing';
 
@@ -76,6 +76,7 @@ export function DialFootnotes({ snapshot, dialSize = 420, sidePad = 92, activeLa
   const leftColumnLeft = labelInset;
   const rightColumnLeft = totalW - labelInset - columnWidth;
 
+  const language = currentLanguage();
   const items: FootnoteItem[] = FOOTNOTE_DEFS.flatMap((def) => {
     const spec = specById.get(def.arcId);
     if (!spec) return [];
@@ -130,6 +131,8 @@ export function DialFootnotes({ snapshot, dialSize = 420, sidePad = 92, activeLa
         <div
           key={`label-${it.key}`}
           className={`footnote-label footnote-label--${it.side}${activeLabelId === it.key ? ' is-active' : ''}${onSelect ? ' is-clickable' : ''}`}
+          lang={language}
+          dir="auto"
           style={{
             top: it.labelY,
             left: it.labelLeft,

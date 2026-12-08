@@ -79,7 +79,7 @@ func widgetCountdownText(snapshot: ComputedIslamicDay, now: Date) -> String {
 func compactHijriLabel(hijriDate: HijriDate) -> CompactHijriLabel {
     let parts = formatHijriDateParts(hijriDate)
     return CompactHijriLabel(
-        primary: parts.dayMonth.uppercased(),
+        primary: L10n.holeDateLine(day: hijriDate.day, monthNumber: hijriDate.monthNumber),
         secondary: parts.year,
         isEid: parts.isEid
     )

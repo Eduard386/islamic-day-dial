@@ -149,11 +149,12 @@ struct PhoneDialFootnotesView: View {
             .allowsHitTesting(false)
 
             ForEach(items) { item in
-                Text(item.label)
+                Text(L10n.sectorRing(item.label))
                     .font(.system(size: labelFont, weight: .semibold, design: .default))
                     .foregroundStyle(item.labelColor)
-                    .textCase(.uppercase)
-                    .tracking(labelFont * 0.1)
+                    .tracking(phoneLabelTracking(labelFont * 0.1))
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.65)
                     .multilineTextAlignment(.center)
                     .frame(width: item.labelWidth, height: labelHeight)
                     .contentShape(Rectangle())

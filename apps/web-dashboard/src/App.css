@@ -916,6 +916,11 @@ button.center-date.center-date-clickable {
   box-sizing: border-box;
 }
 
+.center-info-abs > .current-period.current-period-long {
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+}
+
 .center-date {
   position: absolute;
   left: 50%;
@@ -1079,6 +1084,31 @@ button.center-date.center-date-clickable {
 .hijri-date-compact {
   font-size: 0.88rem;
   letter-spacing: 0.04em;
+}
+
+.center-info-abs > .current-period[lang='ar'],
+.center-info-abs > .current-period[lang='fa'],
+.center-info-abs > .current-period[lang='ur'],
+.hijri-date-sector-style[lang='ar'],
+.hijri-date-sector-style[lang='fa'],
+.hijri-date-sector-style[lang='ur'],
+.center-info-abs .ayyam-al-bid[lang='ar'],
+.center-info-abs .ayyam-al-bid[lang='fa'],
+.center-info-abs .ayyam-al-bid[lang='ur'],
+.footnote-label[lang='ar'],
+.footnote-label[lang='fa'],
+.footnote-label[lang='ur'] {
+  font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.center-info-abs > .current-period[lang='bn'],
+.hijri-date-sector-style[lang='bn'],
+.center-info-abs .ayyam-al-bid[lang='bn'],
+.footnote-label[lang='bn'] {
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .current-period.center-info-first {

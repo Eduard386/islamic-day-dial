@@ -20,10 +20,34 @@ enum L10n {
         localized[key] ?? english[key] ?? key
     }
 
-    /// Sentence-case Turkish vakit name. Other languages keep the English sector title.
+    /// Sector, Eid, and white-day names. The argument stays the English title used by the dial.
     static func sectorProse(_ name: String) -> String {
-        guard AppLanguage.code == "tr", let mapped = turkishSectors[name] else { return name }
-        return mapped
+        guard let key = sectorKeys[name] else { return name }
+        let value = t(key)
+        return value == key ? name : value
+    }
+
+    /// Day and month in the dial hole. English keeps the existing Latin month names.
+    static func holeDateLine(day: Int, monthNumber: Int) -> String {
+        let month = hijriMonthName(index: monthNumber - 1)
+        return uppercasedLabel("\(day) \(month)")
+    }
+
+    static func eidHoleTitle(monthNumber: Int, day: Int) -> String {
+        if monthNumber == 10 && day == 1 { return sectorRing("Eid al-Fitr") }
+        if monthNumber == 12 && day == 10 { return sectorRing("Eid al-Adha") }
+        return ""
+    }
+
+    /// Long month names use the smaller hole size. Thirteen letters matches the English Rabi and Jumada names.
+    static func monthNeedsCompact(monthNumber: Int) -> Bool {
+        hijriMonthName(index: monthNumber - 1).count >= 13
+    }
+
+    static func uppercasedLabel(_ text: String) -> String {
+        if AppLanguage.isRightToLeft || AppLanguage.code == "bn" { return text }
+        let identifier = AppLanguage.code == "en" ? "en" : AppLanguage.code
+        return text.uppercased(with: Locale(identifier: identifier))
     }
 
     /// Month list on the Hijri page. Index 0 is Muharram.
@@ -50,24 +74,25 @@ enum L10n {
 
     /// Capital form for the ring. Turkish dotted İ is uppercased with a Turkish locale.
     static func sectorRing(_ name: String) -> String {
-        let prose = sectorProse(name)
-        if AppLanguage.code == "tr", turkishSectors[name] != nil {
-            return prose.uppercased(with: Locale(identifier: "tr"))
-        }
-        return prose.uppercased()
+        uppercasedLabel(sectorProse(name))
     }
 
-    private static let turkishSectors = [
-        "Fajr": "İmsak",
-        "Shuruq": "Güneş",
-        "Duha": "Kuşluk",
-        "Istiwa": "İstiva",
-        "Dhuhr": "Öğle",
-        "Asr": "İkindi",
-        "Maghrib": "Akşam",
-        "Isha": "Yatsı",
-        "Last 3rd": "Son üçte bir",
-        "Jumu'ah": "Cuma",
+    private static let sectorKeys = [
+        "Fajr": "sector.fajr",
+        "Shuruq": "sector.shuruq",
+        "Duha": "sector.duha",
+        "Istiwa": "sector.istiwa",
+        "Dhuhr": "sector.dhuhr",
+        "Asr": "sector.asr",
+        "Maghrib": "sector.maghrib",
+        "Isha": "sector.isha",
+        "Last 3rd": "sector.lastThird",
+        "Jumu'ah": "sector.jumuah",
+        "Eid al-Fitr": "sector.eidFitr",
+        "Eid al-Adha": "sector.eidAdha",
+        "EID AL-FITR": "sector.eidFitr",
+        "EID AL-ADHA": "sector.eidAdha",
+        "Ayyam al-Bid": "sector.ayyamAlBid",
     ]
 
     private static let english = load("ui-en")

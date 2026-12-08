@@ -11,6 +11,8 @@ import uiTr from '../../../../../packages/i18n/resources/ui-tr.json';
 import uiUr from '../../../../../packages/i18n/resources/ui-ur.json';
 import {
   hijriMonthName,
+  holeDateLine,
+  monthNeedsCompact,
   languageFromPath,
   localizeSourceLine,
   resolveLanguage,
@@ -50,8 +52,8 @@ describe('locale catalogs', () => {
     expect(languageFromPath('/download')).toBeNull();
   });
 
-  it('uses Turkish vakit names and keeps the other languages transliterated', () => {
-    expect(translate('ru', 'cue.fajr')).toContain('Fajr');
+  it('uses each language’s sector names and keeps the English titles', () => {
+    expect(translate('ru', 'cue.fajr')).toContain('Фаджра');
     expect(translate('tr', 'cue.dhuhr')).toContain('Öğle');
     expect(translate('tr', 'cue.asr')).toContain('İkindi');
     expect(sectorProse('Asr', 'tr')).toBe('İkindi');
@@ -59,7 +61,12 @@ describe('locale catalogs', () => {
     expect(sectorRing('Dhuhr', 'tr')).toBe('ÖĞLE');
     expect(sectorRing('Isha', 'tr')).toBe('YATSI');
     expect(sectorProse('Asr', 'en')).toBe('Asr');
-    expect(sectorRing('Asr', 'ru')).toBe('ASR');
+    expect(sectorRing('Asr', 'en')).toBe('ASR');
+    expect(sectorRing('Eid al-Fitr', 'en')).toBe('EID AL-FITR');
+    expect(sectorProse('Asr', 'ru')).toBe('Аср');
+    expect(sectorRing('Last 3rd', 'ru')).toBe('ПОСЛЕДНЯЯ ТРЕТЬ');
+    expect(sectorProse('Fajr', 'ar')).toBe('الفجر');
+    expect(sectorRing('Fajr', 'ar')).toBe('الفجر');
   });
 
   it('transcribes Hijri months and hadith collections', () => {
@@ -72,6 +79,11 @@ describe('locale catalogs', () => {
     expect(localizeSourceLine('Sunan Abi Dawud, Hadith 393', 'fa')).toBe('سنن ابی‌داود, حدیث 393');
     expect(localizeSourceLine("Sunan an-Nasa'i 2345", 'ms')).toBe("Sunan an-Nasa'i 2345");
     expect(localizeSourceLine('Sunan Abi Dawud, Hadith 393', 'ms')).toBe("Sunan Abu Daud, Hadis 393");
+    expect(holeDateLine(1, 10, 'en')).toBe('1 SHAWWAL');
+    expect(holeDateLine(14, 6, 'ru')).toBe('14 ДЖУМАДА АС-САНИ');
+    expect(monthNeedsCompact(6, 'en')).toBe(true);
+    expect(monthNeedsCompact(10, 'en')).toBe(false);
+    expect(monthNeedsCompact(12, 'en')).toBe(false);
     expect(hijriMonthName(8, 'tr')).toBe('Ramazan');
     expect(hijriMonthName(11, 'ar')).toBe('ذُو الْحِجَّة');
     expect(localizeSourceLine("Sunan an-Nasa'i 2345", 'ru')).toBe('Сунан ан-Насаи 2345');

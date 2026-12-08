@@ -115,6 +115,11 @@ private func phoneArabicUIFont(size: CGFloat, weight: UIFont.Weight = .regular) 
     return UIFont.systemFont(ofSize: size, weight: weight)
 }
 
+func phoneLabelTracking(_ amount: CGFloat) -> CGFloat {
+    if AppLanguage.isRightToLeft || AppLanguage.code == "bn" { return 0 }
+    return amount
+}
+
 private func phoneArabicFont(size: CGFloat, weight: UIFont.Weight = .regular) -> Font {
     Font(phoneArabicUIFont(size: size, weight: weight))
 }
@@ -781,10 +786,6 @@ private struct PhonePanel<Content: View>: View {
     }
 }
 
-private let COMPACT_MONTH_NAMES: Set<String> = [
-    "rabi al-awwal", "rabi al-thani", "jumada al-ula", "jumada al-thani"
-]
-
 private struct HijriEngravedLabelsModifier: ViewModifier {
     let isEid: Bool
 
@@ -858,7 +859,7 @@ private struct HijriDateLabels: View {
         self.hijriDate = hijriDate
         self.parts = formatHijriDateParts(hijriDate)
         self.showYear = showYear
-        self.useCompactDayMonth = COMPACT_MONTH_NAMES.contains(hijriDate.monthNameEn.lowercased())
+        self.useCompactDayMonth = L10n.monthNeedsCompact(monthNumber: hijriDate.monthNumber)
         self.infoProgress = max(0, min(1, infoProgress))
         self.isInteractive = isInteractive
         self.onTap = onTap
@@ -866,10 +867,10 @@ private struct HijriDateLabels: View {
 
     private var firstLineUppercased: String {
         if parts.isEid {
-            if hijriDate.monthNumber == 10 && hijriDate.day == 1 { return "EID AL-FITR" }
-            if hijriDate.monthNumber == 12 && hijriDate.day == 10 { return "EID AL-ADHA" }
+            let eid = L10n.eidHoleTitle(monthNumber: hijriDate.monthNumber, day: hijriDate.day)
+            if !eid.isEmpty { return eid }
         }
-        return parts.dayMonth.uppercased()
+        return L10n.holeDateLine(day: hijriDate.day, monthNumber: hijriDate.monthNumber)
     }
 
     var body: some View {
@@ -989,8 +990,8 @@ private struct PhonePreStillsDialView: View {
                             onCurrentSectorTap()
                         } label: {
                             Text(sectorUpper)
-                                .font(.system(size: titleFontSize, weight: .light))
-                                .tracking(titleFontSize * 0.1)
+                                .font(.system(size: sectorUpper.count >= 15 ? titleFontSize * 0.78 : titleFontSize, weight: .light))
+                                .tracking(phoneLabelTracking(titleFontSize * 0.1))
                                 .foregroundColor(sectorTitleColor)
                                 .multilineTextAlignment(.center)
                                 .lineLimit(2)
@@ -1022,7 +1023,7 @@ private struct PhonePreStillsDialView: View {
                     .offset(y: dateY)
 
                     if isAyyamAlBid(snapshot.hijriDate) {
-                        let compactMonth = COMPACT_MONTH_NAMES.contains(snapshot.hijriDate.monthNameEn.lowercased())
+                        let compactMonth = L10n.monthNeedsCompact(monthNumber: snapshot.hijriDate.monthNumber)
                         let dateStackHeight: CGFloat = (compactMonth ? 15 : 18) + 2 + 14
                         let sectorTextBottom = sectorY + 6 + titleFontSize
                         let gap = dateY - sectorTextBottom
@@ -1032,7 +1033,7 @@ private struct PhonePreStillsDialView: View {
                         } label: {
                             Text(L10n.sectorRing("Ayyam al-Bid"))
                                 .font(.system(size: 16, weight: .thin))
-                                .tracking(16 * 0.12)
+                                .tracking(phoneLabelTracking(16 * 0.12))
                                 .foregroundColor(Colors.coolLabel)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.65)

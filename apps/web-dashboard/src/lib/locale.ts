@@ -78,29 +78,56 @@ export function t(key: string): string {
   return translate(currentLanguage(), key);
 }
 
-/** Turkish vakit names. Keys stay the English sector titles used by the dial logic. */
-const TURKISH_SECTORS: Record<string, string> = {
-  Fajr: 'İmsak',
-  Shuruq: 'Güneş',
-  Duha: 'Kuşluk',
-  Istiwa: 'İstiva',
-  Dhuhr: 'Öğle',
-  Asr: 'İkindi',
-  Maghrib: 'Akşam',
-  Isha: 'Yatsı',
-  'Last 3rd': 'Son üçte bir',
-  "Jumu'ah": 'Cuma',
+/** English titles stay the keys used by the dial. Display names live in the catalogs. */
+const SECTOR_KEYS: Record<string, string> = {
+  Fajr: 'sector.fajr',
+  Shuruq: 'sector.shuruq',
+  Duha: 'sector.duha',
+  Istiwa: 'sector.istiwa',
+  Dhuhr: 'sector.dhuhr',
+  Asr: 'sector.asr',
+  Maghrib: 'sector.maghrib',
+  Isha: 'sector.isha',
+  'Last 3rd': 'sector.lastThird',
+  "Jumu'ah": 'sector.jumuah',
+  'Eid al-Fitr': 'sector.eidFitr',
+  'Eid al-Adha': 'sector.eidAdha',
+  'EID AL-FITR': 'sector.eidFitr',
+  'EID AL-ADHA': 'sector.eidAdha',
+  'Ayyam al-Bid': 'sector.ayyamAlBid',
 };
 
+const UNCASED_LANGUAGES = new Set(['ar', 'fa', 'ur', 'bn']);
+
+function labelLocale(language: string): string {
+  return language === 'en' ? 'en' : language;
+}
+
 export function sectorProse(name: string, language = currentLanguage()): string {
-  if (language !== 'tr') return name;
-  return TURKISH_SECTORS[name] ?? name;
+  const key = SECTOR_KEYS[name];
+  if (!key) return name;
+  const value = translate(language, key);
+  return value === key ? name : value;
 }
 
 /** Ring and footnote labels are shown in capitals. Turkish İ/ı must be uppercased with a Turkish locale. */
 export function sectorRing(name: string, language = currentLanguage()): string {
   const prose = sectorProse(name, language);
-  return prose.toLocaleUpperCase(language === 'tr' ? 'tr' : 'en');
+  if (UNCASED_LANGUAGES.has(language)) return prose;
+  return prose.toLocaleUpperCase(labelLocale(language));
+}
+
+/** Day and month in the dial hole. English keeps the existing Latin month names. */
+export function holeDateLine(day: number, monthNumber: number, language = currentLanguage()): string {
+  const month = hijriMonthName(monthNumber - 1, language);
+  const line = `${day} ${month}`;
+  if (UNCASED_LANGUAGES.has(language)) return line;
+  return line.toLocaleUpperCase(labelLocale(language));
+}
+
+/** Long month names use the smaller hole size. The English threshold matches Jumada and Rabi. */
+export function monthNeedsCompact(monthNumber: number, language = currentLanguage()): boolean {
+  return hijriMonthName(monthNumber - 1, language).length >= 13;
 }
 
 /** Hijri month list. Index 0 is Muharram. English keeps the existing Latin names. */

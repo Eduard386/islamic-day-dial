@@ -149,6 +149,8 @@ struct ContentView: View {
             Text(L10n.sectorRing(periodLabel(snapshot: snap, now: now)))
                 .font(.system(size: dialSize * WATCH_CURRENT_PERIOD_FONT_RATIO, weight: .regular))
                 .foregroundColor(periodColor(snapshot: snap, now: now))
+                .lineLimit(1)
+                .minimumScaleFactor(0.55)
                 .modifier(IshaShadowModifier(phase: phase))
         }
     }
@@ -193,14 +195,6 @@ private struct IshaShadowModifier: ViewModifier {
     }
 }
 
-private let COMPACT_MONTH_NAMES: Set<String> = [
-    "rabi al-awwal", "rabi al-thani", "jumada al-ula", "jumada al-thani"
-]
-
-private let EMPHASIZED_COMPACT_MONTH_NAMES: Set<String> = [
-    "rabi al-awwal", "jumada al-thani"
-]
-
 private struct WatchHijriLabelParts {
     let dayMonth: String
     let dayText: String
@@ -211,16 +205,6 @@ private struct WatchHijriLabelParts {
     let useCompactDayMonth: Bool
     let emphasizedCompactMonth: Bool
     let extraEmphasizedCompactMonth: Bool
-}
-
-private func watchEidHeadingTitle(hijriDate: HijriDate) -> String {
-    if hijriDate.monthNumber == 10 && hijriDate.day == 1 {
-        return "EID AL-FITR"
-    }
-    if hijriDate.monthNumber == 12 && hijriDate.day == 10 {
-        return "EID AL-ADHA"
-    }
-    return ""
 }
 
 private func watchMonthFontRatio(_ parts: WatchHijriLabelParts) -> CGFloat {
@@ -234,7 +218,7 @@ private func watchMonthFontRatio(_ parts: WatchHijriLabelParts) -> CGFloat {
 private func watchYearTop(snapshot: ComputedIslamicDay, now: Date, metrics: WatchDialMetrics) -> CGFloat {
     let parts = getWatchHijriLabelParts(hijriDate: snapshot.hijriDate, snapshot: snapshot, now: now)
     let dateSize = metrics.dialSize * watchMonthFontRatio(parts)
-    let sample = parts.showsEidHeading ? parts.dayText : "\(parts.dayText) \(parts.monthText.uppercased())"
+    let sample = parts.showsEidHeading ? parts.dayText : "\(parts.dayText) \(L10n.uppercasedLabel(parts.monthText))"
     let font = UIFont.systemFont(ofSize: dateSize, weight: .semibold)
     let naturalWidth = (sample as NSString).size(withAttributes: [.font: font]).width
     let fitted = min(1, max(0.58, metrics.maxTextWidth / max(naturalWidth, 1)))
@@ -257,12 +241,12 @@ private func getWatchHijriLabelParts(
     now: Date
 ) -> WatchHijriLabelParts {
     let parts = formatHijriDateParts(hijriDate)
-    let monthName = hijriDate.monthNameEn
+    let monthName = L10n.hijriMonthName(index: hijriDate.monthNumber - 1)
     let isEid = parts.isEid
     let showsEidHeading = isEid
-    let dayText = showsEidHeading ? watchEidHeadingTitle(hijriDate: hijriDate) : String(hijriDate.day)
+    let dayText = showsEidHeading ? L10n.eidHoleTitle(monthNumber: hijriDate.monthNumber, day: hijriDate.day) : String(hijriDate.day)
     let monthText = showsEidHeading ? "" : monthName
-    let lowerMonthName = monthName.lowercased()
+    let sizingCount = (showsEidHeading ? dayText : monthName).count
     return WatchHijriLabelParts(
         dayMonth: parts.dayMonth,
         dayText: dayText,
@@ -270,9 +254,9 @@ private func getWatchHijriLabelParts(
         year: parts.year,
         isEid: isEid,
         showsEidHeading: showsEidHeading,
-        useCompactDayMonth: COMPACT_MONTH_NAMES.contains(lowerMonthName),
-        emphasizedCompactMonth: EMPHASIZED_COMPACT_MONTH_NAMES.contains(lowerMonthName),
-        extraEmphasizedCompactMonth: lowerMonthName == "jumada al-thani"
+        useCompactDayMonth: sizingCount >= 13,
+        emphasizedCompactMonth: sizingCount >= 14,
+        extraEmphasizedCompactMonth: sizingCount >= 16
     )
 }
 
@@ -325,7 +309,7 @@ private struct HijriDayMonthLabel: View {
                 .font(.system(size: dialSize * monthFontRatio, weight: .semibold))
                 + Text(" ")
                 .font(.system(size: dialSize * monthFontRatio, weight: .semibold))
-                + Text(parts.monthText.uppercased())
+                + Text(L10n.uppercasedLabel(parts.monthText))
                 .font(.system(size: dialSize * monthFontRatio, weight: .semibold))
         }()
 

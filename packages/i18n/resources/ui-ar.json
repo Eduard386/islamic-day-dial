@@ -92,5 +92,18 @@
   "source.nasai": "سنن النسائي",
   "source.hadith": "حديث",
   "source.sahihAlbani": "صحيح (الألباني)",
-  "source.hasan": "حسن"
+  "source.hasan": "حسن",
+  "sector.fajr": "الفجر",
+  "sector.shuruq": "الشروق",
+  "sector.duha": "الضحى",
+  "sector.istiwa": "الاستواء",
+  "sector.dhuhr": "الظهر",
+  "sector.asr": "العصر",
+  "sector.maghrib": "المغرب",
+  "sector.isha": "العشاء",
+  "sector.lastThird": "الثلث الأخير",
+  "sector.jumuah": "الجمعة",
+  "sector.eidFitr": "عيد الفطر",
+  "sector.eidAdha": "عيد الأضحى",
+  "sector.ayyamAlBid": "أيام البيض"
 }
