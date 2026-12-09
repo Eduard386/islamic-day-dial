@@ -1,4 +1,4 @@
-import { formatHijriDateParts, getSectorDisplayName } from '@islamic-day-dial/core';
+import { formatHijriDateParts, getSectorDisplayName, isFridayInTimeZone } from '@islamic-day-dial/core';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useIslamicDay } from './hooks/useIslamicDay';
 import { IslamicRing } from './components/IslamicRing';
@@ -121,15 +121,16 @@ export default function App() {
         effectiveNow,
         snapshot.currentPhase,
         { duhaStart: snapshot.timeline.duhaStart, dhuhr: snapshot.timeline.dhuhr },
+        timezone,
       ),
-    [effectiveNow, snapshot.currentPhase, snapshot.timeline.duhaStart, snapshot.timeline.dhuhr],
+    [effectiveNow, snapshot.currentPhase, snapshot.timeline.duhaStart, snapshot.timeline.dhuhr, timezone],
   );
 
   const currentReadableKey = getReadingKeyForSectorDisplayName(currentPeriodLabel);
 
   const observationalCue = useMemo(
-    () => getWebObservationalCue(snapshot, effectiveNow),
-    [snapshot, effectiveNow],
+    () => getWebObservationalCue(snapshot, effectiveNow, timezone),
+    [snapshot, effectiveNow, timezone],
   );
 
   const phaseGuidanceOverline = shouldHidePhaseGuidanceObserveOverline(observationalCue)
@@ -138,7 +139,7 @@ export default function App() {
       ? webPhaseGuidanceJumuahOverline()
       : t('observe');
 
-  const showObserveNote = !formatHijriDateParts(snapshot.hijriDate).isEid && effectiveNow.getDay() !== 5;
+  const showObserveNote = !formatHijriDateParts(snapshot.hijriDate).isEid && !isFridayInTimeZone(effectiveNow, timezone);
 
   const openCurrentReading = () => {
     if (!currentReadableKey) return;
@@ -188,7 +189,7 @@ export default function App() {
               : undefined
           }
         >
-          <IslamicRing snapshot={snapshot} now={effectiveNow} size={dialSize} location={location} />
+          <IslamicRing snapshot={snapshot} now={effectiveNow} size={dialSize} location={location} timezone={timezone} />
           <div className={`center-overlay${currentReadableKey ? ' center-overlay--interactive' : ''}`}>
             <CenterInfo
               snapshot={snapshot}
@@ -249,6 +250,7 @@ export default function App() {
             <DesktopReadingPanel
               snapshot={snapshot}
               now={effectiveNow}
+              timezone={timezone}
               selectedKey={selectedReading?.key ?? null}
               onClear={clearReading}
             />
@@ -264,6 +266,7 @@ export default function App() {
                     <DesktopReadingPanel
                       snapshot={snapshot}
                       now={effectiveNow}
+                      timezone={timezone}
                       selectedKey={selectedReading.key}
                       onClear={clearReading}
                     />

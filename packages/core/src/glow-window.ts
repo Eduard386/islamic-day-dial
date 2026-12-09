@@ -1,4 +1,5 @@
 import type { HijriDate, IslamicPhaseId } from './types.js';
+import { isFridayInTimeZone } from './zoned-time.js';
 
 /** Minimal timeline slice needed for glow decisions */
 export type GlowTimelineSlice = { duhaStart: Date; duhaEnd: Date; dhuhr: Date; asr: Date };
@@ -22,8 +23,9 @@ export function isJumuahGlowWindow(
   timeline: GlowTimelineSlice,
   currentPhase: IslamicPhaseId,
   hijriDate?: HijriDate,
+  timeZone?: string,
 ): boolean {
-  return getJumuahGlowStrength(now, timeline, currentPhase, hijriDate) > 0;
+  return getJumuahGlowStrength(now, timeline, currentPhase, hijriDate, timeZone) > 0;
 }
 
 export function getJumuahGlowStrength(
@@ -31,8 +33,9 @@ export function getJumuahGlowStrength(
   timeline: GlowTimelineSlice,
   currentPhase: IslamicPhaseId,
   hijriDate?: HijriDate,
+  timeZone?: string,
 ): number {
-  const isFriday = now.getDay() === 5;
+  const isFriday = timeZone ? isFridayInTimeZone(now, timeZone) : now.getDay() === 5;
   const eid = isEidDay(hijriDate);
   if (!isFriday && !eid) return 0;
   if (eid) {

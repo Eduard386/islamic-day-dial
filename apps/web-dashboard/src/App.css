@@ -1236,28 +1236,46 @@ button.center-date.center-date-clickable {
   text-transform: none;
 }
 
+.center-info-abs:has(.current-period[lang='ar']),
+.center-info-abs:has(.current-period[lang='fa']),
+.center-info-abs:has(.current-period[lang='ur']) {
+  --sector-top: 46px;
+  --date-top: 100px;
+}
+
 .center-info-abs > .current-period[lang='ar'] .current-period-subsectors,
 .center-info-abs > .current-period[lang='fa'] .current-period-subsectors,
 .center-info-abs > .current-period[lang='ur'] .current-period-subsectors {
-  font-size: 1.12em;
+  font-size: 1.42em;
+  line-height: 1.15;
 }
 
 .hijri-date-sector-style[lang='ar'],
 .hijri-date-sector-style[lang='fa'],
 .hijri-date-sector-style[lang='ur'] {
-  font-size: 1.38rem;
+  font-size: 1.72rem;
+  line-height: 1.2;
 }
 
 .hijri-date-compact[lang='ar'],
 .hijri-date-compact[lang='fa'],
 .hijri-date-compact[lang='ur'] {
+  font-size: 1.4rem;
+}
+
+.center-info-abs:has(.hijri-date-sector-style[lang='ar']) .hijri-year-sector-style,
+.center-info-abs:has(.hijri-date-sector-style[lang='fa']) .hijri-year-sector-style,
+.center-info-abs:has(.hijri-date-sector-style[lang='ur']) .hijri-year-sector-style {
+  font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
   font-size: 1.12rem;
+  line-height: 1.15;
+  letter-spacing: 0;
 }
 
 .center-info-abs .ayyam-al-bid[lang='ar'],
 .center-info-abs .ayyam-al-bid[lang='fa'],
 .center-info-abs .ayyam-al-bid[lang='ur'] {
-  font-size: 1.18rem;
+  font-size: 1.36rem;
 }
 
 .footnote-label[lang='ar'],

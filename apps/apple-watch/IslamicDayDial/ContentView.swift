@@ -127,6 +127,9 @@ func phoneArabicFont(size: CGFloat, weight: UIFont.Weight = .regular) -> Font {
 /// Amiri's body sits smaller than Latin and Cyrillic at the same point size.
 let phoneArabicScriptScale: CGFloat = 1.32
 
+/// Hole copy only. The em box is mostly empty, so the ring text needs a larger step than the rest of the UI.
+let phoneHoleArabicScriptScale: CGFloat = 1.62
+
 private func phonePhaseTitleFont(containerSize: CGSize) -> Font {
     phoneDisplayFont(size: min(44, containerSize.width * 0.112), weight: .semibold)
 }
@@ -891,7 +894,7 @@ private struct HijriDateLabels: View {
                 Text(firstLineUppercased)
                     .font(
                         AppLanguage.isRightToLeft
-                            ? phoneArabicFont(size: (useCompactDayMonth ? 15 : 18) * phoneArabicScriptScale, weight: .semibold)
+                            ? phoneArabicFont(size: (useCompactDayMonth ? 15 : 18) * phoneHoleArabicScriptScale, weight: .semibold)
                             : .system(size: useCompactDayMonth ? 15 : 18, weight: .semibold)
                     )
                     .lineLimit(1)
@@ -899,7 +902,11 @@ private struct HijriDateLabels: View {
                     .modifier(PhoneHijriDimensionalGoldModifier(isEid: parts.isEid, secondary: false))
                 if showYear {
                     Text(parts.year)
-                        .font(.system(size: 14, weight: .semibold))
+                        .font(
+                            AppLanguage.isRightToLeft
+                                ? phoneArabicFont(size: 17, weight: .semibold)
+                                : .system(size: 14, weight: .semibold)
+                        )
                         .modifier(PhoneHijriDimensionalGoldModifier(isEid: parts.isEid, secondary: true))
                 }
             }
@@ -982,7 +989,7 @@ private struct PhonePreStillsDialView: View {
             // Hole geometry + label Y: same as Watch `WatchDialMetrics` / web `--sector-top` & `--date-top` in a 212px-tall inner box.
             let holeTop = dialSize * (0.5 - 0.25125)
             let holeHeight = dialSize * 0.5025
-            let sectorY = holeTop + holeHeight * (55.0 / 212.0)
+            let sectorY = holeTop + holeHeight * ((AppLanguage.isRightToLeft ? 46.0 : 55.0) / 212.0)
             let dateY = holeTop + holeHeight * (100.0 / 212.0)
 
             ZStack {
@@ -1000,7 +1007,7 @@ private struct PhonePreStillsDialView: View {
                                 .font(
                                     AppLanguage.isRightToLeft
                                         ? phoneArabicFont(
-                                            size: (sectorUpper.count >= 15 ? titleFontSize * 0.78 : titleFontSize) * phoneArabicScriptScale,
+                                            size: (sectorUpper.count >= 15 ? titleFontSize * 0.78 : titleFontSize) * phoneHoleArabicScriptScale,
                                             weight: .regular
                                         )
                                         : .system(size: sectorUpper.count >= 15 ? titleFontSize * 0.78 : titleFontSize, weight: .light)
@@ -1038,8 +1045,9 @@ private struct PhonePreStillsDialView: View {
 
                     if isAyyamAlBid(snapshot.hijriDate) {
                         let compactMonth = L10n.monthNeedsCompact(monthNumber: snapshot.hijriDate.monthNumber)
-                        let dateStackHeight: CGFloat = (compactMonth ? 15 : 18) + 2 + 14
-                        let sectorTextBottom = sectorY + 6 + titleFontSize
+                        let holeScale: CGFloat = AppLanguage.isRightToLeft ? phoneHoleArabicScriptScale : 1
+                        let dateStackHeight = (compactMonth ? 15 : 18) * holeScale + 2 + (AppLanguage.isRightToLeft ? 17 : 14)
+                        let sectorTextBottom = sectorY + 6 + titleFontSize * holeScale
                         let gap = dateY - sectorTextBottom
                         let ayyamY = dateY + dateStackHeight + gap - 14
                         Button {
@@ -1048,7 +1056,7 @@ private struct PhonePreStillsDialView: View {
                             Text(L10n.sectorRing("Ayyam al-Bid"))
                                 .font(
                                     AppLanguage.isRightToLeft
-                                        ? phoneArabicFont(size: 16 * phoneArabicScriptScale, weight: .regular)
+                                        ? phoneArabicFont(size: 16 * phoneHoleArabicScriptScale, weight: .regular)
                                         : .system(size: 16, weight: .thin)
                                 )
                                 .tracking(phoneLabelTracking(16 * 0.12))

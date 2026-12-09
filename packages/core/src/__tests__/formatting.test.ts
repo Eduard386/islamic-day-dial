@@ -8,6 +8,7 @@ import {
   getSectorDisplayName,
   isAyyamAlBid,
 } from '../formatting.js';
+import { isFridayInTimeZone } from '../zoned-time.js';
 
 describe('formatHijriDate', () => {
   it('formats day monthName year', () => {
@@ -137,6 +138,15 @@ describe('getSectorDisplayName', () => {
 
   it('returns Last 3rd in last_third_to_fajr (distinct from Isha sector)', () => {
     expect(getSectorDisplayName(new Date(), 'last_third_to_fajr', timeline)).toBe('Last 3rd');
+  });
+
+  it('uses the city Friday when the browser is already on Saturday', () => {
+    // 22:00 UTC Friday is still Friday evening in New York and already Saturday in Dubai.
+    const now = new Date('2026-03-20T22:00:00.000Z');
+    expect(isFridayInTimeZone(now, 'America/New_York')).toBe(true);
+    expect(isFridayInTimeZone(now, 'Asia/Dubai')).toBe(false);
+    expect(getSectorDisplayName(now, 'dhuhr_to_asr', timeline, 'America/New_York')).toBe("Jumu'ah");
+    expect(getSectorDisplayName(now, 'dhuhr_to_asr', timeline, 'Asia/Dubai')).toBe('Dhuhr');
   });
 });
 

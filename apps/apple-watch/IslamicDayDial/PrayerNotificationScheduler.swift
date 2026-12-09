@@ -31,10 +31,6 @@ enum PrayerNotificationScheduler {
         let fireDate: Date
     }
 
-    /// Short reminder line (text after the em dash in product copy).
-    private static let eidAlFitrTitle = "Eid al-Fitr"
-    private static let eidAlAdhaTitle = "Eid al-Adha"
-
     private static var authorizationOptions: UNAuthorizationOptions {
         #if os(watchOS)
         return [.alert, .sound]
@@ -139,9 +135,9 @@ enum PrayerNotificationScheduler {
         case .eid:
             switch prayerName {
             case "EID AL-FITR":
-                return eidAlFitrTitle
+                return L10n.t("notification.eidFitr")
             case "EID AL-ADHA":
-                return eidAlAdhaTitle
+                return L10n.t("notification.eidAdha")
             default:
                 return "\(prayerName) prayer time has started."
             }

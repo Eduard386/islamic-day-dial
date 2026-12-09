@@ -41,6 +41,7 @@ export function CenterInfo({
     now,
     snapshot.currentPhase,
     { duhaStart: snapshot.timeline.duhaStart, dhuhr: snapshot.timeline.dhuhr },
+    timezone,
   );
 
   const dateParts = formatHijriDateParts(snapshot.hijriDate);

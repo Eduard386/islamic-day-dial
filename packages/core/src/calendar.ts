@@ -51,14 +51,10 @@ export function getHijriDate(gregorianDate: Date): HijriDate {
  * Returns the Hijri date for the current Islamic day.
  * After Maghrib the Islamic date advances, so we convert tomorrow's Gregorian date.
  */
-export function getIslamicDayHijriDate(now: Date, todayMaghrib: Date): HijriDate {
+export function getIslamicDayHijriDate(now: Date, todayMaghrib: Date, civilNow: Date = now): HijriDate {
+  const gregorian = new Date(civilNow.getFullYear(), civilNow.getMonth(), civilNow.getDate(), 12, 0, 0, 0);
   if (now.getTime() >= todayMaghrib.getTime()) {
-    const tomorrow = new Date(now);
-    tomorrow.setDate(tomorrow.getDate() + 1);
-    tomorrow.setHours(0, 0, 0, 0);
-    return getHijriDate(tomorrow);
+    gregorian.setDate(gregorian.getDate() + 1);
   }
-  const today = new Date(now);
-  today.setHours(0, 0, 0, 0);
-  return getHijriDate(today);
+  return getHijriDate(gregorian);
 }

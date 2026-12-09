@@ -1,4 +1,5 @@
 import type { HijriDate, IslamicPhaseId } from './types.js';
+import { isFridayInTimeZone } from './zoned-time.js';
 
 export function formatHijriDate(date: HijriDate): string {
   return `${date.day} ${date.monthNameEn} ${date.year}`;
@@ -68,8 +69,9 @@ export function getSectorDisplayName(
   now: Date,
   currentPhase: IslamicPhaseId,
   timeline: { duhaStart: Date; dhuhr: Date },
+  timeZone?: string,
 ): string {
-  const isFriday = now.getDay() === 5;
+  const isFriday = timeZone ? isFridayInTimeZone(now, timeZone) : now.getDay() === 5;
   if (currentPhase === 'dhuhr_to_asr' && isFriday) return "Jumu'ah";
   if (currentPhase !== 'sunrise_to_dhuhr') return formatCurrentPeriod(currentPhase);
   const sub = getSunriseToDhuhrSubPeriod(now, timeline.duhaStart, timeline.dhuhr);

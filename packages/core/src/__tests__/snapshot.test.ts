@@ -91,4 +91,18 @@ describe('computeIslamicDaySnapshot', () => {
     expect(snapshot.ring.markers[0].id).toBe('maghrib');
     expect(snapshot.ring.markers[0].angleDeg).toBe(0);
   });
+
+  it('uses the city calendar day when it differs from the browser day', () => {
+    // 23:00 UTC on 11 Dec is 15:00 in Los Angeles and already the next morning in Moscow.
+    const now = new Date('2026-12-11T23:00:00.000Z');
+    const location = { latitude: 34.0522, longitude: -118.2437 };
+    const losAngeles = computeIslamicDaySnapshot({ now, location, timezone: 'America/Los_Angeles' });
+    const dayInLosAngeles = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Los_Angeles',
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+    }).format(losAngeles.timeline.dhuhr);
+    expect(dayInLosAngeles).toBe('2026-12-11');
+  });
 });

@@ -5,21 +5,23 @@ import { buildTimeline } from './day-bounds.js';
 import { getCurrentPhase, getNextTransition } from './phases.js';
 import { getCountdown, getCountdownTarget } from './countdown.js';
 import { getIslamicDayProgress, getMarkers, getRingSegments } from './ring.js';
+import { zonedCivilDate } from './zoned-time.js';
 
 /**
  * Main orchestrator: computes the full Islamic day snapshot
  * from the user's current time, location, and timezone.
  */
 export function computeIslamicDaySnapshot(input: UserContext): ComputedIslamicDay {
-  const { now, location } = input;
+  const { now, location, timezone } = input;
+  const civilNow = zonedCivilDate(now, timezone);
 
-  const todayPT = getPrayerTimesForDate(now, location);
-  const yesterdayPT = getPrayerTimesForDate(addDays(now, -1), location);
-  const tomorrowPT = getPrayerTimesForDate(addDays(now, 1), location);
+  const todayPT = getPrayerTimesForDate(civilNow, location);
+  const yesterdayPT = getPrayerTimesForDate(addDays(civilNow, -1), location);
+  const tomorrowPT = getPrayerTimesForDate(addDays(civilNow, 1), location);
 
   const timeline = buildTimeline(now, todayPT, yesterdayPT, tomorrowPT, location);
 
-  const hijriDate = getIslamicDayHijriDate(now, todayPT.maghrib);
+  const hijriDate = getIslamicDayHijriDate(now, todayPT.maghrib, civilNow);
 
   const currentPhase = getCurrentPhase(now, timeline);
   const nextTransition = getNextTransition(now, timeline);

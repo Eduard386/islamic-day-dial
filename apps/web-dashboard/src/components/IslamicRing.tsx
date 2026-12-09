@@ -27,6 +27,8 @@ type Props = {
   size?: number;
   /** Observer for the moon's tilt. Missing coordinates use a conventional phase diagram. */
   location?: Location | null;
+  /** City timezone. Friday glow follows this clock, not the browser's. */
+  timezone?: string;
 };
 
 /** Primary: Fajr, Dhuhr, Asr, Maghrib, Isha — short ticks */
@@ -95,7 +97,7 @@ function getDisplaySegments(
   });
 }
 
-export function IslamicRing({ snapshot, now = new Date(), size = 420, location = null }: Props) {
+export function IslamicRing({ snapshot, now = new Date(), size = 420, location = null, timezone }: Props) {
   const cx = size / 2;
   const cy = size / 2;
   const ringStroke = size * 0.081;
@@ -138,8 +140,8 @@ export function IslamicRing({ snapshot, now = new Date(), size = 420, location =
     return { startAngleDeg: fajrAngle, spanDeg: asrToIshaSpanDeg };
   })();
 
-  const jumuahGlowStrength = getJumuahGlowStrength(now, snapshot.timeline, currentPhase, snapshot.hijriDate);
-  const showJumuahGlow = isJumuahGlowWindow(now, snapshot.timeline, currentPhase, snapshot.hijriDate);
+  const jumuahGlowStrength = getJumuahGlowStrength(now, snapshot.timeline, currentPhase, snapshot.hijriDate, timezone);
+  const showJumuahGlow = isJumuahGlowWindow(now, snapshot.timeline, currentPhase, snapshot.hijriDate, timezone);
   const sunriseToDhuhrSeg = displaySegments.find((s) => s.id === 'sunrise_to_dhuhr');
   const dhuhrToAsrSeg = displaySegments.find((s) => s.id === 'dhuhr_to_asr');
   const jumuGradSunriseDhuhr =

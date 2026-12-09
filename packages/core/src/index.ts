@@ -49,6 +49,7 @@ export {
   type GlowTimelineSlice,
 } from './glow-window.js';
 export { computeIslamicDaySnapshot } from './snapshot.js';
+export { isFridayInTimeZone, zonedCivilDate } from './zoned-time.js';
 export {
   getMoonAppearance,
   illuminatedFractionForSeparation,

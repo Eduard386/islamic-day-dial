@@ -82,12 +82,12 @@ function webObservationalCueForSectorTitle(sectorTitle: string): string {
 }
 
 /** Observational cue above the dial — mirrors iOS `phoneHomeCurrentCueText` (Eid Duha and Dhuhr → Taqabbal; Istiwa keeps its own sentence). */
-export function getWebObservationalCue(snapshot: ComputedIslamicDay, now: Date): string {
+export function getWebObservationalCue(snapshot: ComputedIslamicDay, now: Date, timeZone?: string): string {
   const hijriParts = formatHijriDateParts(snapshot.hijriDate);
   const rawSectorTitle = getSectorDisplayName(now, snapshot.currentPhase, {
     duhaStart: snapshot.timeline.duhaStart,
     dhuhr: snapshot.timeline.dhuhr,
-  });
+  }, timeZone);
 
   if (!hijriParts.isEid) {
     return webObservationalCueForSectorTitle(rawSectorTitle);

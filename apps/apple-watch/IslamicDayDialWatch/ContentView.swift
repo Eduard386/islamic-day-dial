@@ -8,7 +8,13 @@ private let WATCH_HIJRI_COMPACT_EMPHASIZED_FONT_RATIO: CGFloat = 26.5 / 420
 private let WATCH_HIJRI_COMPACT_EXTRA_EMPHASIZED_FONT_RATIO: CGFloat = 27.5 / 420
 private let WATCH_HIJRI_REGULAR_FONT_RATIO: CGFloat = 22 / 420
 private let WATCH_HIJRI_YEAR_FONT_RATIO: CGFloat = 19 / 420
+/// Amiri is not on the watch. System Arabic still sits small in the hole, so the hole copy grows on its own.
+private let WATCH_HOLE_ARABIC_SCALE: CGFloat = 1.5
 private let WATCH_METRICS_COMPACT_MIN_SIDE: CGFloat = 176
+
+private func watchHoleScriptScale() -> CGFloat {
+    AppLanguage.isRightToLeft ? WATCH_HOLE_ARABIC_SCALE : 1
+}
 private let WATCH_METRICS_REGULAR_MIN_SIDE: CGFloat = 208
 
 private struct WatchDialMetrics {
@@ -29,8 +35,10 @@ private struct WatchDialMetrics {
 
         let holeTop = dialSize * (0.5 - 0.25125)
         let holeHeight = dialSize * 0.5025
-        sectorTop = holeTop + 55 * (holeHeight / 212)
-        dateTop = holeTop + 100 * (holeHeight / 212)
+        let sectorFactor: CGFloat = AppLanguage.isRightToLeft ? 46 : 55
+        let dateFactor: CGFloat = 100
+        sectorTop = holeTop + sectorFactor * (holeHeight / 212)
+        dateTop = holeTop + dateFactor * (holeHeight / 212)
         centerOffsetY = dialSize * Self.lerp(-10 / 420, -8 / 420, compactness)
         dialVerticalOffset = dialSize * Self.lerp(8 / 420, 10 / 420, compactness)
         maxTextWidth = holeHeight * Self.lerp(0.72, 0.77, compactness)
@@ -101,7 +109,7 @@ struct ContentView: View {
                                 .offset(y: watchYearTop(snapshot: snap, now: effectiveNow, metrics: metrics))
                             if isAyyamAlBid(snap.hijriDate) {
                                 Text(L10n.sectorRing("Ayyam al-Bid"))
-                                    .font(.system(size: metrics.dialSize * WATCH_CURRENT_PERIOD_FONT_RATIO * 0.85, weight: .thin))
+                                    .font(.system(size: metrics.dialSize * WATCH_CURRENT_PERIOD_FONT_RATIO * 0.85 * watchHoleScriptScale(), weight: .thin))
                                     .foregroundColor(Colors.neutralHeadingWhite)
                                     .lineLimit(1)
                                     .minimumScaleFactor(0.6)
@@ -147,7 +155,7 @@ struct ContentView: View {
         } else {
             let phase = currentPhase(snapshot: snap, now: now)
             Text(L10n.sectorRing(periodLabel(snapshot: snap, now: now)))
-                .font(.system(size: dialSize * WATCH_CURRENT_PERIOD_FONT_RATIO, weight: .regular))
+                .font(.system(size: dialSize * WATCH_CURRENT_PERIOD_FONT_RATIO * watchHoleScriptScale(), weight: .regular))
                 .foregroundColor(periodColor(snapshot: snap, now: now))
                 .lineLimit(1)
                 .minimumScaleFactor(0.55)
@@ -217,7 +225,7 @@ private func watchMonthFontRatio(_ parts: WatchHijriLabelParts) -> CGFloat {
 /// Year follows the month line after it has shrunk to fit the hole. Long names such as Jumada al-Thani scale down, so the year must use that fitted height rather than the full font box.
 private func watchYearTop(snapshot: ComputedIslamicDay, now: Date, metrics: WatchDialMetrics) -> CGFloat {
     let parts = getWatchHijriLabelParts(hijriDate: snapshot.hijriDate, snapshot: snapshot, now: now)
-    let dateSize = metrics.dialSize * watchMonthFontRatio(parts)
+    let dateSize = metrics.dialSize * watchMonthFontRatio(parts) * watchHoleScriptScale()
     let sample = parts.showsEidHeading ? parts.dayText : "\(parts.dayText) \(L10n.uppercasedLabel(parts.monthText))"
     let font = UIFont.systemFont(ofSize: dateSize, weight: .semibold)
     let naturalWidth = (sample as NSString).size(withAttributes: [.font: font]).width
@@ -229,8 +237,8 @@ private func watchYearTop(snapshot: ComputedIslamicDay, now: Date, metrics: Watc
 /// Stays where it was before the year moved up: one step under the old year position.
 private func watchAyyamTop(snapshot: ComputedIslamicDay, now: Date, metrics: WatchDialMetrics) -> CGFloat {
     let parts = getWatchHijriLabelParts(hijriDate: snapshot.hijriDate, snapshot: snapshot, now: now)
-    let dateLine = metrics.dialSize * watchMonthFontRatio(parts)
-    let yearLine = metrics.dialSize * WATCH_HIJRI_YEAR_FONT_RATIO
+    let dateLine = metrics.dialSize * watchMonthFontRatio(parts) * watchHoleScriptScale()
+    let yearLine = metrics.dialSize * WATCH_HIJRI_YEAR_FONT_RATIO * watchHoleScriptScale()
     let previousYearTop = metrics.dateTop + dateLine * 1.18 + metrics.dialSize * (2.0 / 420.0)
     return previousYearTop + yearLine * 1.05 + metrics.dialSize * (6.0 / 420.0)
 }
@@ -298,19 +306,20 @@ private struct HijriDayMonthLabel: View {
             return WATCH_HIJRI_REGULAR_FONT_RATIO
         }()
 
+        let monthSize = dialSize * monthFontRatio * watchHoleScriptScale()
         let content: Text = {
             if parts.showsEidHeading {
                 return Text(parts.dayText)
-                    .font(.system(size: dialSize * monthFontRatio, weight: .semibold))
+                    .font(.system(size: monthSize, weight: .semibold))
             }
 
             return
                 Text(parts.dayText)
-                .font(.system(size: dialSize * monthFontRatio, weight: .semibold))
+                .font(.system(size: monthSize, weight: .semibold))
                 + Text(" ")
-                .font(.system(size: dialSize * monthFontRatio, weight: .semibold))
+                .font(.system(size: monthSize, weight: .semibold))
                 + Text(L10n.uppercasedLabel(parts.monthText))
-                .font(.system(size: dialSize * monthFontRatio, weight: .semibold))
+                .font(.system(size: monthSize, weight: .semibold))
         }()
 
         content
@@ -352,7 +361,7 @@ private struct HijriYearLabel: View {
         Group {
             if isVisible {
                 Text(parts.year)
-                    .font(.system(size: dialSize * WATCH_HIJRI_YEAR_FONT_RATIO, weight: .semibold))
+                    .font(.system(size: dialSize * WATCH_HIJRI_YEAR_FONT_RATIO * watchHoleScriptScale(), weight: .semibold))
                     .frame(width: maxTextWidth)
                     .foregroundColor(parts.isEid ? Color(red: 0.06, green: 0.73, blue: 0.51) : Colors.secondaryGoldBright)
                     .modifier(HijriEngravedLabelsModifier(isEid: parts.isEid))

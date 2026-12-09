@@ -20,11 +20,12 @@ import { currentLanguage, sectorProse, t } from '../lib/locale';
 type Props = {
   snapshot: ComputedIslamicDay;
   now: Date;
+  timezone: string;
   selectedKey: ReadingKey | null;
   onClear: () => void;
 };
 
-export function DesktopReadingPanel({ snapshot, now, selectedKey, onClear }: Props) {
+export function DesktopReadingPanel({ snapshot, now, timezone, selectedKey, onClear }: Props) {
   if (selectedKey) {
     const content = getReadingPanelContent(selectedKey);
     return (
@@ -41,6 +42,7 @@ export function DesktopReadingPanel({ snapshot, now, selectedKey, onClear }: Pro
     now,
     snapshot.currentPhase,
     { duhaStart: snapshot.timeline.duhaStart, dhuhr: snapshot.timeline.dhuhr },
+    timezone,
   );
 
   return (
