@@ -276,7 +276,7 @@ export default function App() {
                   showObserveNote={showObserveNote}
                 />
                 {monthsOpen ? (
-                  <div className="mobile-months-sheet" role="dialog" aria-modal="true" aria-label={t('hijriMonths')}>
+                  <div className="mobile-months-sheet panel-animate-in" role="dialog" aria-modal="true" aria-label={t('hijriMonths')}>
                     <div className="mobile-months-sheet__bar">
                       <button type="button" className="desktop-panel-close" onClick={() => setMonthsOpen(false)}>
                         {t('close')}

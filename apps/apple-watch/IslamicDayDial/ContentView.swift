@@ -32,8 +32,8 @@ private let PHONE_PANEL_VERTICAL_PADDING: CGFloat = 22
 private let PHONE_SECONDARY_SCREEN_OFFSET: CGFloat = 18
 private let PHONE_DUST_TINT = Color(red: 0.23, green: 0.18, blue: 0.13)
 private let PHONE_DRY_SHADE = Color(red: 0.06, green: 0.05, blue: 0.04)
-private let PHONE_INSIGHT_AYAH_AR = "قَالَ اللَّهُ تَعَالَى: إِنَّ عِدَّةَ الشُّهُورِ عِنْدَ اللَّهِ اثْنَا عَشَرَ شَهْرًا فِي كِتَابِ اللَّهِ يَوْمَ خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ مِنْهَا أَرْبَعَةٌ حُرُمٌ"
-private let PHONE_INSIGHT_AYAH_EN = "Allah, the Exalted, said:\"Indeed, the number of months ordained by Allah is twelve—in Allah’s Record since the day He created the heavens and the earth—of which four are sacred.\" [9:36]"
+private let PHONE_INSIGHT_AYAH_AR = "إِنَّ عِدَّةَ الشُّهُورِ عِنْدَ اللَّهِ اثْنَا عَشَرَ شَهْرًا فِي كِتَابِ اللَّهِ يَوْمَ خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ مِنْهَا أَرْبَعَةٌ حُرُمٌ"
+private let PHONE_INSIGHT_AYAH_EN = "\"Indeed, the number of months ordained by Allah is twelve—in Allah’s Record since the day He created the heavens and the earth—of which four are sacred.\" [9:36]"
 private let PHONE_JIBRIL_GROUP_ONE: Set<String> = ["Dhuhr", "Asr", "Maghrib", "Isha", "Fajr"]
 private let PHONE_JIBRIL_GROUP_TWO: Set<String> = ["Shuruq", "Duha", "Istiwa"]
 private let PHONE_JIBRIL_HADITH_AR = "قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ‏ \"‏ أَمَّنِي جِبْرِيلُ عَلَيْهِ السَّلاَمُ عِنْدَ الْبَيْتِ مَرَّتَيْنِ فَصَلَّى بِيَ الظُّهْرَ حِينَ زَالَتِ الشَّمْسُ وَكَانَتْ قَدْرَ الشِّرَاكِ وَصَلَّى بِيَ الْعَصْرَ حِينَ كَانَ ظِلُّهُ مِثْلَهُ وَصَلَّى بِيَ - يَعْنِي الْمَغْرِبَ - حِينَ أَفْطَرَ الصَّائِمُ وَصَلَّى بِيَ الْعِشَاءَ حِينَ غَابَ الشَّفَقُ وَصَلَّى بِيَ الْفَجْرَ حِينَ حَرُمَ الطَّعَامُ وَالشَّرَابُ عَلَى الصَّائِمِ فَلَمَّا كَانَ الْغَدُ صَلَّى بِيَ الظُّهْرَ حِينَ كَانَ ظِلُّهُ مِثْلَهُ وَصَلَّى بِيَ الْعَصْرَ حِينَ كَانَ ظِلُّهُ مِثْلَيْهِ وَصَلَّى بِيَ الْمَغْرِبَ حِينَ أَفْطَرَ الصَّائِمُ وَصَلَّى بِيَ الْعِشَاءَ إِلَى ثُلُثِ اللَّيْلِ وَصَلَّى بِيَ الْفَجْرَ فَأَسْفَرَ ثُمَّ الْتَفَتَ إِلَىَّ فَقَالَ يَا مُحَمَّدُ هَذَا وَقْتُ الأَنْبِيَاءِ مِنْ قَبْلِكَ وَالْوَقْتُ مَا بَيْنَ هَذَيْنِ الْوَقْتَيْنِ ‏\"‏ ‏."
@@ -1239,6 +1239,12 @@ private let PHONE_HIJRI_MONTHS_IVORY_DIM = Color(red: 0.70, green: 0.67, blue: 0
 
 private let PHONE_HIJRI_MONTHS_GOLD_RULE = Color(red: 0.58, green: 0.48, blue: 0.36)
 
+/// Same blue as the last-third glow on the ring (`RingView` 0.231, 0.51, 0.965).
+private let PHONE_LAST_THIRD_GLOW = Color(red: 0.231, green: 0.51, blue: 0.965)
+
+/// Muharram, Rajab, Dhul-Qa'dah, Dhul-Hijjah.
+private let phoneSacredHijriMonths: Set<Int> = [1, 7, 11, 12]
+
 private struct HijriManuscriptRosetteGlyph: View {
     var body: some View {
         Image("HijriOrnamentDivider")
@@ -1280,6 +1286,14 @@ private struct PhoneHijriMonthsSheetView: View {
     let containerSize: CGSize
     let onDismiss: () -> Void
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var sacredGlowBright = false
+
+    private var sacredGlowOpacity: Double {
+        if reduceMotion { return 0.7 }
+        return sacredGlowBright ? 0.62 : 0.08
+    }
+
     var body: some View {
         GeometryReader { geo in
             let w = geo.size.width
@@ -1299,7 +1313,7 @@ private struct PhoneHijriMonthsSheetView: View {
                     VStack(alignment: .center, spacing: 0) {
                         Text(PHONE_INSIGHT_AYAH_AR)
                             .font(phoneArabicFont(size: ayahSize, weight: .regular))
-                            .foregroundColor(PHONE_HIJRI_MONTHS_IVORY)
+                            .foregroundColor(Color(red: 201 / 255, green: 160 / 255, blue: 106 / 255))
                             .multilineTextAlignment(.center)
                             .lineSpacing(10)
                             .fixedSize(horizontal: false, vertical: true)
@@ -1336,14 +1350,14 @@ private struct PhoneHijriMonthsSheetView: View {
                         HStack(alignment: .top, spacing: max(22, w * 0.055)) {
                             VStack(alignment: .leading, spacing: 16) {
                                 ForEach(0..<6, id: \.self) { index in
-                                    monthRow(index: index, w: w, monthNameSize: monthNameSize, monthNumSize: monthNumSize)
+                                    monthRow(index: index, w: w, monthNameSize: monthNameSize, monthNumSize: monthNumSize, glowOpacity: sacredGlowOpacity)
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
 
                             VStack(alignment: .leading, spacing: 16) {
                                 ForEach(6..<12, id: \.self) { index in
-                                    monthRow(index: index, w: w, monthNameSize: monthNameSize, monthNumSize: monthNumSize)
+                                    monthRow(index: index, w: w, monthNameSize: monthNameSize, monthNumSize: monthNumSize, glowOpacity: sacredGlowOpacity)
                                 }
                             }
                             .frame(maxWidth: .infinity, alignment: .leading)
@@ -1361,15 +1375,22 @@ private struct PhoneHijriMonthsSheetView: View {
                     onDismiss()
                 }
             )
+            .onAppear {
+                guard !reduceMotion else { return }
+                withAnimation(.easeInOut(duration: 4).repeatForever(autoreverses: true)) {
+                    sacredGlowBright = true
+                }
+            }
         }
         .frame(width: containerSize.width, height: containerSize.height)
     }
 
     @ViewBuilder
-    private func monthRow(index: Int, w: CGFloat, monthNameSize: CGFloat, monthNumSize: CGFloat) -> some View {
+    private func monthRow(index: Int, w: CGFloat, monthNameSize: CGFloat, monthNumSize: CGFloat, glowOpacity: Double) -> some View {
         let storedMonth = L10n.hijriMonthName(index: index)
         let monthName = AppLanguage.code == "en" ? phoneSentenceCaseMonth(storedMonth) : storedMonth
         let isCurrentMonth = snapshot.hijriDate.monthNumber == index + 1
+        let isSacred = phoneSacredHijriMonths.contains(index + 1)
         let num = String(format: "%02d", index + 1)
 
         HStack(alignment: .firstTextBaseline, spacing: 10) {
@@ -1393,6 +1414,20 @@ private struct PhoneHijriMonthsSheetView: View {
                 .lineLimit(2)
                 .minimumScaleFactor(0.78)
                 .multilineTextAlignment(.leading)
+                .background {
+                    if isSacred {
+                        GeometryReader { geo in
+                            Ellipse()
+                                .fill(PHONE_LAST_THIRD_GLOW.opacity(0.55))
+                                .frame(width: geo.size.width + 28, height: 34)
+                                .position(x: geo.size.width / 2 + 6, y: geo.size.height / 2)
+                                .blur(radius: 6)
+                                .opacity(glowOpacity)
+                        }
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                    }
+                }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
     }

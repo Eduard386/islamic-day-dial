@@ -7,6 +7,9 @@ type Props = {
   snapshot: ComputedIslamicDay;
 };
 
+/** The four sacred months: Muharram, Rajab, Dhul-Qa'dah, Dhul-Hijjah. */
+const SACRED_HIJRI_MONTHS = new Set([1, 7, 11, 12]);
+
 function DesktopMonthsOrnament() {
   return (
     <div className="desktop-months-ornament" aria-hidden>
@@ -50,11 +53,11 @@ export const DesktopMonthsRail = forwardRef<HTMLElement, Props>(function Desktop
           {Array.from({ length: 12 }, (_, index) => (
             <li
               key={index}
-              className={`desktop-month-item${index === currentMonthIndex ? ' is-active' : ''}`}
+              className={`desktop-month-item${index === currentMonthIndex ? ' is-active' : ''}${SACRED_HIJRI_MONTHS.has(index + 1) ? ' is-sacred' : ''}`}
             >
               <span className="desktop-month-index">{String(index + 1).padStart(2, '0')}</span>
               <span className="desktop-month-name" lang={currentLanguage()} dir="auto">
-                {hijriMonthName(index)}
+                <span className="desktop-month-name-text">{hijriMonthName(index)}</span>
               </span>
             </li>
           ))}

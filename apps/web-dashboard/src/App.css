@@ -37,6 +37,11 @@
   animation: last-third-breathe var(--last-third-breathe-duration, 5s) ease-in-out infinite;
 }
 
+@keyframes sacred-month-breathe {
+  0%, 100% { opacity: 0.42; }
+  50% { opacity: 0.92; }
+}
+
 /* Last third glow pulse: ISHA (цвет) при спаде ↔ яркий при нарастании (peakOpacity) */
 @keyframes last-third-glow-base {
   0%, 100% { opacity: 0.35; }
@@ -354,6 +359,83 @@ body {
 .desktop-month-item.is-active {
   background: transparent;
   transform: none;
+}
+
+.desktop-month-item.is-sacred {
+  position: relative;
+  isolation: isolate;
+}
+
+.desktop-month-item.is-sacred::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: 1.35rem;
+  right: 0;
+  top: 50%;
+  height: 2.7rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse 78% 68% at 26% 50%,
+    rgba(59, 130, 246, 0.5),
+    rgba(59, 130, 246, 0.16) 48%,
+    transparent 76%
+  );
+  filter: blur(5px);
+  animation: sacred-month-breathe 8s ease-in-out infinite;
+}
+
+.desktop-month-item.is-sacred .desktop-month-index,
+.desktop-month-item.is-sacred .desktop-month-name {
+  position: relative;
+  z-index: 1;
+}
+
+/* Arabic, Urdu, and Persian names sit at the end of the row. The row glow stays on the left, so it misses them. */
+.desktop-month-name-text {
+  display: inline-block;
+}
+
+.desktop-month-item.is-sacred:has(.desktop-month-name:dir(rtl))::before {
+  content: none;
+  animation: none;
+}
+
+.desktop-month-item.is-sacred .desktop-month-name:dir(rtl) .desktop-month-name-text {
+  position: relative;
+  isolation: isolate;
+}
+
+.desktop-month-item.is-sacred .desktop-month-name:dir(rtl) .desktop-month-name-text::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: auto;
+  right: -0.7rem;
+  width: 15rem;
+  top: 50%;
+  height: 2.7rem;
+  transform: translateY(-50%);
+  pointer-events: none;
+  border-radius: 999px;
+  background: radial-gradient(
+    ellipse 70% 68% at 94% 50%,
+    rgba(59, 130, 246, 0.5),
+    rgba(59, 130, 246, 0.16) 42%,
+    transparent 74%
+  );
+  filter: blur(5px);
+  animation: sacred-month-breathe 8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .desktop-month-item.is-sacred::before,
+  .desktop-month-item.is-sacred .desktop-month-name:dir(rtl) .desktop-month-name-text::before {
+    animation: none;
+    opacity: 0.7;
+  }
 }
 
 .desktop-month-index {
