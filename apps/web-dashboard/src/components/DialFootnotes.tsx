@@ -66,7 +66,6 @@ export function DialFootnotes({ snapshot, dialSize = 420, sidePad = 92, activeLa
   const totalW = dialSize + sidePad * 2;
   const totalH = dialSize;
   const labelFont = Math.max(8.8, dialSize * (9.7 / 420));
-  const labelHeight = Math.max(28, labelFont * 2.15);
   const labelInset = 12;
   const columnWidth = Math.max(118, sidePad - 24);
   const labelConnectorGap = 10;
@@ -77,6 +76,8 @@ export function DialFootnotes({ snapshot, dialSize = 420, sidePad = 92, activeLa
   const rightColumnLeft = totalW - labelInset - columnWidth;
 
   const language = currentLanguage();
+  const arabicScript = language === 'ar' || language === 'fa' || language === 'ur';
+  const labelHeight = arabicScript ? Math.max(40, labelFont * 3.2) : Math.max(28, labelFont * 2.15);
   const items: FootnoteItem[] = FOOTNOTE_DEFS.flatMap((def) => {
     const spec = specById.get(def.arcId);
     if (!spec) return [];

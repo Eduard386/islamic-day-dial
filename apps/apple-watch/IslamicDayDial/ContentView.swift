@@ -32,8 +32,8 @@ private let PHONE_PANEL_VERTICAL_PADDING: CGFloat = 22
 private let PHONE_SECONDARY_SCREEN_OFFSET: CGFloat = 18
 private let PHONE_DUST_TINT = Color(red: 0.23, green: 0.18, blue: 0.13)
 private let PHONE_DRY_SHADE = Color(red: 0.06, green: 0.05, blue: 0.04)
-private let PHONE_INSIGHT_AYAH_AR = "قَالَ اللَّهُ تَعَالَى: إِنَّ عِدَّةَ الشُّهُورِ عِنْدَ اللَّهِ اثْنَا عَشَرَ شَهْرًا"
-private let PHONE_INSIGHT_AYAH_EN = "Allah, the Exalted, said:\"Indeed, the number of months ordained by Allah is twelve\" [9:36]"
+private let PHONE_INSIGHT_AYAH_AR = "قَالَ اللَّهُ تَعَالَى: إِنَّ عِدَّةَ الشُّهُورِ عِنْدَ اللَّهِ اثْنَا عَشَرَ شَهْرًا فِي كِتَابِ اللَّهِ يَوْمَ خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ مِنْهَا أَرْبَعَةٌ حُرُمٌ"
+private let PHONE_INSIGHT_AYAH_EN = "Allah, the Exalted, said:\"Indeed, the number of months ordained by Allah is twelve—in Allah’s Record since the day He created the heavens and the earth—of which four are sacred.\" [9:36]"
 private let PHONE_JIBRIL_GROUP_ONE: Set<String> = ["Dhuhr", "Asr", "Maghrib", "Isha", "Fajr"]
 private let PHONE_JIBRIL_GROUP_TWO: Set<String> = ["Shuruq", "Duha", "Istiwa"]
 private let PHONE_JIBRIL_HADITH_AR = "قَالَ رَسُولُ اللَّهِ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ ‏ \"‏ أَمَّنِي جِبْرِيلُ عَلَيْهِ السَّلاَمُ عِنْدَ الْبَيْتِ مَرَّتَيْنِ فَصَلَّى بِيَ الظُّهْرَ حِينَ زَالَتِ الشَّمْسُ وَكَانَتْ قَدْرَ الشِّرَاكِ وَصَلَّى بِيَ الْعَصْرَ حِينَ كَانَ ظِلُّهُ مِثْلَهُ وَصَلَّى بِيَ - يَعْنِي الْمَغْرِبَ - حِينَ أَفْطَرَ الصَّائِمُ وَصَلَّى بِيَ الْعِشَاءَ حِينَ غَابَ الشَّفَقُ وَصَلَّى بِيَ الْفَجْرَ حِينَ حَرُمَ الطَّعَامُ وَالشَّرَابُ عَلَى الصَّائِمِ فَلَمَّا كَانَ الْغَدُ صَلَّى بِيَ الظُّهْرَ حِينَ كَانَ ظِلُّهُ مِثْلَهُ وَصَلَّى بِيَ الْعَصْرَ حِينَ كَانَ ظِلُّهُ مِثْلَيْهِ وَصَلَّى بِيَ الْمَغْرِبَ حِينَ أَفْطَرَ الصَّائِمُ وَصَلَّى بِيَ الْعِشَاءَ إِلَى ثُلُثِ اللَّيْلِ وَصَلَّى بِيَ الْفَجْرَ فَأَسْفَرَ ثُمَّ الْتَفَتَ إِلَىَّ فَقَالَ يَا مُحَمَّدُ هَذَا وَقْتُ الأَنْبِيَاءِ مِنْ قَبْلِكَ وَالْوَقْتُ مَا بَيْنَ هَذَيْنِ الْوَقْتَيْنِ ‏\"‏ ‏."
@@ -120,9 +120,12 @@ func phoneLabelTracking(_ amount: CGFloat) -> CGFloat {
     return amount
 }
 
-private func phoneArabicFont(size: CGFloat, weight: UIFont.Weight = .regular) -> Font {
+func phoneArabicFont(size: CGFloat, weight: UIFont.Weight = .regular) -> Font {
     Font(phoneArabicUIFont(size: size, weight: weight))
 }
+
+/// Amiri's body sits smaller than Latin and Cyrillic at the same point size.
+let phoneArabicScriptScale: CGFloat = 1.32
 
 private func phonePhaseTitleFont(containerSize: CGSize) -> Font {
     phoneDisplayFont(size: min(44, containerSize.width * 0.112), weight: .semibold)
@@ -886,7 +889,11 @@ private struct HijriDateLabels: View {
 
             VStack(spacing: 2) {
                 Text(firstLineUppercased)
-                    .font(.system(size: useCompactDayMonth ? 15 : 18, weight: .semibold))
+                    .font(
+                        AppLanguage.isRightToLeft
+                            ? phoneArabicFont(size: (useCompactDayMonth ? 15 : 18) * phoneArabicScriptScale, weight: .semibold)
+                            : .system(size: useCompactDayMonth ? 15 : 18, weight: .semibold)
+                    )
                     .lineLimit(1)
                     .minimumScaleFactor(0.7)
                     .modifier(PhoneHijriDimensionalGoldModifier(isEid: parts.isEid, secondary: false))
@@ -990,12 +997,19 @@ private struct PhonePreStillsDialView: View {
                             onCurrentSectorTap()
                         } label: {
                             Text(sectorUpper)
-                                .font(.system(size: sectorUpper.count >= 15 ? titleFontSize * 0.78 : titleFontSize, weight: .light))
+                                .font(
+                                    AppLanguage.isRightToLeft
+                                        ? phoneArabicFont(
+                                            size: (sectorUpper.count >= 15 ? titleFontSize * 0.78 : titleFontSize) * phoneArabicScriptScale,
+                                            weight: .regular
+                                        )
+                                        : .system(size: sectorUpper.count >= 15 ? titleFontSize * 0.78 : titleFontSize, weight: .light)
+                                )
                                 .tracking(phoneLabelTracking(titleFontSize * 0.1))
                                 .foregroundColor(sectorTitleColor)
                                 .multilineTextAlignment(.center)
-                                .lineLimit(2)
-                                .minimumScaleFactor(0.75)
+                                .lineLimit(AppLanguage.isRightToLeft ? 1 : 2)
+                                .minimumScaleFactor(AppLanguage.isRightToLeft ? 0.62 : 0.75)
                                 .frame(maxWidth: innerLabelWidth)
                                 .padding(.vertical, 6)
                         }
@@ -1032,7 +1046,11 @@ private struct PhonePreStillsDialView: View {
                             onWhiteDaysTap()
                         } label: {
                             Text(L10n.sectorRing("Ayyam al-Bid"))
-                                .font(.system(size: 16, weight: .thin))
+                                .font(
+                                    AppLanguage.isRightToLeft
+                                        ? phoneArabicFont(size: 16 * phoneArabicScriptScale, weight: .regular)
+                                        : .system(size: 16, weight: .thin)
+                                )
                                 .tracking(phoneLabelTracking(16 * 0.12))
                                 .foregroundColor(Colors.coolLabel)
                                 .lineLimit(1)
@@ -1086,7 +1104,11 @@ private struct PhoneDialBelowRingAyah: View {
 
             if let translation = Scripture.translation(id: "quran.4.103", fallback: PHONE_DIAL_FOOTER_AYAH_4_103_EN) {
                 Text(translation)
-                    .font(.system(size: englishSize, weight: .regular, design: .serif))
+                    .font(
+                        AppLanguage.isRightToLeft
+                            ? phoneArabicFont(size: englishSize * phoneArabicScriptScale, weight: .regular)
+                            : .system(size: englishSize, weight: .regular, design: .serif)
+                    )
                     .foregroundStyle(Colors.softQuoteWhite)
                     .multilineTextAlignment(.center)
                     .lineSpacing(3)
@@ -1265,7 +1287,7 @@ private struct PhoneHijriMonthsSheetView: View {
             let safeBottom = geo.safeAreaInsets.bottom
             let ayahSize = min(w * 0.078, 29)
             let englishSize = min(w * 0.041, 17)
-            let monthNameSize = min(w * 0.043, 16.5)
+            let monthNameSize = min(w * 0.043, 16.5) * (AppLanguage.isRightToLeft ? phoneArabicScriptScale : 1)
             let monthNumSize = min(w * 0.034, 12.5)
             let ruleWidth = min(w - 56, 300)
 
@@ -1287,7 +1309,11 @@ private struct PhoneHijriMonthsSheetView: View {
 
                         if let translation = Scripture.translation(id: "quran.9.36", fallback: PHONE_INSIGHT_AYAH_EN) {
                             Text(translation)
-                                .font(.system(size: englishSize, weight: .regular, design: .serif))
+                                .font(
+                                    AppLanguage.isRightToLeft
+                                        ? phoneArabicFont(size: englishSize * phoneArabicScriptScale, weight: .regular)
+                                        : .system(size: englishSize, weight: .regular, design: .serif)
+                                )
                                 .foregroundColor(PHONE_HIJRI_MONTHS_IVORY_DIM)
                                 .multilineTextAlignment(.center)
                                 .lineSpacing(6)
@@ -2201,8 +2227,12 @@ private struct PhaseGuidanceHeader: View {
         VStack(spacing: 0) {
             if !modeLabel.isEmpty {
                 Text(modeLabel.uppercased())
-                    .font(.system(size: overlineSize, weight: .medium, design: .default))
-                    .tracking(overlineTracking)
+                    .font(
+                        AppLanguage.isRightToLeft
+                            ? phoneArabicFont(size: overlineSize * 1.55, weight: .regular)
+                            : .system(size: overlineSize, weight: .medium, design: .default)
+                    )
+                    .tracking(AppLanguage.isRightToLeft ? 0 : overlineTracking)
                     .foregroundStyle(PhaseGuidancePalette.sandSoft.opacity(0.88))
                     .multilineTextAlignment(.center)
                     .frame(maxWidth: contentWidth)
@@ -2235,7 +2265,11 @@ private struct PhaseGuidanceHeader: View {
                 }
             } else {
                 Text(guidanceText)
-                    .font(.system(size: mainSize, weight: .regular, design: .serif))
+                    .font(
+                        AppLanguage.isRightToLeft
+                            ? phoneArabicFont(size: mainSize * phoneArabicScriptScale, weight: .regular)
+                            : .system(size: mainSize, weight: .regular, design: .serif)
+                    )
                     .foregroundStyle(PhaseGuidancePalette.sandPrimary)
                     .multilineTextAlignment(.center)
                     .lineSpacing(mainLineSpacing)

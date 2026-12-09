@@ -1,3 +1,5 @@
+import { currentLanguage } from '../lib/locale';
+
 type PhaseGuidanceHeaderProps = {
   /** Quiet rubric above the guidance line (e.g. OBSERVE, or Prepare for Jumu'ah). Empty hides it (e.g. Eid Taqabbal). */
   modeLabel?: string;
@@ -29,11 +31,18 @@ export function PhaseGuidanceHeader({
 }: PhaseGuidanceHeaderProps) {
   const showOverline = modeLabel.trim().length > 0;
   const arabicLead = splitGuidanceForArabicLead(guidanceText);
+  const language = currentLanguage();
   return (
     <div className={`phase-guidance-header ${className}`.trim()}>
-      {showOverline ? <p className="phase-guidance-overline">{modeLabel.toUpperCase()}</p> : null}
+      {showOverline ? (
+        <p className="phase-guidance-overline" lang={language} dir="auto">
+          {modeLabel.toUpperCase()}
+        </p>
+      ) : null}
       <p
         className={`phase-guidance-main${showOverline ? '' : ' phase-guidance-main--flush'}${arabicLead ? ' phase-guidance-main--arabic-lead' : ''}`}
+        lang={language}
+        dir="auto"
         key={guidanceText}
       >
         {arabicLead ? (

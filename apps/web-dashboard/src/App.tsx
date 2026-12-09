@@ -1,4 +1,4 @@
-import { getSectorDisplayName } from '@islamic-day-dial/core';
+import { formatHijriDateParts, getSectorDisplayName } from '@islamic-day-dial/core';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useIslamicDay } from './hooks/useIslamicDay';
 import { IslamicRing } from './components/IslamicRing';
@@ -47,6 +47,7 @@ export default function App() {
   const monthsRailRef = useRef<HTMLElement | null>(null);
   const [monthsRailHeightPx, setMonthsRailHeightPx] = useState<number | null>(null);
   const [selectedReading, setSelectedReading] = useState<{ key: ReadingKey; emphasisId?: string } | null>(null);
+  const [monthsOpen, setMonthsOpen] = useState(false);
 
   const summarySlotRef = useRef<HTMLDivElement | null>(null);
   const summaryMatchesPage = (() => {
@@ -65,6 +66,24 @@ export default function App() {
     }
     trackVisit();
   }, []);
+
+  useEffect(() => {
+    if (isDesktop) setMonthsOpen(false);
+  }, [isDesktop]);
+
+  useEffect(() => {
+    if (isDesktop || !monthsOpen) return undefined;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMonthsOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [isDesktop, monthsOpen]);
 
   useEffect(() => {
     if (isDesktop || !selectedReading) return undefined;
@@ -119,9 +138,17 @@ export default function App() {
       ? webPhaseGuidanceJumuahOverline()
       : t('observe');
 
+  const showObserveNote = !formatHijriDateParts(snapshot.hijriDate).isEid && effectiveNow.getDay() !== 5;
+
   const openCurrentReading = () => {
     if (!currentReadableKey) return;
+    setMonthsOpen(false);
     setSelectedReading({ key: currentReadableKey, emphasisId: 'center' });
+  };
+
+  const openMonths = () => {
+    setSelectedReading(null);
+    setMonthsOpen(true);
   };
 
   const openFootnoteReading = (id: string) => {
@@ -169,8 +196,12 @@ export default function App() {
               timezone={timezone}
               onPeriodSelect={currentReadableKey ? openCurrentReading : undefined}
               isPeriodSelected={selectedReading?.emphasisId === 'center'}
-              onWhiteDaysSelect={() => setSelectedReading({ key: 'ayyamAlBid', emphasisId: 'ayyam' })}
+              onWhiteDaysSelect={() => {
+                setMonthsOpen(false);
+                setSelectedReading({ key: 'ayyamAlBid', emphasisId: 'ayyam' });
+              }}
               isWhiteDaysSelected={selectedReading?.key === 'ayyamAlBid'}
+              onMonthsSelect={isDesktop ? undefined : openMonths}
             />
           </div>
         </div>
@@ -211,6 +242,7 @@ export default function App() {
                 modeLabel={phaseGuidanceOverline}
                 guidanceText={observationalCue}
                 variant="desktop"
+                showObserveNote={showObserveNote}
               />
             </section>
 
@@ -241,7 +273,20 @@ export default function App() {
                   modeLabel={phaseGuidanceOverline}
                   guidanceText={observationalCue}
                   variant="mobile"
+                  showObserveNote={showObserveNote}
                 />
+                {monthsOpen ? (
+                  <div className="mobile-months-sheet" role="dialog" aria-modal="true" aria-label={t('hijriMonths')}>
+                    <div className="mobile-months-sheet__bar">
+                      <button type="button" className="desktop-panel-close" onClick={() => setMonthsOpen(false)}>
+                        {t('close')}
+                      </button>
+                    </div>
+                    <div className="mobile-months-sheet__scroll">
+                      <DesktopMonthsRail snapshot={snapshot} />
+                    </div>
+                  </div>
+                ) : null}
                 <div className="dial-stack-spring" aria-hidden />
               </div>
             </div>

@@ -66,7 +66,7 @@ var PHONE_CUE_EID_AL_ADHA: String { L10n.t("cue.eidAdha") }
 
 /// Quran 4:103 — below the dial on home (matches web `DialBelowRingAyah`).
 let PHONE_DIAL_FOOTER_AYAH_4_103_AR = "إِنَّ ٱلصَّلَوٰةَ كَانَتْ عَلَى ٱلْمُؤْمِنِينَ كِتَـٰبًۭا مَّوْقُوتًۭا"
-let PHONE_DIAL_FOOTER_AYAH_4_103_EN = "\"Indeed, performing prayers is a duty on the believers at the appointed times.\" [4:103]"
+let PHONE_DIAL_FOOTER_AYAH_4_103_EN = "Indeed, performing prayers is a duty on the believers at the appointed times. [4:103]"
 
 private let PHONE_BASE_RING_LEGEND_TITLES = [
     "Fajr",

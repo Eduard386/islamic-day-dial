@@ -195,6 +195,13 @@ body {
   --desktop-reading-panel-height: 720px;
 }
 
+/* Wider months column so the 9:36 passage wraps less. The dial column stays wide enough that the left footnotes do not meet the text. */
+@media (min-width: 1400px) {
+  .desktop-shell {
+    grid-template-columns: minmax(320px, 380px) minmax(660px, 1fr) minmax(310px, 360px);
+  }
+}
+
 .desktop-reading-panel {
   border: 1px solid rgba(139, 132, 119, 0.28);
   background:
@@ -241,33 +248,36 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 22rem;
+  width: 100%;
   margin: 0 auto;
   gap: 0;
 }
 
+.desktop-months-ayah,
+.desktop-months-translation {
+  align-self: flex-start;
+  width: calc(100% + 44px);
+}
+
 .desktop-months-ayah {
-  color: var(--verse-translation-tone);
+  color: var(--phase-sand-primary);
   font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
-  font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+  font-size: clamp(1.45rem, 2.2vw, 1.72rem);
   font-weight: 400;
-  line-height: 1.92;
+  line-height: 1.72;
   text-align: center;
-  width: 100%;
   margin: 0;
-  padding-bottom: 1.75rem;
+  padding-bottom: 0.95rem;
 }
 
 .desktop-months-translation {
   color: var(--verse-translation-tone);
   font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Georgia', serif;
   font-size: 0.98rem;
-  line-height: 1.55;
+  line-height: 1.45;
   text-align: center;
-  width: 100%;
-  max-width: 20.5rem;
   margin: 0;
-  padding-bottom: 2.5rem;
+  padding-bottom: 1.45rem;
 }
 
 .desktop-months-ornament {
@@ -303,6 +313,11 @@ body {
   height: 28px;
   object-fit: contain;
   opacity: 0.92;
+}
+
+.desktop-months-list,
+.desktop-months-section-label {
+  max-width: 22rem;
 }
 
 .desktop-months-section-label {
@@ -368,7 +383,13 @@ body {
 
 .desktop-month-name[lang='ar'],
 .desktop-month-name[lang='ur'],
-.desktop-month-name[lang='fa'],
+.desktop-month-name[lang='fa'] {
+  font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  font-size: 1.22rem;
+  line-height: 1.45;
+  letter-spacing: 0;
+}
+
 .desktop-dalil-source[lang='ar'],
 .desktop-dalil-source[lang='ur'],
 .desktop-dalil-source[lang='fa'] {
@@ -526,11 +547,41 @@ body {
   color: var(--verse-translation-tone);
 }
 
+.phase-guidance-overline[lang='ar'],
+.phase-guidance-overline[lang='fa'],
+.phase-guidance-overline[lang='ur'] {
+  font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  font-size: clamp(0.98rem, 1.7vw, 1.18rem);
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.45;
+}
+
+.phase-guidance-main[lang='ar'],
+.phase-guidance-main[lang='fa'],
+.phase-guidance-main[lang='ur'] {
+  font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  font-size: clamp(1.18rem, 2.05vw, 1.48rem);
+  letter-spacing: 0;
+  line-height: 1.6;
+}
+
+.phase-guidance-main[lang='ar'] .phase-guidance-latin-lines,
+.phase-guidance-main[lang='fa'] .phase-guidance-latin-lines,
+.phase-guidance-main[lang='ur'] .phase-guidance-latin-lines {
+  font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Georgia', 'Times New Roman', serif;
+  font-size: clamp(0.95rem, 1.65vw, 1.2rem);
+  letter-spacing: 0.01em;
+  line-height: 1.38;
+}
+
 .phase-guidance-note[lang='ar'],
 .phase-guidance-note[lang='fa'],
 .phase-guidance-note[lang='ur'] {
   font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
+  font-size: clamp(1.05rem, 1.9vw, 1.28rem);
   letter-spacing: 0;
+  line-height: 1.7;
 }
 
 .phase-guidance-divider {
@@ -1103,6 +1154,37 @@ button.center-date.center-date-clickable {
   text-transform: none;
 }
 
+.center-info-abs > .current-period[lang='ar'] .current-period-subsectors,
+.center-info-abs > .current-period[lang='fa'] .current-period-subsectors,
+.center-info-abs > .current-period[lang='ur'] .current-period-subsectors {
+  font-size: 1.12em;
+}
+
+.hijri-date-sector-style[lang='ar'],
+.hijri-date-sector-style[lang='fa'],
+.hijri-date-sector-style[lang='ur'] {
+  font-size: 1.38rem;
+}
+
+.hijri-date-compact[lang='ar'],
+.hijri-date-compact[lang='fa'],
+.hijri-date-compact[lang='ur'] {
+  font-size: 1.12rem;
+}
+
+.center-info-abs .ayyam-al-bid[lang='ar'],
+.center-info-abs .ayyam-al-bid[lang='fa'],
+.center-info-abs .ayyam-al-bid[lang='ur'] {
+  font-size: 1.18rem;
+}
+
+.footnote-label[lang='ar'],
+.footnote-label[lang='fa'],
+.footnote-label[lang='ur'] {
+  font-size: 0.95rem;
+  line-height: 1.25;
+}
+
 .center-info-abs > .current-period[lang='bn'],
 .hijri-date-sector-style[lang='bn'],
 .center-info-abs .ayyam-al-bid[lang='bn'],
@@ -1377,6 +1459,53 @@ button.center-date.center-date-clickable {
   flex-direction: column;
   height: 100dvh;
   background: #000000;
+}
+
+.mobile-months-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  background: #030303;
+}
+
+.mobile-months-sheet__bar {
+  display: flex;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  padding: max(12px, env(safe-area-inset-top)) 16px 0;
+}
+
+.mobile-months-sheet__scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding-bottom: max(28px, env(safe-area-inset-bottom));
+}
+
+.mobile-months-sheet .desktop-months-rail {
+  padding-top: 4px;
+}
+
+.mobile-months-sheet .desktop-months-ayah,
+.mobile-months-sheet .desktop-months-translation {
+  align-self: center;
+  width: min(22rem, 100%);
+}
+
+.hijri-date-button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: center;
+  pointer-events: auto;
 }
 
 .mobile-dalil-sheet .desktop-reading-panel {
@@ -1667,6 +1796,16 @@ button.center-date.center-date-clickable {
 .desktop-months-translation[lang='ur'] {
   font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
   letter-spacing: 0;
+}
+
+.dial-below-ring-ayah__english[lang='ar'],
+.dial-below-ring-ayah__english[lang='fa'],
+.dial-below-ring-ayah__english[lang='ur'],
+.desktop-months-translation[lang='ar'],
+.desktop-months-translation[lang='fa'],
+.desktop-months-translation[lang='ur'] {
+  font-size: 1.22rem;
+  line-height: 1.75;
 }
 
 .desktop-dalil-english--prose[lang='fa'],

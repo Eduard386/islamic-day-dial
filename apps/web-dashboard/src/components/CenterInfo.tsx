@@ -4,7 +4,7 @@ import {
   isAyyamAlBid,
   type ComputedIslamicDay,
 } from '@islamic-day-dial/core';
-import { currentLanguage, holeDateLine, monthNeedsCompact, sectorRing } from '../lib/locale';
+import { currentLanguage, holeDateLine, monthNeedsCompact, sectorRing, t } from '../lib/locale';
 
 type Props = {
   snapshot: ComputedIslamicDay;
@@ -14,6 +14,8 @@ type Props = {
   isPeriodSelected?: boolean;
   onWhiteDaysSelect?: () => void;
   isWhiteDaysSelected?: boolean;
+  /** Phone site: the Hijri date opens the months page. Desktop already shows that page beside the dial. */
+  onMonthsSelect?: () => void;
 };
 
 function eidHeadingFromHijri(hijri: { day: number; monthNumber: number }): string | null {
@@ -33,6 +35,7 @@ export function CenterInfo({
   isPeriodSelected = false,
   onWhiteDaysSelect,
   isWhiteDaysSelected = false,
+  onMonthsSelect,
 }: Props) {
   const periodLabel = getSectorDisplayName(
     now,
@@ -72,6 +75,22 @@ export function CenterInfo({
       <div className={dateFirstLineClass} lang={language} dir="auto">{eidHeading ?? dayMonthDisplay}</div>
       <div className={`hijri-year hijri-year-sector-style${eidHeading ? ' eid-date' : ''}`}>{dateParts.year}</div>
     </>
+  );
+  const monthsClickable = Boolean(onMonthsSelect) && !(suppressSectorOnEid && onPeriodSelect);
+  const dateLines = monthsClickable ? (
+    <button
+      type="button"
+      className="hijri-date-button"
+      aria-label={t('hijriMonths')}
+      onClick={(event) => {
+        event.stopPropagation();
+        onMonthsSelect?.();
+      }}
+    >
+      {dateInner}
+    </button>
+  ) : (
+    dateInner
   );
 
   return (
@@ -118,7 +137,7 @@ export function CenterInfo({
         </button>
       ) : (
         <div className={dateBlockClass}>
-          {dateInner}
+          {dateLines}
           {isAyyamAlBid(snapshot.hijriDate) && onWhiteDaysSelect && (
             <button
               type="button"

@@ -94,8 +94,9 @@ struct PhoneDialFootnotesView: View {
     }
 
     private var labelFont: CGFloat { max(8.8, dialSize * (9.7 / 420)) }
-    private var labelWidth: CGFloat { max(50, dialSize * 0.148) }
-    private var labelHeight: CGFloat { max(28, labelFont * 2.4) }
+    private var scriptLabelFont: CGFloat { AppLanguage.isRightToLeft ? labelFont * phoneArabicScriptScale : labelFont }
+    private var labelWidth: CGFloat { max(50, dialSize * (AppLanguage.isRightToLeft ? 0.168 : 0.148)) }
+    private var labelHeight: CGFloat { AppLanguage.isRightToLeft ? max(34, scriptLabelFont * 2.15) : max(28, labelFont * 2.4) }
     private var lineColor: Color { phoneDiagramLineColor }
 
     private var topLineY: CGFloat { dialOrigin.y - dialSize * 0.032 }
@@ -150,7 +151,11 @@ struct PhoneDialFootnotesView: View {
 
             ForEach(items) { item in
                 Text(L10n.sectorRing(item.label))
-                    .font(.system(size: labelFont, weight: .semibold, design: .default))
+                    .font(
+                        AppLanguage.isRightToLeft
+                            ? phoneArabicFont(size: scriptLabelFont, weight: .regular)
+                            : .system(size: labelFont, weight: .semibold, design: .default)
+                    )
                     .foregroundStyle(item.labelColor)
                     .tracking(phoneLabelTracking(labelFont * 0.1))
                     .lineLimit(2)
