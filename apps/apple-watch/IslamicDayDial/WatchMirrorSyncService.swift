@@ -36,6 +36,12 @@ final class WatchMirrorSyncService: NSObject, WCSessionDelegate {
         do {
             let data = try WatchRenderSnapshotCodec.encode(envelope)
             latestPayloadData = data
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-IDDRenderNow") {
+                let url = FileManager.default.temporaryDirectory.appendingPathComponent("idd-watch-envelope.bin")
+                try? data.write(to: url)
+            }
+            #endif
             syncLatestPayload()
         } catch {
             watchMirrorLog.error("Failed to encode watch snapshot: \(error.localizedDescription, privacy: .public)")

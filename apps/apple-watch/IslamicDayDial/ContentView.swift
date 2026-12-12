@@ -247,7 +247,7 @@ struct ContentView: View {
     @State private var dayOffset = 0
     @State private var hourOffset: Double = 0
     #endif
-    @State private var timeOffsetMs: Int64 = 0
+    @State private var timeOffsetMs: Int64 = ContentView.debugRenderOffsetMs()
     @State private var secondaryScreen: PhoneSecondaryScreen?
     @State private var isInteractionLocked = false
     @State private var interactionLockTask: Task<Void, Never>?
@@ -257,6 +257,28 @@ struct ContentView: View {
     private var effectiveNow: Date {
         if timeOffsetMs == 0 { return now }
         return now.addingTimeInterval(Double(timeOffsetMs) / 1000)
+    }
+
+    /// Debug screenshots. Release builds ignore it. Example: `-IDDRenderNow 2026-06-16T09:00:00Z`
+    private static func debugRenderOffsetMs() -> Int64 {
+        #if DEBUG
+        let args = ProcessInfo.processInfo.arguments
+        guard let flag = args.firstIndex(of: "-IDDRenderNow"), flag + 1 < args.count else { return 0 }
+        let formatter = ISO8601DateFormatter()
+        formatter.formatOptions = [.withInternetDateTime]
+        guard let target = formatter.date(from: args[flag + 1]) else { return 0 }
+        return Int64(target.timeIntervalSince(Date()) * 1000)
+        #else
+        return 0
+        #endif
+    }
+
+    private var isScreenshotLaunch: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-IDDRenderNow")
+        #else
+        false
+        #endif
     }
 
     #if DEBUG
@@ -483,7 +505,7 @@ struct ContentView: View {
                     )
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
 
-                    // Quran 4:103 above the ring (matches web header ayah block).
+                    // Jibril taught the prayer times, above the ring (matches web header).
                     VStack(spacing: 0) {
                         PhoneDialBelowRingAyah(layoutWidth: containerSize.width)
                         Spacer(minLength: 0)
@@ -634,7 +656,9 @@ struct ContentView: View {
     }
     
     private func refreshSnapshot(forceResolveLocation: Bool) async {
-        if forceResolveLocation || snapshot == nil {
+        if isScreenshotLaunch {
+            automaticLocation = .mecca
+        } else if forceResolveLocation || snapshot == nil {
             let result = await resolveGeoResult()
             automaticLocation = result.location
             if forceResolveLocation {
@@ -1082,7 +1106,7 @@ private struct PhonePreStillsDialView: View {
     }
 }
 
-/// Quran 4:103 under the ring — Scheherazade + gold / serif translation (web `dial-below-ring-ayah`).
+/// The sentence above the ring: Jibril taught the prayer times (web `dial-below-ring-ayah`).
 private struct PhoneDialBelowRingAyah: View {
     let layoutWidth: CGFloat
 
@@ -1090,42 +1114,26 @@ private struct PhoneDialBelowRingAyah: View {
         min(layoutWidth - PHONE_HOME_EDGE_INSET * 2, min(layoutWidth - 40, 352))
     }
 
-    private var arabicSize: CGFloat {
-        min(layoutWidth * 0.05, 20)
-    }
-
-    private var englishSize: CGFloat {
-        min(layoutWidth * 0.039, 15.5)
+    private var textSize: CGFloat {
+        AppLanguage.isRightToLeft
+            ? min(layoutWidth * 0.042, 17)
+            : min(layoutWidth * 0.039, 15.5)
     }
 
     var body: some View {
-        VStack(alignment: .center, spacing: 9) {
-            Text(PHONE_DIAL_FOOTER_AYAH_4_103_AR)
-                .font(Font(phoneArabicUIFont(size: arabicSize)))
-                .foregroundStyle(Colors.primaryGold)
-                .shadow(color: Color.black.opacity(0.38), radius: 0, x: 0, y: 1)
-                .shadow(color: Color.white.opacity(0.1), radius: 0, x: 0, y: -0.5)
-                .multilineTextAlignment(.center)
-                .lineSpacing(5)
-                .environment(\.layoutDirection, .rightToLeft)
-                .frame(maxWidth: contentWidth)
-
-            if let translation = Scripture.translation(id: "quran.4.103", fallback: PHONE_DIAL_FOOTER_AYAH_4_103_EN) {
-                Text(translation)
-                    .font(
-                        AppLanguage.isRightToLeft
-                            ? phoneArabicFont(size: englishSize * phoneArabicScriptScale, weight: .regular)
-                            : .system(size: englishSize, weight: .regular, design: .serif)
-                    )
-                    .foregroundStyle(Colors.softQuoteWhite)
-                    .multilineTextAlignment(.center)
-                    .lineSpacing(3)
-                    .frame(maxWidth: contentWidth)
-            }
-        }
-        .padding(.bottom, 10)
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel("Quran 4:103")
+        Text(L10n.t("observeNote"))
+            .font(
+                AppLanguage.isRightToLeft
+                    ? phoneArabicFont(size: textSize, weight: .regular)
+                    : .system(size: textSize, weight: .regular, design: .serif)
+            )
+            .foregroundStyle(Colors.softQuoteWhite)
+            .multilineTextAlignment(.center)
+            .lineSpacing(3)
+            .tracking(0)
+            .environment(\.layoutDirection, AppLanguage.isRightToLeft ? .rightToLeft : .leftToRight)
+            .frame(maxWidth: contentWidth)
+            .padding(.bottom, 10)
     }
 }
 

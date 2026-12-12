@@ -8,70 +8,70 @@ export const PAGES = {
     ogLocale: 'en_US',
     title: 'Islamic Day Dial — the day from Maghrib to Maghrib',
     description:
-      'The Islamic day on one dial, from Maghrib to Maghrib. Prayer times for your location, the Hijri date, and the sign to look for. For iPhone, Apple Watch, and a Home Screen widget.',
+      'The Islamic day on one dial, from Maghrib to Maghrib. Prayer times for your location, the Hijri date, and the sign to look for. For iPhone and Apple Watch.',
   },
   ar: {
     htmlLang: 'ar',
     ogLocale: 'ar_SA',
     title: 'Islamic Day Dial — اليوم من المغرب إلى المغرب',
     description:
-      'اليوم الإسلامي على قرص واحد، من المغرب إلى المغرب. أوقات الصلاة لموقعك، والتاريخ الهجري، والعلامة التي تُراقَب. لـ iPhone وApple Watch وودجت الشاشة الرئيسية.',
+      'اليوم الإسلامي على قرص واحد، من المغرب إلى المغرب. أوقات الصلاة لموقعك، والتاريخ الهجري، والعلامة التي تُراقَب. لـ iPhone وApple Watch.',
   },
   tr: {
     htmlLang: 'tr',
     ogLocale: 'tr_TR',
     title: 'Islamic Day Dial — İslam günü akşamdan akşama',
     description:
-      'İslam günü tek kadranda, akşamdan akşama. Bulunduğunuz konuma göre namaz vakitleri, hicrî tarih ve bakılacak işaret. iPhone, Apple Watch ve ana ekran widget’ı için.',
+      'İslam günü tek kadranda, akşamdan akşama. Bulunduğunuz konuma göre namaz vakitleri, hicrî tarih ve bakılacak işaret. iPhone ve Apple Watch için.',
   },
   id: {
     htmlLang: 'id',
     ogLocale: 'id_ID',
     title: 'Islamic Day Dial — hari Islam dari Maghrib ke Maghrib',
     description:
-      'Hari Islam dalam satu dial, dari Maghrib ke Maghrib. Waktu salat untuk lokasi Anda, tanggal Hijriah, dan tanda yang dilihat. Untuk iPhone, Apple Watch, dan widget Layar Utama.',
+      'Hari Islam dalam satu dial, dari Maghrib ke Maghrib. Waktu salat untuk lokasi Anda, tanggal Hijriah, dan tanda yang dilihat. Untuk iPhone dan Apple Watch.',
   },
   ms: {
     htmlLang: 'ms',
     ogLocale: 'ms_MY',
     title: 'Islamic Day Dial — hari Islam dari Maghrib ke Maghrib',
     description:
-      'Hari Islam pada satu dail, dari Maghrib ke Maghrib. Waktu solat untuk lokasi anda, tarikh Hijrah, dan tanda yang perlu diperhatikan. Untuk iPhone, Apple Watch, dan widget skrin Utama.',
+      'Hari Islam pada satu dail, dari Maghrib ke Maghrib. Waktu solat untuk lokasi anda, tarikh Hijrah, dan tanda yang perlu diperhatikan. Untuk iPhone dan Apple Watch.',
   },
   fa: {
     htmlLang: 'fa',
     ogLocale: 'fa_IR',
     title: 'Islamic Day Dial — روز اسلامی از مغرب تا مغرب',
     description:
-      'روز اسلامی روی یک صفحه، از مغرب تا مغرب. اوقات نماز برای مکان شما، تاریخ هجری، و نشانه‌ای که باید دید. برای iPhone، Apple Watch و ویجت صفحهٔ اصلی.',
+      'روز اسلامی روی یک صفحه، از مغرب تا مغرب. اوقات نماز برای مکان شما، تاریخ هجری، و نشانه‌ای که باید دید. برای iPhone و Apple Watch.',
   },
   ur: {
     htmlLang: 'ur',
     ogLocale: 'ur_PK',
     title: 'Islamic Day Dial — اسلامی دن مغرب سے مغرب تک',
     description:
-      'اسلامی دن ایک ڈائل پر، مغرب سے مغرب تک۔ آپ کے مقام کے لیے نماز کے اوقات، ہجری تاریخ، اور وہ نشان جسے دیکھنا ہے۔ iPhone، Apple Watch اور ہوم اسکرین ویجٹ کے لیے۔',
+      'اسلامی دن ایک ڈائل پر، مغرب سے مغرب تک۔ آپ کے مقام کے لیے نماز کے اوقات، ہجری تاریخ، اور وہ نشان جسے دیکھنا ہے۔ iPhone اور Apple Watch کے لیے۔',
   },
   bn: {
     htmlLang: 'bn',
     ogLocale: 'bn_BD',
     title: 'Islamic Day Dial — মাগরিব থেকে মাগরিব পর্যন্ত ইসলামি দিন',
     description:
-      'এক ডায়ালে ইসলামি দিন, মাগরিব থেকে মাগরিব। আপনার অবস্থানের নামাজের সময়, হিজরি তারিখ, এবং যে চিহ্ন দেখতে হবে। iPhone, Apple Watch ও হোম স্ক্রিন উইজেটের জন্য।',
+      'এক ডায়ালে ইসলামি দিন, মাগরিব থেকে মাগরিব। আপনার অবস্থানের নামাজের সময়, হিজরি তারিখ, এবং যে চিহ্ন দেখতে হবে। iPhone ও Apple Watch-এর জন্য।',
   },
   fr: {
     htmlLang: 'fr',
     ogLocale: 'fr_FR',
     title: 'Islamic Day Dial — le jour islamique, du Maghrib au Maghrib',
     description:
-      'Le jour islamique sur un seul cadran, de Maghrib à Maghrib. Horaires de prière selon votre lieu, date hégirienne et signe à observer. Pour iPhone, Apple Watch et le widget d’écran d’accueil.',
+      'Le jour islamique sur un seul cadran, de Maghrib à Maghrib. Horaires de prière selon votre lieu, date hégirienne et signe à observer. Pour iPhone et Apple Watch.',
   },
   ru: {
     htmlLang: 'ru',
     ogLocale: 'ru_RU',
     title: 'Islamic Day Dial — исламский день от Магриба до Магриба',
     description:
-      'Исламский день на одном циферблате, от Магриба до Магриба. Время намаза для вашего места, дата хиджры и знак, на который смотреть. Для iPhone, Apple Watch и виджета домашнего экрана.',
+      'Исламский день на одном циферблате, от Магриба до Магриба. Время намаза для вашего места, дата хиджры и знак, на который смотреть. Для iPhone и Apple Watch.',
   },
 };
 

@@ -708,6 +708,8 @@ struct RingView: View {
                     )
                 }
             }
+            // The arc is drawn in fixed dial coordinates. Right-to-left layout would mirror `.position` and park the sun in the night gap.
+            .environment(\.layoutDirection, .leftToRight)
             .frame(width: cs, height: cs)
         }
         .aspectRatio(1, contentMode: .fill)

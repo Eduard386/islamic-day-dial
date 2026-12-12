@@ -1,6 +1,6 @@
 {
   "observe": "Observe",
-  "observeNote": "Thus Jibril, peace be upon him, taught the Messenger of Allah, peace and blessings of Allah be upon him.",
+  "observeNote": "Thus Jibril, peace be upon him, taught the Messenger of Allah, peace and blessings of Allah be upon him, the times of the prayers.",
   "prepareJumuah": "Prepare for Jumu'ah",
   "hijriMonths": "Hijri months",
   "dalil": "Dalil",
@@ -21,8 +21,8 @@
   "support": "Support",
   "privacy": "Privacy",
   "download": "Download on the App Store",
-  "appBody": "Islamic Day Dial is on the App Store for iPhone, with an Apple Watch companion and an iPhone Home Screen widget. The dial follows the Islamic day from Maghrib to Maghrib and shows the current phase together with the sign to look for.",
-  "supportBeforeEmail": "Islamic Day Dial is designed for iPhone, Apple Watch companion use, and the iPhone widget. If you need help, contact ",
+  "appBody": "Islamic Day Dial is on the App Store for iPhone, with an Apple Watch companion. The dial follows the Islamic day from Maghrib to Maghrib and shows the current phase together with the sign to look for.",
+  "supportBeforeEmail": "Islamic Day Dial is designed for iPhone and Apple Watch companion use. If you need help, contact ",
   "privacyBody": "Location access is recommended for the most accurate prayer times and phase transitions. On Apple platforms, analytics rely on App Store Connect / App Analytics rather than direct third-party tracking from the app.",
   "privacyBeforeEmail": "The public web dashboard may use separate website analytics. The Apple app does not require account creation to work. For privacy questions, contact ",
   "cue.fajr": "If the sky is brightening, it is Fajr time.",

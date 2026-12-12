@@ -32,12 +32,6 @@ export type TechnicalSection = {
 export const WEB_INSIGHT_AYAH_AR = 'إِنَّ عِدَّةَ الشُّهُورِ عِنْدَ اللَّهِ اثْنَا عَشَرَ شَهْرًا فِي كِتَابِ اللَّهِ يَوْمَ خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ مِنْهَا أَرْبَعَةٌ حُرُمٌ';
 export const WEB_INSIGHT_AYAH_EN = '"Indeed, the number of months ordained by Allah is twelve—in Allah’s Record since the day He created the heavens and the earth—of which four are sacred." [9:36]';
 
-/** Quran 4:103 — footer below the dial (web). */
-export const WEB_DIAL_FOOTER_AYAH_4_103_AR =
-  'إِنَّ ٱلصَّلَوٰةَ كَانَتْ عَلَى ٱلْمُؤْمِنِينَ كِتَـٰبًۭا مَّوْقُوتًۭا';
-export const WEB_DIAL_FOOTER_AYAH_4_103_EN =
-  'Indeed, performing prayers is a duty on the believers at the appointed times. [4:103]';
-
 /** Eid (incl. Friday): Duha and Dhuhr. Istiwa keeps its own sentence. Matches iOS `PHONE_CUE_EID_DAYTIME_TAQABBAL`. */
 function webCueEidDaytimeTaqabbal(): string {
   return `تَقَبَّلَ اللهُ مِنَّا وَمِنكُم

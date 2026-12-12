@@ -1,6 +1,6 @@
 {
   "observe": "Gözle",
-  "observeNote": "Cebrail (aleyhisselam), Resûlullah’a (sallallahu aleyhi ve sellem) böyle öğretti.",
+  "observeNote": "Cebrail (aleyhisselam), Resûlullah’a (sallallahu aleyhi ve sellem) namaz vakitlerini böyle öğretti.",
   "prepareJumuah": "Cuma için hazırlan",
   "hijriMonths": "Hicrî aylar",
   "dalil": "Delil",
@@ -21,8 +21,8 @@
   "support": "Destek",
   "privacy": "Gizlilik",
   "download": "App Store’dan indir",
-  "appBody": "Islamic Day Dial, İslam gününün akışını iPhone’da, Apple Watch’ta ve iPhone ana ekran widget’ında gösterir.\n\nKadran İmsak, Güneş, Kuşluk, Öğle, İkindi, Akşam, Yatsı ve gecenin son üçte biri boyunca ilerler. Her sektörde kısa bir hatırlatma ve ilgili Kur’an veya hadis metni Arapça, Türkçe çevirisiyle birlikte yer alır.\n\nNamaz vakitleri bulunduğunuz konuma göre hesaplanır. Konum cihazınızda kalır ve yalnızca vakitleri doğru tutmak için kullanılır. Hesap açmak gerekmez.\n\n• İslam günü için tek bir kadran\n• Bulunduğunuz konuma göre namaz vakitleri\n• Apple Watch eşi\n• iPhone ana ekran widget’ı\n• Arapça metinler ve Türkçe çevirileri\n• Hicrî tarih",
-  "supportBeforeEmail": "Islamic Day Dial; iPhone, Apple Watch eşi ve iPhone widget’ı için tasarlandı. Yardım için yazın: ",
+  "appBody": "Islamic Day Dial, İslam gününün akışını iPhone’da ve Apple Watch’ta gösterir.\n\nKadran İmsak, Güneş, Kuşluk, Öğle, İkindi, Akşam, Yatsı ve gecenin son üçte biri boyunca ilerler. Her sektörde kısa bir hatırlatma ve ilgili Kur’an veya hadis metni Arapça, Türkçe çevirisiyle birlikte yer alır.\n\nNamaz vakitleri bulunduğunuz konuma göre hesaplanır. Konum cihazınızda kalır ve yalnızca vakitleri doğru tutmak için kullanılır. Hesap açmak gerekmez.\n\n• İslam günü için tek bir kadran\n• Bulunduğunuz konuma göre namaz vakitleri\n• Apple Watch eşi\n• Arapça metinler ve Türkçe çevirileri\n• Hicrî tarih",
+  "supportBeforeEmail": "Islamic Day Dial; iPhone ve Apple Watch eşi için tasarlandı. Yardım için yazın: ",
   "privacyBody": "En doğru namaz vakitleri ve vakit geçişleri için konuma izin verilmesi önerilir. Apple platformlarında istatistik, uygulamadan üçüncü taraf takibi değil, App Store Connect / App Analytics üzerinden gelir.",
   "privacyBeforeEmail": "Açık web panosu ayrı site istatistiği kullanabilir. Apple uygulaması çalışmak için hesap açmayı gerektirmez. Gizlilik soruları için yazın: ",
   "cue.fajr": "Gökyüzü aydınlanıyorsa İmsak vaktidir.",

@@ -1,6 +1,6 @@
 {
   "observe": "Observer",
-  "observeNote": "C’est ainsi que Gabriel, que la paix soit sur lui, l’enseigna au Messager d’Allah, que la paix et la bénédiction d’Allah soient sur lui.",
+  "observeNote": "C’est ainsi que Gabriel, que la paix soit sur lui, enseigna les horaires des prières au Messager d’Allah, que la paix et la bénédiction d’Allah soient sur lui.",
   "prepareJumuah": "Préparez-vous pour Joumou’a",
   "hijriMonths": "Mois hégiriens",
   "dalil": "Dalil",
@@ -21,8 +21,8 @@
   "support": "Assistance",
   "privacy": "Confidentialité",
   "download": "Télécharger sur l’App Store",
-  "appBody": "Islamic Day Dial est sur l’App Store pour iPhone, avec un compagnon Apple Watch et un widget d’écran d’accueil. Le cadran suit le jour islamique de Maghrib à Maghrib et montre la phase en cours avec le signe à observer.",
-  "supportBeforeEmail": "Islamic Day Dial est conçu pour iPhone, le compagnon Apple Watch et le widget iPhone. Pour de l’aide, écrivez à ",
+  "appBody": "Islamic Day Dial est sur l’App Store pour iPhone, avec un compagnon Apple Watch. Le cadran suit le jour islamique de Maghrib à Maghrib et montre la phase en cours avec le signe à observer.",
+  "supportBeforeEmail": "Islamic Day Dial est conçu pour iPhone et le compagnon Apple Watch. Pour de l’aide, écrivez à ",
   "privacyBody": "L’accès à la position est recommandé pour des horaires de prière et des changements de phase les plus exacts. Sur les plateformes Apple, les statistiques passent par App Store Connect / App Analytics, sans suivi tiers depuis l’application.",
   "privacyBeforeEmail": "Le tableau de bord web public peut utiliser des statistiques de site distinctes. L’application Apple fonctionne sans compte. Pour une question de confidentialité, écrivez à ",
   "cue.fajr": "Si le ciel s’éclaircit, c’est l’heure de Fajr.",

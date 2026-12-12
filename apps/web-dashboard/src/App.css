@@ -2,7 +2,7 @@
   --bg: #000000;
   --surface: #0e0e24;
   --surface-light: #1a1a3e;
-  /* Light copy — same as 4:103 English (`.dial-below-ring-ayah__english`) */
+  /* Light copy for translations and the line above the ring */
   --verse-translation-tone: rgba(200, 194, 184, 0.92);
   --text: var(--verse-translation-tone);
   --text-secondary: #8888aa;
@@ -788,7 +788,7 @@ body {
   letter-spacing: 0.02em;
 }
 
-/* Quran 4:103 (top rubric; lives inside .dial-ceremony-block) */
+/* Jibril sentence above the ring (lives inside .dial-ceremony-block) */
 .dial-below-ring-ayah {
   margin: 0;
   padding: 0 6px 0;
@@ -798,26 +798,14 @@ body {
   text-align: center;
 }
 
-.dial-below-ring-ayah__arabic {
+.dial-below-ring-ayah__text {
   margin: 0;
-  font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
-  font-size: clamp(1.05rem, 2.35vw, 1.38rem);
-  font-weight: 400;
-  line-height: 1.72;
-  letter-spacing: 0.02em;
-  /* Same as Taqabbal Latin line in `.phase-guidance-main` (e.g. “Taqabbalallahu…”) */
-  color: var(--phase-sand-primary);
-}
-
-.dial-below-ring-ayah__english {
-  margin: 0.7rem 0 0;
   font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Georgia', 'Times New Roman', serif;
   font-size: clamp(0.84rem, 1.6vw, 1.02rem);
   font-weight: 400;
   line-height: 1.48;
   letter-spacing: 0.02em;
   color: var(--verse-translation-tone);
-  white-space: pre-line;
 }
 
 /* Dial + optional side footnotes (leader lines from ticks) */
@@ -1890,17 +1878,25 @@ button.center-date.center-date-clickable {
 
 .desktop-dalil-english[lang='fa'],
 .desktop-dalil-english[lang='ur'],
-.dial-below-ring-ayah__english[lang='fa'],
-.dial-below-ring-ayah__english[lang='ur'],
+.dial-below-ring-ayah__text[lang='ar'],
+.dial-below-ring-ayah__text[lang='fa'],
+.dial-below-ring-ayah__text[lang='ur'],
 .desktop-months-translation[lang='fa'],
 .desktop-months-translation[lang='ur'] {
   font-family: 'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', serif;
   letter-spacing: 0;
 }
 
-.dial-below-ring-ayah__english[lang='ar'],
-.dial-below-ring-ayah__english[lang='fa'],
-.dial-below-ring-ayah__english[lang='ur'],
+.dial-below-ring-ayah__text[lang='ar'],
+.dial-below-ring-ayah__text[lang='fa'],
+.dial-below-ring-ayah__text[lang='ur'],
+.dial-below-ring-ayah__text[lang='bn'] {
+  letter-spacing: 0;
+}
+
+.dial-below-ring-ayah__text[lang='ar'],
+.dial-below-ring-ayah__text[lang='fa'],
+.dial-below-ring-ayah__text[lang='ur'],
 .desktop-months-translation[lang='ar'],
 .desktop-months-translation[lang='fa'],
 .desktop-months-translation[lang='ur'] {

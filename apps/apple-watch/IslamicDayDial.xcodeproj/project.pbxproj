@@ -9,29 +9,23 @@
 /* Begin PBXBuildFile section */
 		A401AA000000000000000001 /* scripture-ar.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B001AA00000000000001 /* scripture-ar.json */; };
 		A401AA000000000000000002 /* scripture-ar.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B001AA00000000000001 /* scripture-ar.json */; };
-		A401AA000000000000000003 /* scripture-ar.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B001AA00000000000001 /* scripture-ar.json */; };
 		A401AA000000000000000004 /* scripture-ar.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B001AA00000000000001 /* scripture-ar.json */; };
 		A402AA000000000000000001 /* ui-ar.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B002AA00000000000002 /* ui-ar.json */; };
 		A402AA000000000000000002 /* ui-ar.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B002AA00000000000002 /* ui-ar.json */; };
-		A402AA000000000000000003 /* ui-ar.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B002AA00000000000002 /* ui-ar.json */; };
 		A402AA000000000000000004 /* ui-ar.json in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B002AA00000000000002 /* ui-ar.json */; };
 		A403AA000000000000000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = C4A1B003AA00000000000003 /* InfoPlist.strings */; };
 		B4C100000000000000000001 /* scripture-ms.json in Resources */ = {isa = PBXBuildFile; fileRef = D4C100000000000000000001 /* scripture-ms.json */; };
 		B4C100000000000000000002 /* scripture-ms.json in Resources */ = {isa = PBXBuildFile; fileRef = D4C100000000000000000001 /* scripture-ms.json */; };
-		B4C100000000000000000003 /* scripture-ms.json in Resources */ = {isa = PBXBuildFile; fileRef = D4C100000000000000000001 /* scripture-ms.json */; };
 		B4C100000000000000000004 /* scripture-ms.json in Resources */ = {isa = PBXBuildFile; fileRef = D4C100000000000000000001 /* scripture-ms.json */; };
 		B4C200000000000000000001 /* ui-ms.json in Resources */ = {isa = PBXBuildFile; fileRef = D4C200000000000000000002 /* ui-ms.json */; };
 		B4C200000000000000000002 /* ui-ms.json in Resources */ = {isa = PBXBuildFile; fileRef = D4C200000000000000000002 /* ui-ms.json */; };
-		B4C200000000000000000003 /* ui-ms.json in Resources */ = {isa = PBXBuildFile; fileRef = D4C200000000000000000002 /* ui-ms.json */; };
 		B4C200000000000000000004 /* ui-ms.json in Resources */ = {isa = PBXBuildFile; fileRef = D4C200000000000000000002 /* ui-ms.json */; };
 		B4C300000000000000000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = D4C300000000000000000003 /* InfoPlist.strings */; };
 		F5E100000000000000000001 /* scripture-fa.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F100000000000000000001 /* scripture-fa.json */; };
 		F5E100000000000000000002 /* scripture-fa.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F100000000000000000001 /* scripture-fa.json */; };
-		F5E100000000000000000003 /* scripture-fa.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F100000000000000000001 /* scripture-fa.json */; };
 		F5E100000000000000000004 /* scripture-fa.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F100000000000000000001 /* scripture-fa.json */; };
 		F5E200000000000000000001 /* ui-fa.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F200000000000000000002 /* ui-fa.json */; };
 		F5E200000000000000000002 /* ui-fa.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F200000000000000000002 /* ui-fa.json */; };
-		F5E200000000000000000003 /* ui-fa.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F200000000000000000002 /* ui-fa.json */; };
 		F5E200000000000000000004 /* ui-fa.json in Resources */ = {isa = PBXBuildFile; fileRef = E5F200000000000000000002 /* ui-fa.json */; };
 		F5E300000000000000000001 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = E5F300000000000000000003 /* InfoPlist.strings */; };
 		02FB79CBA34CEABF545A2125 /* scripture-id.json in Resources */ = {isa = PBXBuildFile; fileRef = 9C775DEC85AD7546401468DD /* scripture-id.json */; };
@@ -51,33 +45,24 @@
 		1F41813431CB7002CE3ED6B0 /* ui-id.json in Resources */ = {isa = PBXBuildFile; fileRef = F5CEAC0788F3ACFF7601E6FF /* ui-id.json */; };
 		21E0888341E128E2630E2DC8 /* scripture-ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 1CC6F515796134B8B2B52317 /* scripture-ru.json */; };
 		226BD32919DCFF48367F3577 /* Types.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A05BB742B7F16B0D76D011D /* Types.swift */; };
-		23E58C3EA4013A2C71AB8A2B /* scripture-ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 1CC6F515796134B8B2B52317 /* scripture-ru.json */; };
-		26205D6F1579B3756668FFBB /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2417ABA45050636237AA85E5 /* Colors.swift */; };
 		267CAAF0C864924071E4CE3C /* Amiri-OFL.txt in Resources */ = {isa = PBXBuildFile; fileRef = 1348CF6DFE70C74AA706B92E /* Amiri-OFL.txt */; };
 		29FE9E3A8301BC9F5DEF6447 /* SegmentGradients.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79AE0006DD081FDDF9E25299 /* SegmentGradients.swift */; };
 		2A278CB3259D8350579FFD4C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DD29CDA7D639629AC0DDFBBD /* Assets.xcassets */; };
 		2B7F50C8A1D94E63B0A75C18 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */; };
-		2BF82D345F5DCD3A8C0B30DB /* WidgetPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104FF42BB05556065331C6FD /* WidgetPresentation.swift */; };
 		2C2023D6DDDF4EE10A7BDA1F /* ui-tr.json in Resources */ = {isa = PBXBuildFile; fileRef = 829D7B5C684A626F77A89477 /* ui-tr.json */; };
 		2C3711A0994237BAA6C29522 /* Adhan in Frameworks */ = {isa = PBXBuildFile; productRef = 97B7F54DCBC457A3C0362B68 /* Adhan */; };
 		2E3B3936683CAE74FC30F699 /* ui-bn.json in Resources */ = {isa = PBXBuildFile; fileRef = 184862CF96B343153975B1E0 /* ui-bn.json */; };
-		2E4530459FEAA621796950FD /* scripture-fr.json in Resources */ = {isa = PBXBuildFile; fileRef = 0460AD070A62A77DE07BE587 /* scripture-fr.json */; };
 		2E7986631C46918535086169 /* PhoneHomePresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 466CE54DF39550277030A5D7 /* PhoneHomePresentation.swift */; };
 		2EC71E7FAAB19DDE42BEE65A /* Snapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 063F224900F9D839207C2427 /* Snapshot.swift */; };
 		2F7FEB67CF4E6CE7E409EC43 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = BE2FF706E3D119D8095C52A0 /* InfoPlist.strings */; };
-		3260EA0E7AE1C166D8BAAE9D /* ui-tr.json in Resources */ = {isa = PBXBuildFile; fileRef = 829D7B5C684A626F77A89477 /* ui-tr.json */; };
 		33525ECF8765958FC68A6129 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 98FEA981AF2696F4620E05E6 /* InfoPlist.strings */; };
 		33E18E8F7774DC57F89B1529 /* PrayerNotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4CB3EBE34CFD5D8C0C10190 /* PrayerNotificationScheduler.swift */; };
 		35B8F5F10D060E6A2770C2AD /* scripture-id.json in Resources */ = {isa = PBXBuildFile; fileRef = 9C775DEC85AD7546401468DD /* scripture-id.json */; };
 		36D771651A0453ABFFCD8A3C /* ui-bn.json in Resources */ = {isa = PBXBuildFile; fileRef = 184862CF96B343153975B1E0 /* ui-bn.json */; };
 		3ADDAC1596B8EC3DA9FCADAE /* Geometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20A616ADCAF43A68D76AB049 /* Geometry.swift */; };
 		3AE17F8B794803535213C8EA /* WatchRenderSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 687447C6CC7C0318D1414504 /* WatchRenderSnapshotTests.swift */; };
-		3B146FB59650F1287FF3EC18 /* scripture-tr.json in Resources */ = {isa = PBXBuildFile; fileRef = 4D5C87E24E3BF7E2271B6C9A /* scripture-tr.json */; };
-		3B4FDE7FEA0DF4C84C0A2E66 /* ui-bn.json in Resources */ = {isa = PBXBuildFile; fileRef = 184862CF96B343153975B1E0 /* ui-bn.json */; };
 		3DD6E2031EC45B46C2A8AF3A /* ui-id.json in Resources */ = {isa = PBXBuildFile; fileRef = F5CEAC0788F3ACFF7601E6FF /* ui-id.json */; };
-		3DEC5D7737D7A351D2E40483 /* ui-ur.json in Resources */ = {isa = PBXBuildFile; fileRef = BDDECF602CA03E1928CB7CCB /* ui-ur.json */; };
 		3EA2E7D0B3FA0B9875BA6A06 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2417ABA45050636237AA85E5 /* Colors.swift */; };
-		3F37EBE63CEC9BEB28C5331A /* scripture-ur.json in Resources */ = {isa = PBXBuildFile; fileRef = 6F9F87D4AAABC1D2E69582B6 /* scripture-ur.json */; };
 		3F7BF04279BD3EEC4184A1E5 /* ui-en.json in Resources */ = {isa = PBXBuildFile; fileRef = 7825BDC1F56A038CD4AC2728 /* ui-en.json */; };
 		40B728E56D28215E3FDAC54B /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = E62613E106128F27FFA2118A /* Formatting.swift */; };
 		41790561337BC4EA9C26CD1C /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = AF1084879D9FBFF551BBC065 /* InfoPlist.strings */; };
@@ -92,52 +77,35 @@
 		4E1BDFAFD38A7D90BC42CD4B /* ui-fr.json in Resources */ = {isa = PBXBuildFile; fileRef = DCCDD9C2D77BF88EAA41EF5F /* ui-fr.json */; };
 		4F6313AB0881CE566C7CFACD /* GlowWindowTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE978CCE5827A9F804A61F80 /* GlowWindowTests.swift */; };
 		4F8D0AF2BB1B7A5E991DFBEB /* ui-ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 653A19E86BBE799721B56AF6 /* ui-ru.json */; };
-		52583055C945D8BCF0954266 /* PrayerTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC72BFCA4E1CCF8FA27ED55 /* PrayerTimes.swift */; };
-		5330C0800B99204A2FC86AAB /* WidgetPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104FF42BB05556065331C6FD /* WidgetPresentation.swift */; };
 		549F9D6E0F606E5931B2295F /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4B820D7DEBA6D3FA28E6B2 /* L10n.swift */; };
 		5516FFD481E29D7933065ECF /* RingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 684C8B93B4B6CAD8AC39EEC1 /* RingView.swift */; };
 		56BC401AF95602F273942399 /* GeoResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2826FD156CB2A8156678049 /* GeoResolver.swift */; };
 		57E6CB85F200E9AD5122F956 /* ui-bn.json in Resources */ = {isa = PBXBuildFile; fileRef = 184862CF96B343153975B1E0 /* ui-bn.json */; };
-		5A0458E6829D744C6D00B5C2 /* GeoResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = B2826FD156CB2A8156678049 /* GeoResolver.swift */; };
 		5A0B0CBD8FD2CC5448C66414 /* scripture-tr.json in Resources */ = {isa = PBXBuildFile; fileRef = 4D5C87E24E3BF7E2271B6C9A /* scripture-tr.json */; };
-		5A598A5DC1A97746F03A1EAF /* WatchRenderSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 683150B920EA725579156BCD /* WatchRenderSnapshot.swift */; };
 		613E4BE24C5CF0D3C9B3EA91 /* PhoneNotificationOverlayStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BA3BD2D8965B9AE4F23EAFC /* PhoneNotificationOverlayStore.swift */; };
 		659980E3F6BA250982325455 /* SegmentGradients.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79AE0006DD081FDDF9E25299 /* SegmentGradients.swift */; };
-		684816BAF9CBAEB825EC45B7 /* Snapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 063F224900F9D839207C2427 /* Snapshot.swift */; };
 		690503D63E3FC627743A926A /* IslamicDayDialWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 06322A748CFC2A9CF44046DB /* IslamicDayDialWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		6B536F5E933443701D295F81 /* Phases.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F2AE2F12AA9DD0FA1E0DB7 /* Phases.swift */; };
 		6B9B243BBD440837A57551F4 /* ui-tr.json in Resources */ = {isa = PBXBuildFile; fileRef = 829D7B5C684A626F77A89477 /* ui-tr.json */; };
-		6BB14E128BC16999D9075506 /* IslamicDayDialWidget.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 198C5249B9FCCCFE7493AC60 /* IslamicDayDialWidget.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		700FC6D91C1ED62BC90FAC3D /* ui-id.json in Resources */ = {isa = PBXBuildFile; fileRef = F5CEAC0788F3ACFF7601E6FF /* ui-id.json */; };
 		72786D4567FCC3EA6EABD2D4 /* ui-ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 653A19E86BBE799721B56AF6 /* ui-ru.json */; };
 		73280AD028CD2729217828F8 /* GeometryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6AFD71C2DB37C124D06B287 /* GeometryTests.swift */; };
-		73D98D070FDC710E6B033CC4 /* Phases.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F2AE2F12AA9DD0FA1E0DB7 /* Phases.swift */; };
 		75102E77B5A961B875975197 /* Phases.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F2AE2F12AA9DD0FA1E0DB7 /* Phases.swift */; };
 		7538C34D1FF5D36335E695E7 /* DayBounds.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5E0B39151593CFF06BB2B90 /* DayBounds.swift */; };
 		75AE222AD747118DF48DB6B6 /* Config.xcconfig.example in Resources */ = {isa = PBXBuildFile; fileRef = 6BADD107DFD9B46327A36775 /* Config.xcconfig.example */; };
-		7CD3BBB28F1686A4AF3EA2F0 /* NightMarkers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2291BF8B68D8440214262E1A /* NightMarkers.swift */; };
-		8135666B52D87D1484B90EF6 /* SegmentGradients.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79AE0006DD081FDDF9E25299 /* SegmentGradients.swift */; };
 		820E3AD4EB5B8C41BDE59FE3 /* ui-ur.json in Resources */ = {isa = PBXBuildFile; fileRef = BDDECF602CA03E1928CB7CCB /* ui-ur.json */; };
 		8281EC6BF77CFE4022FAA491 /* Types.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A05BB742B7F16B0D76D011D /* Types.swift */; };
 		86187DCEDCE9534CF4F4138B /* GlowWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33EA8F92F7D8C05232ABA035 /* GlowWindow.swift */; };
 		86DD842CF413F495F506B2DE /* HijriCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51C6817D41E8725809AC8530 /* HijriCalendar.swift */; };
 		893481D16AB992F311B61905 /* scripture-bn.json in Resources */ = {isa = PBXBuildFile; fileRef = CDD771F88F4D4E57D20E704D /* scripture-bn.json */; };
-		8B04AA883A15EFDEDA87DDA8 /* GlowWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33EA8F92F7D8C05232ABA035 /* GlowWindow.swift */; };
-		8C18B00F1E1F4E7AC4B1EA39 /* Geometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20A616ADCAF43A68D76AB049 /* Geometry.swift */; };
-		8D276F8E3D9E528A6F304EB9 /* scripture-bn.json in Resources */ = {isa = PBXBuildFile; fileRef = CDD771F88F4D4E57D20E704D /* scripture-bn.json */; };
 		8F2C41B0A6E95D37C1B84A02 /* MoonTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E1A0C93D4B75F28A9C30E41 /* MoonTests.swift */; };
 		914D6BDE5E5473FCDF25A408 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 0004DD5BF9C829870656C4B7 /* PrivacyInfo.xcprivacy */; };
 		91D4A7E0C5B38F12A6E49C03 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */; };
 		93A994E39818F4BC737855CD /* PrayerTimes.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCC72BFCA4E1CCF8FA27ED55 /* PrayerTimes.swift */; };
-		9E655BD1E73E685E1BBA27F4 /* IslamicDayDialWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EEC3B1FDAE79A2CA8FD05F4 /* IslamicDayDialWidget.swift */; };
 		9ECE1DB1B53DDBFC55C2BFE3 /* Geometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20A616ADCAF43A68D76AB049 /* Geometry.swift */; };
-		9F6CD7B9F1158E06ACC28681 /* HijriCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51C6817D41E8725809AC8530 /* HijriCalendar.swift */; };
 		9FDBBC2D3E037447D9C45FF9 /* scripture-tr.json in Resources */ = {isa = PBXBuildFile; fileRef = 4D5C87E24E3BF7E2271B6C9A /* scripture-tr.json */; };
 		A1032BBF36E430E8C22E2387 /* CountdownTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 338B2525DABD91818C833DF3 /* CountdownTests.swift */; };
 		A233AEC4474E5CD9CA642AEF /* scripture-ur.json in Resources */ = {isa = PBXBuildFile; fileRef = 6F9F87D4AAABC1D2E69582B6 /* scripture-ur.json */; };
-		A37A0F2DC3A393428A86D9A3 /* Types.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A05BB742B7F16B0D76D011D /* Types.swift */; };
-		A805CECBE45AE626229FEB0A /* DayBounds.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5E0B39151593CFF06BB2B90 /* DayBounds.swift */; };
-		AB078424346E9E6115E31A10 /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = E62613E106128F27FFA2118A /* Formatting.swift */; };
 		AE0A7DC2EFC6AC8DCECA3782 /* ui-en.json in Resources */ = {isa = PBXBuildFile; fileRef = 7825BDC1F56A038CD4AC2728 /* ui-en.json */; };
 		AE377C0EB35AD30DF2AE5134 /* WatchMirrorSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4067560A35492BC7F967A38F /* WatchMirrorSyncService.swift */; };
 		AF86694544B270210598ABB5 /* scripture-fr.json in Resources */ = {isa = PBXBuildFile; fileRef = 0460AD070A62A77DE07BE587 /* scripture-fr.json */; };
@@ -145,7 +113,6 @@
 		B105FE38E17233E59795D27C /* Ring.swift in Sources */ = {isa = PBXBuildFile; fileRef = B760D9D0257F4809C03962AA /* Ring.swift */; };
 		B24D58C27A11DF086C6BF912 /* GeoResolverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31CDE66D7D65BB546EBCE261 /* GeoResolverTests.swift */; };
 		B2E1B6A27308E1B7BA764913 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 1DFA2CFBE90EE8A137EEC6E9 /* PrivacyInfo.xcprivacy */; };
-		B39AE1D4A91642D227A99269 /* RingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 684C8B93B4B6CAD8AC39EEC1 /* RingView.swift */; };
 		B3FAB805CBF0AD96BE7909A7 /* WatchRenderSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 683150B920EA725579156BCD /* WatchRenderSnapshot.swift */; };
 		B6516CDB0CF56AEA368BC325 /* scripture-bn.json in Resources */ = {isa = PBXBuildFile; fileRef = CDD771F88F4D4E57D20E704D /* scripture-bn.json */; };
 		B798DD353B31493CD7828CDB /* Ring.swift in Sources */ = {isa = PBXBuildFile; fileRef = B760D9D0257F4809C03962AA /* Ring.swift */; };
@@ -156,12 +123,9 @@
 		C200E4DB81430AAF8BD02F73 /* scripture-bn.json in Resources */ = {isa = PBXBuildFile; fileRef = CDD771F88F4D4E57D20E704D /* scripture-bn.json */; };
 		C315A4E7AE17923747BC998B /* Phases.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2F2AE2F12AA9DD0FA1E0DB7 /* Phases.swift */; };
 		C36D381D94646D7268D94CBF /* scripture-tr.json in Resources */ = {isa = PBXBuildFile; fileRef = 4D5C87E24E3BF7E2271B6C9A /* scripture-tr.json */; };
-		C7B0391577F7F0E3F599D66C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = E5E1358BCAB9F46EF20E0204 /* Assets.xcassets */; };
 		CA2085564F48BB22A0C4D729 /* Colors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2417ABA45050636237AA85E5 /* Colors.swift */; };
 		CA52B2D8A6A6466EB474583A /* DayBounds.swift in Sources */ = {isa = PBXBuildFile; fileRef = C5E0B39151593CFF06BB2B90 /* DayBounds.swift */; };
-		CA7ADD5D33DB0F6E646CF5E0 /* WidgetPresentation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 104FF42BB05556065331C6FD /* WidgetPresentation.swift */; };
 		CB154BF8A719F036DC23C433 /* WatchSnapshotStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6265B87416DB5F19AB9081CA /* WatchSnapshotStore.swift */; };
-		CC25B8ECF2FD70443B02EFD1 /* ui-en.json in Resources */ = {isa = PBXBuildFile; fileRef = 7825BDC1F56A038CD4AC2728 /* ui-en.json */; };
 		D03DE7B5F34ADD52ED6814B7 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3715B31AE84BE3336BA0F3D /* ContentView.swift */; };
 		D0B3FB95DC6092536981C87D /* Formatting.swift in Sources */ = {isa = PBXBuildFile; fileRef = E62613E106128F27FFA2118A /* Formatting.swift */; };
 		D19DBFC0411DB9D30FCF2463 /* ui-ur.json in Resources */ = {isa = PBXBuildFile; fileRef = BDDECF602CA03E1928CB7CCB /* ui-ur.json */; };
@@ -169,30 +133,21 @@
 		D70EDAC9BD6C4F9233D0C83E /* HijriCalendar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51C6817D41E8725809AC8530 /* HijriCalendar.swift */; };
 		D85601DF6E22B3E742AF32A0 /* NightMarkers.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2291BF8B68D8440214262E1A /* NightMarkers.swift */; };
 		DA6FE64C68BA52EE49966302 /* RingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 684C8B93B4B6CAD8AC39EEC1 /* RingView.swift */; };
-		DAC8A082141B24D06AFCDF3E /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4B820D7DEBA6D3FA28E6B2 /* L10n.swift */; };
 		DBD43CBF7F5AEAE671F74DFE /* Snapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 063F224900F9D839207C2427 /* Snapshot.swift */; };
 		DE31D6BD59102804EA4857B4 /* scripture-fr.json in Resources */ = {isa = PBXBuildFile; fileRef = 0460AD070A62A77DE07BE587 /* scripture-fr.json */; };
-		DF31FC1736DDC392551E2318 /* ui-id.json in Resources */ = {isa = PBXBuildFile; fileRef = F5CEAC0788F3ACFF7601E6FF /* ui-id.json */; };
 		E2210734540F9D95197BC6BE /* scripture-ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 1CC6F515796134B8B2B52317 /* scripture-ru.json */; };
-		E3A91C04B7D25F68A0C14E77 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */; };
-		E504CF296FC317F8572EE640 /* scripture-id.json in Resources */ = {isa = PBXBuildFile; fileRef = 9C775DEC85AD7546401468DD /* scripture-id.json */; };
 		E5ADE40412470A33665E675C /* PrayerNotificationScheduler.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4CB3EBE34CFD5D8C0C10190 /* PrayerNotificationScheduler.swift */; };
-		E7BD1B3D2E3EAEC04E66A7D7 /* ui-ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 653A19E86BBE799721B56AF6 /* ui-ru.json */; };
 		E9CB8398821E7DB7C1403BAC /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4F87FA27B91FD24BFD5E996 /* ContentView.swift */; };
 		EBB9CD76870F10A858278604 /* scripture-ru.json in Resources */ = {isa = PBXBuildFile; fileRef = 1CC6F515796134B8B2B52317 /* scripture-ru.json */; };
-		EF5BE1265CBBFFD0BC1D4C4D /* Adhan in Frameworks */ = {isa = PBXBuildFile; productRef = 6CB10D9B7CE35A7489E830C8 /* Adhan */; };
 		EFC33EE2561C028235AE289D /* GlowWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33EA8F92F7D8C05232ABA035 /* GlowWindow.swift */; };
 		F00C10D6FEBE5E5875265BBF /* ui-fr.json in Resources */ = {isa = PBXBuildFile; fileRef = DCCDD9C2D77BF88EAA41EF5F /* ui-fr.json */; };
-		F02BFDB87A3392322D6DA21C /* ui-fr.json in Resources */ = {isa = PBXBuildFile; fileRef = DCCDD9C2D77BF88EAA41EF5F /* ui-fr.json */; };
 		F08B62D19C4A73E5B2D80F16 /* Moon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */; };
 		F13ECF9E6A4B0019439A9EB9 /* L10n.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A4B820D7DEBA6D3FA28E6B2 /* L10n.swift */; };
 		F1D1AF9BBAE0DDD5503299CD /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = AC4615F7AF4806DE0A77CEFF /* InfoPlist.strings */; };
 		F4427C5FB5540157C5F7B224 /* WatchRenderSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 683150B920EA725579156BCD /* WatchRenderSnapshot.swift */; };
 		F62AA3D50BAF56B8E955F143 /* DuhaStartTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F618B8CDAF9F87887992E08F /* DuhaStartTests.swift */; };
 		F7F41B5F85DEA02520BFC170 /* InfoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 3867C357994E0F00765E2F95 /* InfoPlist.strings */; };
-		F919E5DAC09726EA9CBF0E71 /* Ring.swift in Sources */ = {isa = PBXBuildFile; fileRef = B760D9D0257F4809C03962AA /* Ring.swift */; };
 		FA04AC72D6C80EFC1AD01B8E /* ui-fr.json in Resources */ = {isa = PBXBuildFile; fileRef = DCCDD9C2D77BF88EAA41EF5F /* ui-fr.json */; };
-		FB4DFC3D3D1678097274C703 /* WidgetPresentationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AE8FFC8BD4ED0CB041267D3 /* WidgetPresentationTests.swift */; };
 		FCF1651DCC07EE4821CF4145 /* Geometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20A616ADCAF43A68D76AB049 /* Geometry.swift */; };
 		FD09CA4039015028ACFB7AA8 /* scripture-fr.json in Resources */ = {isa = PBXBuildFile; fileRef = 0460AD070A62A77DE07BE587 /* scripture-fr.json */; };
 		FE283B752870A1BF1542DB7E /* scripture-ur.json in Resources */ = {isa = PBXBuildFile; fileRef = 6F9F87D4AAABC1D2E69582B6 /* scripture-ur.json */; };
@@ -208,13 +163,6 @@
 			remoteGlobalIDString = 41A754A24988CF1466BAD77D;
 			remoteInfo = IslamicDayDial;
 		};
-		72A0244AD9B13357AF67D595 /* PBXContainerItemProxy */ = {
-			isa = PBXContainerItemProxy;
-			containerPortal = 285930909565B75856EF09F6 /* Project object */;
-			proxyType = 1;
-			remoteGlobalIDString = 7C9B98C9CD992966F3C237BC;
-			remoteInfo = IslamicDayDialWidget;
-		};
 		F6658BBDCE20607227315717 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
 			containerPortal = 285930909565B75856EF09F6 /* Project object */;
@@ -225,17 +173,6 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXCopyFilesBuildPhase section */
-		E8E567B4692C691705F37E7B /* Embed Foundation Extensions */ = {
-			isa = PBXCopyFilesBuildPhase;
-			buildActionMask = 2147483647;
-			dstPath = "";
-			dstSubfolderSpec = 13;
-			files = (
-				6BB14E128BC16999D9075506 /* IslamicDayDialWidget.appex in Embed Foundation Extensions */,
-			);
-			name = "Embed Foundation Extensions";
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		EDE677CFBCD2ADE53301E29D /* Embed Watch Content */ = {
 			isa = PBXCopyFilesBuildPhase;
 			buildActionMask = 2147483647;
@@ -254,10 +191,8 @@
 		0460AD070A62A77DE07BE587 /* scripture-fr.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "scripture-fr.json"; sourceTree = "<group>"; };
 		06322A748CFC2A9CF44046DB /* IslamicDayDialWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IslamicDayDialWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		063F224900F9D839207C2427 /* Snapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Snapshot.swift; sourceTree = "<group>"; };
-		104FF42BB05556065331C6FD /* WidgetPresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetPresentation.swift; sourceTree = "<group>"; };
 		1348CF6DFE70C74AA706B92E /* Amiri-OFL.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Amiri-OFL.txt"; sourceTree = "<group>"; };
 		184862CF96B343153975B1E0 /* ui-bn.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "ui-bn.json"; sourceTree = "<group>"; };
-		198C5249B9FCCCFE7493AC60 /* IslamicDayDialWidget.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = IslamicDayDialWidget.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		1CC6F515796134B8B2B52317 /* scripture-ru.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "scripture-ru.json"; sourceTree = "<group>"; };
 		1DFA2CFBE90EE8A137EEC6E9 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		20A616ADCAF43A68D76AB049 /* Geometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Geometry.swift; sourceTree = "<group>"; };
@@ -279,7 +214,6 @@
 		E5F200000000000000000002 /* ui-fa.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "ui-fa.json"; sourceTree = "<group>"; };
 		E5F300000000000000000003 /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = InfoPlist.strings; path = fa.lproj/InfoPlist.strings; sourceTree = "<group>"; };
 		388E2C9F52BF2B1B0CF87B22 /* IslamicDayDialTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = IslamicDayDialTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		3AE8FFC8BD4ED0CB041267D3 /* WidgetPresentationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetPresentationTests.swift; sourceTree = "<group>"; };
 		4067560A35492BC7F967A38F /* WatchMirrorSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchMirrorSyncService.swift; sourceTree = "<group>"; };
 		466CE54DF39550277030A5D7 /* PhoneHomePresentation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneHomePresentation.swift; sourceTree = "<group>"; };
 		4A8018C60A3A0DB2374EE7E2 /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = InfoPlist.strings; path = ur.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -298,11 +232,9 @@
 		6BADD107DFD9B46327A36775 /* Config.xcconfig.example */ = {isa = PBXFileReference; lastKnownFileType = text; path = Config.xcconfig.example; sourceTree = "<group>"; };
 		6E1A0C93D4B75F28A9C30E41 /* MoonTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MoonTests.swift; sourceTree = "<group>"; };
 		6F9F87D4AAABC1D2E69582B6 /* scripture-ur.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "scripture-ur.json"; sourceTree = "<group>"; };
-		71F2B1CD213BCAEFC16835A5 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		7825BDC1F56A038CD4AC2728 /* ui-en.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "ui-en.json"; sourceTree = "<group>"; };
 		79AE0006DD081FDDF9E25299 /* SegmentGradients.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentGradients.swift; sourceTree = "<group>"; };
 		7C4E91A2B8D64F05A1E3C9D2 /* Moon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Moon.swift; sourceTree = "<group>"; };
-		7EEC3B1FDAE79A2CA8FD05F4 /* IslamicDayDialWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IslamicDayDialWidget.swift; sourceTree = "<group>"; };
 		829D7B5C684A626F77A89477 /* ui-tr.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "ui-tr.json"; sourceTree = "<group>"; };
 		980A19E58FF771E3ADFC7D4D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		98FEA981AF2696F4620E05E6 /* InfoPlist.strings */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = InfoPlist.strings; path = bn.lproj/InfoPlist.strings; sourceTree = "<group>"; };
@@ -326,7 +258,6 @@
 		DCCDD9C2D77BF88EAA41EF5F /* ui-fr.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "ui-fr.json"; sourceTree = "<group>"; };
 		DD29CDA7D639629AC0DDFBBD /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E227165691AC83CDEE71442D /* IslamicDayDial.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = IslamicDayDial.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		E5E1358BCAB9F46EF20E0204 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E62613E106128F27FFA2118A /* Formatting.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Formatting.swift; sourceTree = "<group>"; };
 		E6F56BD35CE45B29FB51C84C /* Amiri-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Amiri-Regular.ttf"; sourceTree = "<group>"; };
 		F4998D773B3109B764D09E62 /* ScheherazadeNew-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "ScheherazadeNew-Regular.ttf"; sourceTree = "<group>"; };
@@ -352,14 +283,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		D046BC1A74EBD331A89773CD /* Frameworks */ = {
-			isa = PBXFrameworksBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				EF5BE1265CBBFFD0BC1D4C4D /* Adhan in Frameworks */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -370,7 +293,6 @@
 				D3F7A7FEBDDB39980DFF0083 /* IslamicDayDialTests */,
 				488BA7746BDC874901ABC964 /* IslamicDayDialWatch */,
 				F95DA3AF9B1C09650C2C85BA /* IslamicDayDialWatchAssets */,
-				4B492DED048AD20FEBA1D6A1 /* IslamicDayDialWidget */,
 				7459FC7A5B4CB9312AD1D1A7 /* IslamicDayShared */,
 				70B74856AC3F58C0BC34D51C /* resources */,
 				ABC8255F13EA673563001A54 /* Products */,
@@ -394,7 +316,6 @@
 				063F224900F9D839207C2427 /* Snapshot.swift */,
 				5A05BB742B7F16B0D76D011D /* Types.swift */,
 				683150B920EA725579156BCD /* WatchRenderSnapshot.swift */,
-				104FF42BB05556065331C6FD /* WidgetPresentation.swift */,
 			);
 			path = IslamicDayCore;
 			sourceTree = "<group>";
@@ -408,16 +329,6 @@
 				6265B87416DB5F19AB9081CA /* WatchSnapshotStore.swift */,
 			);
 			path = IslamicDayDialWatch;
-			sourceTree = "<group>";
-		};
-		4B492DED048AD20FEBA1D6A1 /* IslamicDayDialWidget */ = {
-			isa = PBXGroup;
-			children = (
-				E5E1358BCAB9F46EF20E0204 /* Assets.xcassets */,
-				71F2B1CD213BCAEFC16835A5 /* Info.plist */,
-				7EEC3B1FDAE79A2CA8FD05F4 /* IslamicDayDialWidget.swift */,
-			);
-			path = IslamicDayDialWidget;
 			sourceTree = "<group>";
 		};
 		4DE4231E3D3034B3E1A6F47A /* IslamicDayDial */ = {
@@ -495,7 +406,6 @@
 				E227165691AC83CDEE71442D /* IslamicDayDial.app */,
 				388E2C9F52BF2B1B0CF87B22 /* IslamicDayDialTests.xctest */,
 				06322A748CFC2A9CF44046DB /* IslamicDayDialWatch.app */,
-				198C5249B9FCCCFE7493AC60 /* IslamicDayDialWidget.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -512,7 +422,6 @@
 				20E5CDD64C5094219F566110 /* PhoneHomePresentationTests.swift */,
 				6B8ED73ED962032E2BDD3BEA /* PrayerNotificationTests.swift */,
 				687447C6CC7C0318D1414504 /* WatchRenderSnapshotTests.swift */,
-				3AE8FFC8BD4ED0CB041267D3 /* WidgetPresentationTests.swift */,
 			);
 			path = IslamicDayDialTests;
 			sourceTree = "<group>";
@@ -535,14 +444,12 @@
 				E7550804F5B29A43991F1DC4 /* Sources */,
 				1B7C3F7104D6A3664BAA3179 /* Resources */,
 				369BD1EF17C91B16A7282C9D /* Frameworks */,
-				E8E567B4692C691705F37E7B /* Embed Foundation Extensions */,
 				EDE677CFBCD2ADE53301E29D /* Embed Watch Content */,
 			);
 			buildRules = (
 			);
 			dependencies = (
 				846FEDF2B816BEFD4DB20225 /* PBXTargetDependency */,
-				DC7BCEB1EEEB5F9951CD40CA /* PBXTargetDependency */,
 			);
 			name = IslamicDayDial;
 			packageProductDependencies = (
@@ -551,26 +458,6 @@
 			productName = IslamicDayDial;
 			productReference = E227165691AC83CDEE71442D /* IslamicDayDial.app */;
 			productType = "com.apple.product-type.application";
-		};
-		7C9B98C9CD992966F3C237BC /* IslamicDayDialWidget */ = {
-			isa = PBXNativeTarget;
-			buildConfigurationList = B2553A8E93BC1A0C9F25A8E0 /* Build configuration list for PBXNativeTarget "IslamicDayDialWidget" */;
-			buildPhases = (
-				5CDBC38EB1CE343F4E7B0CD0 /* Sources */,
-				92E580CE6F34FAF24517A026 /* Resources */,
-				D046BC1A74EBD331A89773CD /* Frameworks */,
-			);
-			buildRules = (
-			);
-			dependencies = (
-			);
-			name = IslamicDayDialWidget;
-			packageProductDependencies = (
-				6CB10D9B7CE35A7489E830C8 /* Adhan */,
-			);
-			productName = IslamicDayDialWidget;
-			productReference = 198C5249B9FCCCFE7493AC60 /* IslamicDayDialWidget.appex */;
-			productType = "com.apple.product-type.app-extension";
 		};
 		7E88FAF3E6FF7619F73AD82F /* IslamicDayDialWatch */ = {
 			isa = PBXNativeTarget;
@@ -624,10 +511,6 @@
 						DevelopmentTeam = WAP4UB72P8;
 						ProvisioningStyle = Automatic;
 					};
-					7C9B98C9CD992966F3C237BC = {
-						DevelopmentTeam = WAP4UB72P8;
-						ProvisioningStyle = Automatic;
-					};
 					7E88FAF3E6FF7619F73AD82F = {
 						DevelopmentTeam = WAP4UB72P8;
 						ProvisioningStyle = Automatic;
@@ -667,7 +550,6 @@
 				41A754A24988CF1466BAD77D /* IslamicDayDial */,
 				A5AD7DBE20441AE9D098AE3D /* IslamicDayDialTests */,
 				7E88FAF3E6FF7619F73AD82F /* IslamicDayDialWatch */,
-				7C9B98C9CD992966F3C237BC /* IslamicDayDialWidget */,
 			);
 		};
 /* End PBXProject section */
@@ -742,33 +624,6 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
-		92E580CE6F34FAF24517A026 /* Resources */ = {
-			isa = PBXResourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				C7B0391577F7F0E3F599D66C /* Assets.xcassets in Resources */,
-				F5E100000000000000000003 /* scripture-fa.json in Resources */,
-				B4C100000000000000000003 /* scripture-ms.json in Resources */,
-				A401AA000000000000000003 /* scripture-ar.json in Resources */,
-				8D276F8E3D9E528A6F304EB9 /* scripture-bn.json in Resources */,
-				2E4530459FEAA621796950FD /* scripture-fr.json in Resources */,
-				E504CF296FC317F8572EE640 /* scripture-id.json in Resources */,
-				23E58C3EA4013A2C71AB8A2B /* scripture-ru.json in Resources */,
-				3B146FB59650F1287FF3EC18 /* scripture-tr.json in Resources */,
-				3F37EBE63CEC9BEB28C5331A /* scripture-ur.json in Resources */,
-				F5E200000000000000000003 /* ui-fa.json in Resources */,
-				B4C200000000000000000003 /* ui-ms.json in Resources */,
-				A402AA000000000000000003 /* ui-ar.json in Resources */,
-				3B4FDE7FEA0DF4C84C0A2E66 /* ui-bn.json in Resources */,
-				CC25B8ECF2FD70443B02EFD1 /* ui-en.json in Resources */,
-				F02BFDB87A3392322D6DA21C /* ui-fr.json in Resources */,
-				DF31FC1736DDC392551E2318 /* ui-id.json in Resources */,
-				E7BD1B3D2E3EAEC04E66A7D7 /* ui-ru.json in Resources */,
-				3260EA0E7AE1C166D8BAAE9D /* ui-tr.json in Resources */,
-				3DEC5D7737D7A351D2E40483 /* ui-ur.json in Resources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		95C96534FB6663CE3D0B1EDE /* Resources */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -798,33 +653,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
-		5CDBC38EB1CE343F4E7B0CD0 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				26205D6F1579B3756668FFBB /* Colors.swift in Sources */,
-				A805CECBE45AE626229FEB0A /* DayBounds.swift in Sources */,
-				AB078424346E9E6115E31A10 /* Formatting.swift in Sources */,
-				5A0458E6829D744C6D00B5C2 /* GeoResolver.swift in Sources */,
-				8C18B00F1E1F4E7AC4B1EA39 /* Geometry.swift in Sources */,
-				8B04AA883A15EFDEDA87DDA8 /* GlowWindow.swift in Sources */,
-				9F6CD7B9F1158E06ACC28681 /* HijriCalendar.swift in Sources */,
-				9E655BD1E73E685E1BBA27F4 /* IslamicDayDialWidget.swift in Sources */,
-				DAC8A082141B24D06AFCDF3E /* L10n.swift in Sources */,
-				7CD3BBB28F1686A4AF3EA2F0 /* NightMarkers.swift in Sources */,
-				73D98D070FDC710E6B033CC4 /* Phases.swift in Sources */,
-				52583055C945D8BCF0954266 /* PrayerTimes.swift in Sources */,
-				F919E5DAC09726EA9CBF0E71 /* Ring.swift in Sources */,
-				E3A91C04B7D25F68A0C14E77 /* Moon.swift in Sources */,
-				B39AE1D4A91642D227A99269 /* RingView.swift in Sources */,
-				8135666B52D87D1484B90EF6 /* SegmentGradients.swift in Sources */,
-				684816BAF9CBAEB825EC45B7 /* Snapshot.swift in Sources */,
-				A37A0F2DC3A393428A86D9A3 /* Types.swift in Sources */,
-				5A598A5DC1A97746F03A1EAF /* WatchRenderSnapshot.swift in Sources */,
-				CA7ADD5D33DB0F6E646CF5E0 /* WidgetPresentation.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
 		709CF398A4AABC00D43351B3 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -876,7 +704,6 @@
 				B0893462365C411CB1B5CCF7 /* Types.swift in Sources */,
 				AE377C0EB35AD30DF2AE5134 /* WatchMirrorSyncService.swift in Sources */,
 				B3FAB805CBF0AD96BE7909A7 /* WatchRenderSnapshot.swift in Sources */,
-				2BF82D345F5DCD3A8C0B30DB /* WidgetPresentation.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -913,8 +740,6 @@
 				8281EC6BF77CFE4022FAA491 /* Types.swift in Sources */,
 				F4427C5FB5540157C5F7B224 /* WatchRenderSnapshot.swift in Sources */,
 				3AE17F8B794803535213C8EA /* WatchRenderSnapshotTests.swift in Sources */,
-				5330C0800B99204A2FC86AAB /* WidgetPresentation.swift in Sources */,
-				FB4DFC3D3D1678097274C703 /* WidgetPresentationTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -931,11 +756,6 @@
 			target = 41A754A24988CF1466BAD77D /* IslamicDayDial */;
 			targetProxy = 6E65F884E193CA54410488EB /* PBXContainerItemProxy */;
 		};
-		DC7BCEB1EEEB5F9951CD40CA /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = 7C9B98C9CD992966F3C237BC /* IslamicDayDialWidget */;
-			targetProxy = 72A0244AD9B13357AF67D595 /* PBXContainerItemProxy */;
-		};
 /* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
@@ -945,7 +765,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = WAP4UB72P8;
 				EMBEDDED_CONTENT_CONTAINS_SWIFT = YES;
 				ENABLE_DEBUG_DYLIB = NO;
@@ -961,7 +781,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.7;
 				PRODUCT_BUNDLE_IDENTIFIER = com.islamicdaydial.ios;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -1134,38 +954,17 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = WAP4UB72P8;
 				ENABLE_DEBUG_DYLIB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Islamic Day Dial";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.islamicdaydial.ios;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.7;
 				PRODUCT_BUNDLE_IDENTIFIER = com.islamicdaydial.ios.watch;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
-			};
-			name = Debug;
-		};
-		99C395A29262360A46E1664B /* Debug */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
-				DEVELOPMENT_TEAM = WAP4UB72P8;
-				INFOPLIST_FILE = IslamicDayDialWidget/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.islamicdaydial.ios.widget;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
@@ -1174,38 +973,17 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = WAP4UB72P8;
 				ENABLE_DEBUG_DYLIB = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_KEY_CFBundleDisplayName = "Islamic Day Dial";
 				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = com.islamicdaydial.ios;
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.7;
 				PRODUCT_BUNDLE_IDENTIFIER = com.islamicdaydial.ios.watch;
 				SDKROOT = watchos;
 				SKIP_INSTALL = YES;
 				TARGETED_DEVICE_FAMILY = 4;
-			};
-			name = Release;
-		};
-		B38F8B9899AF7909F185B9E7 /* Release */ = {
-			isa = XCBuildConfiguration;
-			buildSettings = {
-				APPLICATION_EXTENSION_API_ONLY = YES;
-				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
-				DEVELOPMENT_TEAM = WAP4UB72P8;
-				INFOPLIST_FILE = IslamicDayDialWidget/Info.plist;
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-					"@executable_path/../../Frameworks",
-				);
-				MARKETING_VERSION = 1.0;
-				PRODUCT_BUNDLE_IDENTIFIER = com.islamicdaydial.ios.widget;
-				SDKROOT = iphoneos;
-				SKIP_INSTALL = YES;
-				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
@@ -1215,7 +993,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 11;
 				DEVELOPMENT_TEAM = WAP4UB72P8;
 				EMBEDDED_CONTENT_CONTAINS_SWIFT = YES;
 				ENABLE_DEBUG_DYLIB = NO;
@@ -1231,7 +1009,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.0.7;
 				PRODUCT_BUNDLE_IDENTIFIER = com.islamicdaydial.ios;
 				SDKROOT = iphoneos;
 				TARGETED_DEVICE_FAMILY = 1;
@@ -1255,15 +1033,6 @@
 			buildConfigurations = (
 				705AAEE500DBD3B0E698DA29 /* Debug */,
 				29AE36DFA69EE63A361FD640 /* Release */,
-			);
-			defaultConfigurationIsVisible = 0;
-			defaultConfigurationName = Debug;
-		};
-		B2553A8E93BC1A0C9F25A8E0 /* Build configuration list for PBXNativeTarget "IslamicDayDialWidget" */ = {
-			isa = XCConfigurationList;
-			buildConfigurations = (
-				99C395A29262360A46E1664B /* Debug */,
-				B38F8B9899AF7909F185B9E7 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;
@@ -1300,11 +1069,6 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
-		6CB10D9B7CE35A7489E830C8 /* Adhan */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 294742C9CA7BA74EEDEDC36D /* XCRemoteSwiftPackageReference "Adhan-Swift" */;
-			productName = Adhan;
-		};
 		97B7F54DCBC457A3C0362B68 /* Adhan */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 294742C9CA7BA74EEDEDC36D /* XCRemoteSwiftPackageReference "Adhan-Swift" */;

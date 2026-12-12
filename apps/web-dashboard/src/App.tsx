@@ -1,4 +1,4 @@
-import { formatHijriDateParts, getSectorDisplayName, isFridayInTimeZone } from '@islamic-day-dial/core';
+import { getSectorDisplayName } from '@islamic-day-dial/core';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useIslamicDay } from './hooks/useIslamicDay';
 import { IslamicRing } from './components/IslamicRing';
@@ -139,8 +139,6 @@ export default function App() {
       ? webPhaseGuidanceJumuahOverline()
       : t('observe');
 
-  const showObserveNote = !formatHijriDateParts(snapshot.hijriDate).isEid && !isFridayInTimeZone(effectiveNow, timezone);
-
   const openCurrentReading = () => {
     if (!currentReadableKey) return;
     setMonthsOpen(false);
@@ -243,7 +241,6 @@ export default function App() {
                 modeLabel={phaseGuidanceOverline}
                 guidanceText={observationalCue}
                 variant="desktop"
-                showObserveNote={showObserveNote}
               />
             </section>
 
@@ -276,7 +273,6 @@ export default function App() {
                   modeLabel={phaseGuidanceOverline}
                   guidanceText={observationalCue}
                   variant="mobile"
-                  showObserveNote={showObserveNote}
                 />
                 {monthsOpen ? (
                   <div className="mobile-months-sheet panel-animate-in" role="dialog" aria-modal="true" aria-label={t('hijriMonths')}>

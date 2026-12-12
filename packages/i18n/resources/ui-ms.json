@@ -1,6 +1,6 @@
 {
   "observe": "Perhati",
-  "observeNote": "Beginilah Jibril alaihis salam mengajar Rasulullah sallallahu ‘alaihi wasallam.",
+  "observeNote": "Beginilah Jibril alaihis salam mengajar Rasulullah sallallahu ‘alaihi wasallam waktu solat.",
   "prepareJumuah": "Bersedia untuk Jumaat",
   "hijriMonths": "Bulan Hijrah",
   "dalil": "Dalil",
@@ -21,8 +21,8 @@
   "support": "Sokongan",
   "privacy": "Privasi",
   "download": "Muat turun di App Store",
-  "appBody": "Islamic Day Dial ada di App Store untuk iPhone, dengan teman Apple Watch dan widget skrin Utama. Dail mengikuti hari Islam dari Maghrib ke Maghrib dan menunjukkan fasa semasa bersama tanda yang perlu diperhatikan.",
-  "supportBeforeEmail": "Islamic Day Dial dibuat untuk iPhone, teman Apple Watch dan widget iPhone. Jika perlukan bantuan, hubungi ",
+  "appBody": "Islamic Day Dial ada di App Store untuk iPhone, dengan teman Apple Watch. Dail mengikuti hari Islam dari Maghrib ke Maghrib dan menunjukkan fasa semasa bersama tanda yang perlu diperhatikan.",
+  "supportBeforeEmail": "Islamic Day Dial dibuat untuk iPhone dan teman Apple Watch. Jika perlukan bantuan, hubungi ",
   "privacyBody": "Akses lokasi disyorkan supaya waktu solat dan pertukaran fasa paling tepat. Di platform Apple, analitik melalui App Store Connect / App Analytics, tanpa penjejakan pihak ketiga dari aplikasi.",
   "privacyBeforeEmail": "Papan pemuka web awam mungkin menggunakan analitik laman yang berasingan. Aplikasi Apple berfungsi tanpa akaun. Untuk soalan privasi, hubungi ",
   "cue.fajr": "Jika langit mulai cerah, itu waktu Subuh.",

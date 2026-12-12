@@ -1,6 +1,6 @@
 {
   "observe": "راقب",
-  "observeNote": "هكذا علّم جبريل عليه السلام رسول الله صلى الله عليه وسلم.",
+  "observeNote": "هكذا علّم جبريل عليه السلام رسول الله صلى الله عليه وسلم أوقات الصلاة.",
   "prepareJumuah": "استعدوا للجمعة",
   "hijriMonths": "الأشهر الهجرية",
   "dalil": "دليل",
@@ -21,8 +21,8 @@
   "support": "الدعم",
   "privacy": "الخصوصية",
   "download": "التنزيل من App Store",
-  "appBody": "Islamic Day Dial على App Store لـ iPhone، مع رفيق Apple Watch وودجت للشاشة الرئيسية. يتبع القرص اليوم الإسلامي من المغرب إلى المغرب، ويعرض المرحلة الحالية مع العلامة التي تُراقَب.",
-  "supportBeforeEmail": "صُمم Islamic Day Dial لـ iPhone ورفيق Apple Watch وودجت iPhone. للمساعدة راسل ",
+  "appBody": "Islamic Day Dial على App Store لـ iPhone، مع رفيق Apple Watch. يتبع القرص اليوم الإسلامي من المغرب إلى المغرب، ويعرض المرحلة الحالية مع العلامة التي تُراقَب.",
+  "supportBeforeEmail": "صُمم Islamic Day Dial لـ iPhone ورفيق Apple Watch. للمساعدة راسل ",
   "privacyBody": "يُستحسن السماح بالموقع لأدق مواقيت الصلاة وانتقالات المراحل. على منصات Apple تمر الإحصاءات عبر App Store Connect / App Analytics، دون تتبع طرف ثالث من التطبيق.",
   "privacyBeforeEmail": "قد تستخدم لوحة الويب العامة إحصاءات موقع منفصلة. تطبيق Apple يعمل دون إنشاء حساب. لسؤال عن الخصوصية راسل ",
   "cue.fajr": "إذا أضاء الأفق فقد دخل وقت الفجر.",
